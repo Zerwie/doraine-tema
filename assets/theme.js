@@ -273,7 +273,24 @@
     });
   }
 
-  header(); drawer(); transition(); rails(); syncHearts(); product(); related(); collection(); cart();
+  /* header hides while scrolling down, comes back as soon as the page scrolls up */
+  function smartHeader() {
+    const wrap = $('.section-header'); if (!wrap) return;
+    let lastY = scrollY, ticking = false;
+    const busy = () => !$('#srch')?.hidden || $('#nav')?.classList.contains('open') || $('.has-sub.open') || document.documentElement.classList.contains('cd-open');
+    addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = scrollY, d = y - lastY;
+        if (y < 120 || d < -4 || busy()) wrap.classList.remove('hide');
+        else if (d > 6) wrap.classList.add('hide');
+        lastY = y; ticking = false;
+      });
+    }, { passive: true });
+    wrap.addEventListener('focusin', () => wrap.classList.remove('hide'));
+  }
+
+  header(); smartHeader(); drawer(); transition(); rails(); syncHearts(); product(); related(); collection(); cart();
   if ($('[data-favorites]')) renderFavs();
   window.addEventListener('storage', e => { if (e.key === FK) syncHearts(); });
 })();
