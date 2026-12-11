@@ -139,9 +139,9 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .pname:hover{text-decoration:underline;text-underline-offset:3px}
 .pfin{font-size:14px;color:var(--muted)}
 .pprice{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:17px;color:#6B6460;margin:0}
-.pprice s{color:#A09A96;font-size:17px}
+.pprice s{color:var(--brand);font-size:12px;align-self:flex-start;line-height:1;margin-top:-2px;margin-left:-6px}
 .pprice em{font-style:normal;font-size:13px;color:var(--brand);letter-spacing:.06em}
-@media (max-width:760px){.pname{font-size:13px;letter-spacing:.1em}.pprice,.pprice s{font-size:15px}}
+@media (max-width:760px){.pname{font-size:13px;letter-spacing:.1em}.pprice{font-size:15px}.pprice s{font-size:11px}}
 .rail-foot{display:flex;align-items:center;gap:16px;margin-top:28px}
 .track{flex:1;height:2px;background:var(--line);position:relative}
 .track i{position:absolute;left:0;top:0;height:100%;background:var(--brand);width:30%}
