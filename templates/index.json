@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "best": {
+      "type": "product-rail",
+      "settings": {
+        "kicker": "Çok satanlar",
+        "limit": 8
+      }
+    },
+    "band": {
+      "type": "photo-band",
+      "settings": {}
+    },
+    "new": {
+      "type": "product-rail",
+      "settings": {
+        "kicker": "Yeni gelenler",
+        "limit": 8,
+        "grow": true,
+        "show_links": true
+      }
+    },
+    "story": {
+      "type": "story",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "best",
+    "band",
+    "new",
+    "story"
+  ]
+}

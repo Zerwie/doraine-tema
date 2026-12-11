@@ -1,0 +1,115 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "DORAINE",
+    "theme_version": "1.0.0",
+    "theme_author": "DORAINE",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Renkler",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_brand",
+        "label": "Marka rengi (bordo)",
+        "default": "#800020"
+      },
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Zemin",
+        "default": "#FFF9F2"
+      },
+      {
+        "type": "color",
+        "id": "color_tile",
+        "label": "Bej yüzey",
+        "default": "#F3E6D5"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Vurgu (gül)",
+        "default": "#D45060"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Yazı",
+        "default": "#2A0A12"
+      }
+    ]
+  },
+  {
+    "name": "Fiyat",
+    "settings": [
+      {
+        "type": "select",
+        "id": "compare_mode",
+        "label": "Üstü çizili fiyat",
+        "options": [
+          {
+            "value": "percent",
+            "label": "Fiyatın belirli bir yüzde fazlası"
+          },
+          {
+            "value": "compare",
+            "label": "Üründeki karşılaştırma fiyatı"
+          },
+          {
+            "value": "none",
+            "label": "Gösterme"
+          }
+        ],
+        "default": "percent"
+      },
+      {
+        "type": "range",
+        "id": "compare_percent",
+        "label": "Yüzde",
+        "min": 5,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 20
+      }
+    ]
+  },
+  {
+    "name": "Genel",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Sekme simgesi (favicon)"
+      },
+      {
+        "type": "checkbox",
+        "id": "page_transition",
+        "label": "Sayfa geçişinde logo animasyonu",
+        "default": true
+      },
+      {
+        "type": "page",
+        "id": "favorites_page",
+        "label": "Favoriler sayfası",
+        "info": "Şablonu 'page.favoriler' olan sayfayı seçin."
+      },
+      {
+        "type": "number",
+        "id": "free_shipping",
+        "label": "Ücretsiz kargo eşiği (TL)",
+        "default": 1500,
+        "info": "Sepetteki ilerleme çubuğu için. Gerçek ücretsiz kargoyu Ayarlar > Gönderim'den tanımlayın."
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_drawer",
+        "label": "Masaüstünde yan sepet",
+        "default": true
+      }
+    ]
+  }
+]

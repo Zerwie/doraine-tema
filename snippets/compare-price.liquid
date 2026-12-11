@@ -1,0 +1,12 @@
+{%- comment -%} Struck-through price. Accepts: price, compare_at (cents). Mode from theme settings. {%- endcomment -%}
+{%- liquid
+  assign cmp = 0
+  case settings.compare_mode
+    when 'percent'
+      assign f = settings.compare_percent | plus: 100
+      assign cmp = price | times: f | divided_by: 100
+    when 'compare'
+      assign cmp = compare_at | default: 0
+  endcase
+-%}
+{%- if cmp > price -%}<s>{{ cmp | money }}</s>{%- endif -%}

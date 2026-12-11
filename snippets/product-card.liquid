@@ -1,0 +1,24 @@
+{%- comment -%} Renders one product card. Accepts: product {%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign img1 = product.featured_media
+  assign img2 = product.media[1]
+-%}
+<li class="card" data-handle="{{ product.handle }}">
+  <div class="shot">
+  <a class="shot-link" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if img1 -%}
+      {{ img1 | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360,540,720,900', sizes: '(max-width: 760px) 50vw, 25vw', alt: '' }}
+      {%- if img2 -%}{{ img2 | image_url: width: 900 | image_tag: loading: 'lazy', class: 'alt', widths: '360,540,720,900', sizes: '(max-width: 760px) 50vw, 25vw', alt: '' }}{%- endif -%}
+    {%- else -%}
+      <span class="ph-img" style="position:absolute;inset:0">{{ 'product-1' | placeholder_svg_tag }}</span>
+    {%- endif -%}
+  </a>
+  <button class="heart" data-handle="{{ product.handle }}" aria-pressed="false" aria-label="{{ product.title | escape }} favorilere ekle">{% render 'icon', name: 'heart' %}</button>
+  {%- if v.available -%}
+    <button class="add" data-variant="{{ v.id }}" data-title="{{ product.title | escape }}" aria-label="{{ product.title | escape }} sepete ekle">{% render 'icon', name: 'bag' %}<span class="t">Sepete ekle</span></button>
+  {%- endif -%}
+  </div>
+  <a class="pname" href="{{ product.url }}">{{ product.title }}</a>
+  <p class="pprice"><span>{% if product.price_varies %}{{ product.price_min | money }}'den{% else %}{{ product.price | money }}{% endif %}</span>{% render 'compare-price', price: product.price_min, compare_at: product.compare_at_price_min %}{% if v.available == false %}<em>Tükendi</em>{% endif %}</p>
+</li>

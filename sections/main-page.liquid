@@ -1,0 +1,81 @@
+<style>
+.help{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,80px);padding-bottom:clamp(64px,8vw,112px);align-items:start}
+.help.solo{grid-template-columns:minmax(0,1fr)}
+.hnav{position:sticky;top:120px;list-style:none;padding:0;display:grid;gap:2px;border-left:1px solid var(--line)}
+.hnav a{display:block;padding:10px 16px;text-decoration:none;font-size:15px;margin-left:-1px;border-left:2px solid transparent}
+.hnav a:hover{color:var(--brand)}
+.hnav a[aria-current=page]{border-left-color:var(--brand);color:var(--brand);font-weight:500}
+.prose h2,.prose h3{color:var(--brand)}
+.prose details{border-bottom:1px solid var(--line)}
+.prose summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;cursor:pointer;font-weight:500;font-size:17px}
+.prose summary::-webkit-details-marker{display:none}
+.prose summary::after{content:"+";font-size:24px;font-weight:300;transition:transform .2s var(--ease);flex:none}
+.prose details[open] summary::after{transform:rotate(45deg)}
+.prose details p{padding:0 0 20px;color:var(--muted)}
+@media (max-width:860px){.help{grid-template-columns:1fr}.hnav{position:static;display:flex;flex-wrap:wrap;border-left:0;border-bottom:1px solid var(--line);gap:0}.hnav a{border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px}.hnav a[aria-current=page]{border-bottom-color:var(--brand)}}
+</style>
+{%- liquid
+  assign skip = section.settings.skip_handles | remove: ' ' | split: ','
+  assign helps = section.settings.help_handles | remove: ' ' | split: ','
+  assign menu = linklists[section.settings.menu]
+  assign is_help = false
+  if helps contains page.handle
+    assign is_help = true
+  endif
+-%}
+{%- unless skip contains page.handle -%}
+<div class="wrap page-head">
+  <ol class="crumbs"><li><a href="{{ routes.root_url }}">Ana sayfa</a></li>{% if is_help or menu.links.size > 0 %}<li>{{ section.settings.menu_title }}</li>{% endif %}<li>{{ page.title }}</li></ol>
+  <h1>{{ page.title }}</h1>
+  {%- if section.settings.lead != blank -%}<p>{{ section.settings.lead }}</p>{%- endif -%}
+</div>
+<div class="wrap help{% unless is_help or menu.links.size > 0 %} solo{% endunless %}">
+  {%- if section.settings.menu != blank and menu.links.size > 0 -%}
+    <nav aria-label="{{ section.settings.menu_title }}"><ul class="hnav">{% for link in menu.links %}<li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>{% endfor %}</ul></nav>
+  {%- elsif is_help -%}
+    <nav aria-label="{{ section.settings.menu_title }}"><ul class="hnav">
+      {%- for h in helps -%}{%- assign hp = pages[h] -%}{%- if hp != empty and hp.title != blank -%}<li><a href="{{ hp.url }}"{% if hp.handle == page.handle %} aria-current="page"{% endif %}>{{ hp.title }}</a></li>{%- endif -%}{%- endfor -%}
+    </ul></nav>
+  {%- endif -%}
+  <div class="prose rte">{{ page.content }}</div>
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Sayfa içeriği",
+  "settings": [
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Başlık altı metin"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Yan menü",
+      "info": "Yardım sayfalarında Kargo ve iade, Takı bakımı, SSS bağlantılarından oluşan bir menü seçin."
+    },
+    {
+      "type": "text",
+      "id": "menu_title",
+      "label": "Yan menü adı",
+      "default": "Yardım"
+    },
+    {
+      "type": "text",
+      "id": "help_handles",
+      "label": "Yardım sayfaları",
+      "default": "kargo-ve-iade,kargo-iade,kargo,iade,shipping,taki-bakimi,takı-bakımı,bakim,taki-bakim,care,sikca-sorulanlar,sıkça-sorulanlar,sss,faq",
+      "info": "Bu adreslerdeki sayfalarda soldaki yardım menüsü kendiliğinden çıkar."
+    },
+    {
+      "type": "text",
+      "id": "skip_handles",
+      "label": "Özel tasarımlı sayfalar",
+      "default": "hakkimizda,hakkımızda,about,about-us,iletisim,iletişim,contact,bize-ulasin,favoriler,favorilerim,favorites,wishlist",
+      "info": "Bu sayfalarda düz metin yerine özel bölümler gösterilir."
+    }
+  ]
+}
+{% endschema %}

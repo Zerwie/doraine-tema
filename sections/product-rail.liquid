@@ -1,0 +1,71 @@
+{%- liquid
+  assign coll = section.settings.collection
+  if coll == blank
+    assign coll = collections.all
+  endif
+  assign grow = section.settings.grow
+-%}
+{%- if grow -%}
+<style>
+#s-{{ section.id }} .rail{align-items:flex-end;--w:clamp(220px,24vw,360px);--wt:clamp(260px,28vw,420px)}
+#s-{{ section.id }} .rail>li{flex-basis:var(--w);transition:flex-basis .45s var(--ease)}
+#s-{{ section.id }} .shot{aspect-ratio:auto;height:var(--w);transition:height .45s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  #s-{{ section.id }} .rail{min-height:calc(var(--wt)*1.25 + 90px)}
+  #s-{{ section.id }} .rail>li:hover,#s-{{ section.id }} .rail>li:focus-within{flex-basis:var(--wt)}
+  #s-{{ section.id }} .rail>li:hover .shot,#s-{{ section.id }} .rail>li:focus-within .shot{height:calc(var(--wt)*1.25)}
+}
+@media (max-width:760px){#s-{{ section.id }} .rail{--w:68vw;min-height:0}}
+#s-{{ section.id }} .chips{margin-top:20px}
+</style>
+{%- endif -%}
+<style>.rail-head .rail-title{font-size:15px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;margin:0;color:var(--ink);max-width:none}#s-{{ section.id }} .rail-head{align-items:center}</style>
+<section class="rail-sec{% unless grow %} swap{% endunless %}" id="s-{{ section.id }}" aria-labelledby="h-{{ section.id }}">
+  <div class="wrap rail-head">
+    <div>
+      {%- if section.settings.heading != blank -%}
+        {%- if section.settings.kicker != blank -%}<p class="kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+        <h2 id="h-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- else -%}
+        <h2 class="kicker rail-title" id="h-{{ section.id }}">{{ section.settings.kicker }}</h2>
+      {%- endif -%}
+      {%- if section.settings.show_links and section.settings.links.size > 0 -%}
+        <ul class="chips" aria-label="Kategoriler">
+          <li><a class="chip" aria-current="true" href="{{ coll.url }}">Tümü</a></li>
+          {%- for c in section.settings.links -%}<li><a class="chip" href="{{ c.url }}">{{ c.title }}</a></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      <a class="link" href="{{ coll.url }}">Tümünü gör</a>
+    </div>
+  </div>
+  <ul class="rail" data-rail>
+    {%- for product in coll.products limit: section.settings.limit -%}
+      {% render 'product-card', product: product %}
+    {%- else -%}
+      {%- for i in (1..6) -%}
+        <li class="card"><span class="shot ph-img">{{ 'product-1' | placeholder_svg_tag }}</span><span class="pname">Ürün adı</span><p class="pprice"><span>599,90 TL</span><s>719,88 TL</s></p></li>
+      {%- endfor -%}
+    {%- endfor -%}
+  </ul>
+  {% render 'rail-foot' %}
+</section>
+
+{% schema %}
+{
+  "name": "Ürün şeridi",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Üst başlık", "default": "Çok satanlar" },
+    { "type": "text", "id": "heading", "label": "Büyük başlık (isteğe bağlı)" },
+    { "type": "textarea", "id": "text", "label": "Metin (isteğe bağlı)" },
+    { "type": "collection", "id": "collection", "label": "Koleksiyon" },
+    { "type": "range", "id": "limit", "label": "Ürün sayısı", "min": 4, "max": 16, "step": 1, "default": 8 },
+    { "type": "checkbox", "id": "grow", "label": "Üzerine gelinen kart uzasın", "default": false },
+    { "type": "checkbox", "id": "show_links", "label": "Kategori düğmelerini göster", "default": false },
+    { "type": "collection_list", "id": "links", "label": "Kategori düğmeleri", "limit": 6 }
+  ],
+  "presets": [{ "name": "Ürün şeridi" }]
+}
+{% endschema %}

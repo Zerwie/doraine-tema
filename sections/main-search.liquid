@@ -1,0 +1,28 @@
+<div class="wrap page-head">
+  <ol class="crumbs"><li><a href="{{ routes.root_url }}">Ana sayfa</a></li><li>Arama</li></ol>
+  <h1>{% if search.performed %}“{{ search.terms | escape }}”{% else %}Arama{% endif %}</h1>
+  <p>{% if search.performed %}{{ search.results_count }} sonuç bulundu.{% else %}Aradığınız ürünün adını yazın.{% endif %}</p>
+  <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:8px;max-width:520px;margin-top:20px">
+    <input type="hidden" name="type" value="product">
+    <label class="vh" for="sq">Ara</label>
+    <input id="sq" type="search" name="q" value="{{ search.terms | escape }}" style="flex:1;border:1px solid var(--line);background:#fff;min-height:48px;padding:0 14px;font-size:16px">
+    <button class="btn" style="min-height:48px">Ara</button>
+  </form>
+</div>
+{%- paginate search.results by 24 -%}
+<section class="wrap swap" style="padding-bottom:clamp(64px,8vw,112px)" aria-label="Sonuçlar">
+  <ul class="grid">
+    {%- for item in search.results -%}
+      {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- endif -%}
+    {%- endfor -%}
+  </ul>
+  {%- if search.performed and search.results_count == 0 -%}
+    <div style="text-align:center;padding:40px 0"><p style="color:var(--muted)">Eşleşen bir ürün bulamadık. Farklı bir kelime deneyin ya da tüm ürünlere göz atın.</p><a class="btn line" style="margin-top:20px" href="{{ routes.all_products_collection_url }}">Tüm ürünleri gör</a></div>
+  {%- endif -%}
+  {%- if paginate.pages > 1 -%}{{ paginate | default_pagination }}{%- endif -%}
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Arama sonuçları", "settings": [] }
+{% endschema %}

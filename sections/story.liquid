@@ -1,0 +1,39 @@
+<style>
+.story{display:grid;grid-template-columns:1fr 1fr;min-height:min(100svh,880px);background:var(--tile)}
+.story-img{position:relative;overflow:hidden;min-height:420px}
+.story-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-text{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(32px,4vw,56px)}
+.story-text h2{color:var(--brand);max-width:10ch}
+.story-text .rte{font-size:15px;color:var(--muted);max-width:44ch}
+@media (max-width:860px){.story{grid-template-columns:1fr;min-height:0}.story-img{aspect-ratio:4/5;min-height:0}}
+</style>
+<section class="story" aria-labelledby="h-{{ section.id }}">
+  <div class="story-img">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '800,1200,1600', sizes: '(max-width: 860px) 100vw, 50vw' }}
+    {%- else -%}
+      <img src="{{ 'story.jpg' | asset_url }}" alt="Profilden kadın; kulağında damla küpe, bileğinde altın kaplama bilezikler" loading="lazy" width="1200" height="1508">
+    {%- endif -%}
+  </div>
+  <div class="story-text">
+    <h2 id="h-{{ section.id }}">{{ section.settings.heading }}</h2>
+    <div>
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if section.settings.link_label != blank -%}{%- capture auto_about -%}{%- render 'page-url', handles: 'hakkimizda,hakkımızda,about,about-us' -%}{%- endcapture -%}<a class="link" href="{{ section.settings.link | default: auto_about }}">{{ section.settings.link_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hikâye bölümü",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Fotoğraf (1600×2000)" },
+    { "type": "text", "id": "heading", "label": "Başlık", "default": "Seçerek kurulan bir koleksiyon" },
+    { "type": "richtext", "id": "text", "label": "Metin", "default": "<p>Her parçayı önce kendimiz takıyoruz: gün boyu rahat mı, ışığı nasıl tutuyor, başka takılarla nasıl duruyor. Bu üç sorudan geçen parça koleksiyona giriyor.</p>" },
+    { "type": "text", "id": "link_label", "label": "Bağlantı metni", "default": "Hakkımızda" },
+    { "type": "url", "id": "link", "label": "Bağlantı" }
+  ],
+  "presets": [{ "name": "Hikâye bölümü" }]
+}
+{% endschema %}

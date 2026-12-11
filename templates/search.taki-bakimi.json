@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "main": {
+      "type": "help-static",
+      "settings": {
+        "title": "Takı bakımı",
+        "lead": "Gümüş ve altın kaplama takılarınızın parlaklığını uzun süre korumak için öneriler.",
+        "current": "2"
+      },
+      "blocks": {
+        "b0": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>Örnek metin: kullandığınız malzeme ve kaplamaya göre kontrol edilmeli.</em></p>"
+          }
+        },
+        "b1": {
+          "type": "heading",
+          "settings": {
+            "text": "Günlük kullanımda"
+          }
+        },
+        "b2": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Parfüm, krem ve saç spreyini takıyı takmadan önce sürün; kurumasını bekleyin.</li><li>Duş, deniz, havuz ve spor sırasında takılarınızı çıkarın.</li><li>Gün sonunda takıyı yumuşak, kuru bir bezle silin.</li></ul>"
+          }
+        },
+        "b3": {
+          "type": "heading",
+          "settings": {
+            "text": "Saklarken"
+          }
+        },
+        "b4": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Her parçayı ayrı kesesinde ya da bölmeli bir kutuda saklayın; birbirine sürtünmesin.</li><li>Nemli yerlerden, özellikle banyodan uzak tutun.</li><li>Tenis bileklik gibi taşlı parçaları düz yatırarak saklayın, kilidi kapalı olsun.</li></ul>"
+          }
+        },
+        "b5": {
+          "type": "heading",
+          "settings": {
+            "text": "Gümüş takılar"
+          }
+        },
+        "b6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Gümüş zamanla havayla temas edip kararabilir. Gümüş parlatma beziyle hafifçe silmek ilk parlaklığına döndürür. Aşındırıcı temizleyiciler ve diş macunu kullanmayın.</p>"
+          }
+        },
+        "b7": {
+          "type": "heading",
+          "settings": {
+            "text": "Altın kaplama takılar"
+          }
+        },
+        "b8": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Kaplamayı korumak için takıyı ovalamayın. Gerekirse ılık suyla nemlendirilmiş yumuşak bir bezle silin ve hemen kurulayın.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

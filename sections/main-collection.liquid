@@ -1,0 +1,164 @@
+<style>
+.ph{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(20px,3vw,32px)}
+.ph h1{font-size:clamp(40px,5.4vw,80px);color:var(--brand)}
+.ph .rte{margin-top:12px;color:var(--muted);max-width:60ch}
+.cats-wrap{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cats{display:flex;gap:20px;list-style:none;margin:0;scroll-padding:0 var(--pad);padding:clamp(20px,2.4vw,44px) var(--pad);overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats li{flex:none}
+.cats a{display:flex;align-items:center;gap:18px;min-height:clamp(56px,5vw,76px);padding:0 clamp(24px,2.6vw,38px);border:1px solid var(--line);text-decoration:none;font-size:clamp(13px,1.1vw,16px);letter-spacing:.2em;text-transform:uppercase;transition:border-color .15s var(--ease)}
+.cats a small{font-size:.92em;color:var(--muted);letter-spacing:.14em}
+.cats a:hover{border-color:var(--brand)}
+.cats a[aria-current=true]{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+.cats a[aria-current=true] small{color:var(--tile)}
+.lbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:clamp(64px,5.6vw,100px);border-bottom:1px solid var(--line)}
+.upp{font-size:clamp(13px,1.05vw,15px);letter-spacing:.2em;text-transform:uppercase}
+.fbtn{justify-self:start;background:none;border:0;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;padding:0}
+.fbtn i{font-style:normal;font-size:20px;line-height:1;transition:transform .2s var(--ease);letter-spacing:0}
+.fbtn[aria-expanded=true] i{transform:rotate(45deg)}
+.fbtn b{font-weight:500;letter-spacing:0;background:var(--brand);color:var(--bg);min-width:20px;height:20px;border-radius:10px;font-size:12px;display:grid;place-items:center}
+.lcount{font-size:clamp(14px,1.2vw,17px);color:var(--muted)}
+.rgt{justify-self:end;display:flex;align-items:center;gap:clamp(16px,3vw,56px)}
+.dens{display:flex;gap:8px}
+.dens button{background:none;border:0;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;opacity:.35}
+.dens button[aria-pressed=true],.dens button:hover{opacity:1}
+.dens svg{width:38px;height:26px;fill:var(--ink)}
+.dens .d-m{display:none}
+.sortw{position:relative}
+.sortw select{appearance:none;background:none;border:0;cursor:pointer;min-height:44px;padding:0 44px 0 0;color:var(--ink);font:inherit;letter-spacing:inherit;text-transform:inherit;min-width:min(260px,40vw)}
+.sortw svg{position:absolute;right:0;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--ink);stroke-width:1.5;pointer-events:none}
+.fpanel{border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,max-content));gap:24px 64px;padding:28px 0}
+.fpanel[hidden]{display:none}
+.fpanel fieldset{border:0;padding:0}
+.fpanel legend{margin-bottom:12px}
+.fpanel label{display:flex;align-items:center;gap:12px;min-height:40px;font-size:15px;cursor:pointer}
+.fpanel input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand)}
+.fpanel .pr{display:flex;gap:10px;align-items:center}
+.fpanel .pr input{width:110px;border:1px solid var(--line);min-height:44px;padding:0 10px;background:#fff}
+.fclear{align-self:end;font-size:14px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
+.list{padding-top:clamp(28px,3vw,48px);padding-bottom:clamp(64px,8vw,112px)}
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.list .empty{padding:48px 0;text-align:center}
+.list .empty .btn{margin-top:20px}
+@media (max-width:1023px){.grid.c4{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .cats{gap:10px}
+  .lbar{grid-template-columns:auto 1fr auto;gap:12px}
+  .lcount{text-align:center;font-size:13px}
+  .rgt{gap:4px}
+  .dens .d-d{display:none}.dens .d-m{display:grid}
+  .dens svg{width:24px;height:22px}
+  .sortw select{min-width:0;width:44px;color:transparent;padding:0}
+  .sortw svg{right:12px}
+  .grid.m1{grid-template-columns:1fr}.grid.m2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+{%- liquid
+  assign active_filters = 0
+  for f in collection.filters
+    if f.type == 'price_range'
+      if f.min_value.value != nil or f.max_value.value != nil
+        assign active_filters = active_filters | plus: 1
+      endif
+    else
+      assign active_filters = active_filters | plus: f.active_values.size
+    endif
+  endfor
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+<div class="wrap ph">
+  <ol class="crumbs"><li><a href="{{ routes.root_url }}">Ana sayfa</a></li><li>{{ collection.title }}</li></ol>
+  <h1>{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
+</div>
+{%- if section.settings.tabs.size > 0 -%}
+<nav class="cats-wrap" aria-label="Kategoriler">
+  <ul class="cats">
+    <li><a href="{{ routes.all_products_collection_url }}" aria-current="{% if collection.handle == 'all' %}true{% else %}false{% endif %}">Tümü<small>{{ collections.all.products_count }}</small></a></li>
+    {%- for c in section.settings.tabs -%}
+      <li><a href="{{ c.url }}" aria-current="{% if c.handle == collection.handle %}true{% else %}false{% endif %}">{{ c.title }}<small>{{ c.products_count }}</small></a></li>
+    {%- endfor -%}
+  </ul>
+</nav>
+{%- endif -%}
+{%- paginate collection.products by section.settings.per_page -%}
+<form class="wrap" id="cform" action="{{ collection.url }}" method="get">
+  <div class="lbar">
+    {%- if collection.filters.size > 0 -%}
+      <button type="button" class="fbtn upp" id="fbtn" aria-expanded="false" aria-controls="fpanel">Filtrele <i aria-hidden="true">+</i>{% if active_filters > 0 %}<b>{{ active_filters }}</b>{% endif %}</button>
+    {%- else -%}<span></span>{%- endif -%}
+    <span class="lcount">{{ collection.products_count }} ürün</span>
+    <div class="rgt">
+      <div class="dens" role="group" aria-label="Izgara görünümü">
+        <button type="button" class="d-d" data-c="c3" aria-pressed="false" aria-label="Üç sütun"><svg viewBox="0 0 38 26"><rect x="0" width="10" height="26"/><rect x="14" width="10" height="26"/><rect x="28" width="10" height="26"/></svg></button>
+        <button type="button" class="d-d" data-c="c4" aria-pressed="true" aria-label="Dört sütun"><svg viewBox="0 0 38 26"><rect x="0" width="7" height="26"/><rect x="10.3" width="7" height="26"/><rect x="20.6" width="7" height="26"/><rect x="31" width="7" height="26"/></svg></button>
+        <button type="button" class="d-m" data-c="m1" aria-pressed="false" aria-label="Tek sütun"><svg viewBox="0 0 24 22"><rect x="0" width="24" height="22"/></svg></button>
+        <button type="button" class="d-m" data-c="m2" aria-pressed="true" aria-label="İki sütun"><svg viewBox="0 0 24 22"><rect x="0" width="10.5" height="22"/><rect x="13.5" width="10.5" height="22"/></svg></button>
+      </div>
+      <label class="sortw upp"><span class="vh">Sırala</span>
+        <select name="sort_by" onchange="this.form.submit()">
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+        {% render 'icon', name: 'down' %}
+      </label>
+    </div>
+  </div>
+  {%- if collection.filters.size > 0 -%}
+  <div class="fpanel" id="fpanel" hidden>
+    {%- for filter in collection.filters -%}
+      <fieldset><legend class="upp">{{ filter.label }}</legend>
+        {%- case filter.type -%}
+          {%- when 'price_range' -%}
+            <div class="pr">
+              <input type="number" inputmode="numeric" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}" placeholder="0" aria-label="En düşük fiyat">
+              <span>–</span>
+              <input type="number" inputmode="numeric" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}" placeholder="{{ filter.range_max | divided_by: 100 }}" aria-label="En yüksek fiyat">
+            </div>
+          {%- else -%}
+            {%- for value in filter.values -%}
+              <label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %} onchange="this.form.submit()">{{ value.label }} <span style="color:var(--muted)">({{ value.count }})</span></label>
+            {%- endfor -%}
+        {%- endcase -%}
+      </fieldset>
+    {%- endfor -%}
+    <div style="display:flex;flex-direction:column;gap:8px;align-self:end">
+      <button class="btn" type="submit" style="min-height:44px">Uygula</button>
+      {%- if active_filters > 0 -%}<a class="fclear" href="{{ collection.url }}?sort_by={{ sort_by }}">Filtreleri temizle</a>{%- endif -%}
+    </div>
+  </div>
+  {%- endif -%}
+</form>
+<section class="wrap list swap" aria-label="Ürünler">
+  <ul class="grid c4 m2" id="grid">
+    {%- for product in collection.products -%}
+      {% render 'product-card', product: product %}
+    {%- endfor -%}
+  </ul>
+  {%- if collection.products.size == 0 -%}
+    <div class="empty">
+      <p>{% if active_filters > 0 %}Seçtiğiniz filtrelere uyan ürün yok.{% else %}Bu kategoride henüz ürün yok. Yeni parçalar eklendikçe burada listelenecek.{% endif %}</p>
+      <a class="btn line" href="{% if active_filters > 0 %}{{ collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">{% if active_filters > 0 %}Filtreleri temizle{% else %}Tüm ürünleri gör{% endif %}</a>
+    </div>
+  {%- endif -%}
+  {%- if paginate.pages > 1 -%}
+    <ul class="pagination">
+      {%- for part in paginate.parts -%}
+        <li>{% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>{% elsif part.title == paginate.current_page %}<span class="cur" aria-current="page">{{ part.title }}</span>{% else %}<span>{{ part.title }}</span>{% endif %}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Ürün listesi",
+  "settings": [
+    { "type": "collection_list", "id": "tabs", "label": "Kategori sekmeleri", "info": "Örneğin Bileklik, Kolye, Küpe koleksiyonlarını seçin. 'Tümü' sekmesi kendiliğinden eklenir.", "limit": 10 },
+    { "type": "range", "id": "per_page", "label": "Sayfa başına ürün", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

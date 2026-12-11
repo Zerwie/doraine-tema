@@ -1,0 +1,51 @@
+<style>
+.help{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,5vw,80px);padding-bottom:clamp(64px,8vw,112px);align-items:start}
+.hnav{position:sticky;top:120px;list-style:none;padding:0;display:grid;gap:2px;border-left:1px solid var(--line)}
+.hnav a{display:block;padding:10px 16px;text-decoration:none;font-size:15px;margin-left:-1px;border-left:2px solid transparent}
+.hnav a:hover{color:var(--brand)}
+.hnav a[aria-current=page]{border-left-color:var(--brand);color:var(--brand);font-weight:500}
+.hs h2{font-size:clamp(26px,2.6vw,36px);color:var(--brand);margin:48px 0 14px}
+.hs>:first-child h2,.hs h2:first-child{margin-top:0}
+.hs .rte p,.hs .rte li{font-size:16px;line-height:1.75}
+.hs .rte ul{padding-left:20px;margin-top:10px;display:grid;gap:6px}
+.hs details{border-bottom:1px solid var(--line)}
+.hs summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;cursor:pointer;font-weight:500;font-size:17px}
+.hs summary::-webkit-details-marker{display:none}
+.hs summary::after{content:"+";font-size:24px;font-weight:300;transition:transform .2s var(--ease);flex:none}
+.hs details[open] summary::after{transform:rotate(45deg)}
+.hs details .rte{padding:0 0 20px;color:var(--muted)}
+@media (max-width:860px){.help{grid-template-columns:1fr}.hnav{position:static;display:flex;flex-wrap:wrap;border-left:0;border-bottom:1px solid var(--line);gap:0}.hnav a{border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px}.hnav a[aria-current=page]{border-bottom-color:var(--brand)}}
+</style>
+<div class="wrap page-head">
+  <ol class="crumbs"><li><a href="{{ routes.root_url }}">Ana sayfa</a></li><li>Yardım</li><li>{{ section.settings.title }}</li></ol>
+  <h1>{{ section.settings.title }}</h1>
+  {%- if section.settings.lead != blank -%}<p>{{ section.settings.lead }}</p>{%- endif -%}
+</div>
+<div class="wrap help">
+  <nav aria-label="Yardım"><ul class="hnav">{% render 'help-links', current: section.settings.current %}</ul></nav>
+  <div class="hs prose">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'heading' -%}<h2 {{ block.shopify_attributes }}>{{ block.settings.text }}</h2>
+        {%- when 'text' -%}<div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {%- when 'faq' -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div class="rte">{{ block.settings.answer }}</div></details>
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Yardım sayfası",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Başlık", "default": "Kargo ve iade" },
+    { "type": "text", "id": "lead", "label": "Başlık altı metin" },
+    { "type": "select", "id": "current", "label": "Yan menüde işaretli olan", "options": [{ "value": "1", "label": "Kargo ve iade" }, { "value": "2", "label": "Takı bakımı" }, { "value": "3", "label": "Sıkça sorulanlar" }], "default": "1" }
+  ],
+  "blocks": [
+    { "type": "heading", "name": "Ara başlık", "settings": [{ "type": "text", "id": "text", "label": "Metin", "default": "Başlık" }] },
+    { "type": "text", "name": "Metin", "settings": [{ "type": "richtext", "id": "text", "label": "Metin", "default": "<p>Metin</p>" }] },
+    { "type": "faq", "name": "Soru", "settings": [{ "type": "text", "id": "question", "label": "Soru", "default": "Soru" }, { "type": "richtext", "id": "answer", "label": "Cevap", "default": "<p>Cevap</p>" }] }
+  ]
+}
+{% endschema %}

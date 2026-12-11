@@ -1,0 +1,84 @@
+{%- liquid
+  assign show = true
+  if section.settings.page_handles != blank and template.name == 'page'
+    assign hs = section.settings.page_handles | remove: ' ' | split: ','
+    unless hs contains page.handle
+      assign show = false
+    endunless
+  endif
+-%}
+{%- if show -%}
+<style>
+.vals{background:var(--brand);color:var(--bg);padding:clamp(64px,8vw,112px) 0}
+.vals h2{max-width:14ch}
+.vals ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:48px}
+.vals li{border-top:1px solid rgba(243,230,213,.35);padding-top:20px}
+.vals h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.vals p{margin-top:10px;color:var(--tile);font-size:15px}
+@media (max-width:860px){.vals ul{grid-template-columns:1fr}}
+</style>
+<section class="vals" aria-labelledby="h-{{ section.id }}">
+  <div class="wrap">
+    <h2 id="h-{{ section.id }}">{{ section.settings.heading }}</h2>
+    <ul>{% for block in section.blocks %}<li {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></li>{% endfor %}</ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Değerler",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_handles",
+      "label": "Gösterileceği sayfalar",
+      "default": "hakkimizda,hakkımızda,about,about-us",
+      "info": "Bu bölüm yalnızca bu adreslere (sayfa tanıtıcısı) sahip sayfalarda görünür. Virgülle ayırın. Boş bırakırsanız her zaman görünür."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Başlık",
+      "default": "Takı seçerken baktığımız üç şey"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Madde",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Başlık",
+          "default": "Gün boyu rahatlık"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Metin",
+          "default": "Takıldığı unutulacak kadar hafif, kıyafete takılmayan kilitler ve yuvalar."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Değerler",
+      "blocks": [
+        {
+          "type": "value"
+        },
+        {
+          "type": "value"
+        },
+        {
+          "type": "value"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

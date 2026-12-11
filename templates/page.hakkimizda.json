@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "bento": {
+      "type": "about-bento",
+      "settings": {
+        "page_handles": ""
+      }
+    },
+    "story": {
+      "type": "about-story",
+      "settings": {
+        "page_handles": ""
+      }
+    },
+    "values": {
+      "type": "values",
+      "settings": {
+        "page_handles": ""
+      },
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "title": "Gün boyu rahatlık",
+            "text": "Takıldığı unutulacak kadar hafif, kıyafete takılmayan kilitler ve yuvalar."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "title": "Işığı tutan yüzeyler",
+            "text": "Taşın kesimi ve metalin parlaklığı, gün ışığında da akşam ışığında da görünür."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "title": "Birlikte takılabilmek",
+            "text": "Her parça tek başına da, koleksiyondaki diğerleriyle üst üste de uyumlu."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    "cta": {
+      "type": "image-cta",
+      "settings": {
+        "page_handles": ""
+      }
+    }
+  },
+  "order": [
+    "bento",
+    "story",
+    "values",
+    "cta"
+  ]
+}

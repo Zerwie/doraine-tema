@@ -1,0 +1,99 @@
+{
+  "sections": {
+    "bento": {
+      "type": "about-bento",
+      "settings": {}
+    },
+    "story": {
+      "type": "about-story",
+      "settings": {}
+    },
+    "values": {
+      "type": "values",
+      "settings": {},
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "title": "Gün boyu rahatlık",
+            "text": "Takıldığı unutulacak kadar hafif, kıyafete takılmayan kilitler ve yuvalar."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "title": "Işığı tutan yüzeyler",
+            "text": "Taşın kesimi ve metalin parlaklığı, gün ışığında da akşam ışığında da görünür."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "title": "Birlikte takılabilmek",
+            "text": "Her parça tek başına da, koleksiyondaki diğerleriyle üst üste de uyumlu."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ]
+    },
+    "cta": {
+      "type": "image-cta",
+      "settings": {}
+    },
+    "contact": {
+      "type": "contact-page",
+      "settings": {
+        "instagram": "@doraine"
+      },
+      "blocks": {
+        "b1": {
+          "type": "info",
+          "settings": {
+            "title": "İstanbul",
+            "text": "Yalnızca online satış"
+          }
+        },
+        "b2": {
+          "type": "info",
+          "settings": {
+            "title": "Destek saatleri",
+            "text": "Pazartesi – Cuma\n10.00 – 18.00"
+          }
+        },
+        "b3": {
+          "type": "info",
+          "settings": {
+            "title": "Yanıt süresi",
+            "text": "Mesajlara 1 iş günü içinde dönüyoruz"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "favorites": {
+      "type": "favorites",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "bento",
+    "story",
+    "values",
+    "cta",
+    "contact",
+    "favorites",
+    "main"
+  ]
+}

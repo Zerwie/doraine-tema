@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "main": {
+      "type": "help-static",
+      "settings": {
+        "title": "Sıkça sorulanlar",
+        "lead": "Sipariş, ödeme, kargo ve ürünler hakkında en çok sorulan sorular.",
+        "current": "3"
+      },
+      "blocks": {
+        "b0": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>Örnek sorular ve cevaplar: yayına almadan önce kendi koşullarınızla kontrol edilmeli.</em></p>"
+          }
+        },
+        "b1": {
+          "type": "heading",
+          "settings": {
+            "text": "Sipariş ve ödeme"
+          }
+        },
+        "b2": {
+          "type": "faq",
+          "settings": {
+            "question": "Hangi ödeme yöntemlerini kullanabilirim?",
+            "answer": "<p>Kredi kartı, banka kartı ve kapıda ödeme seçenekleri vardır.</p>"
+          }
+        },
+        "b3": {
+          "type": "faq",
+          "settings": {
+            "question": "Siparişimi verdikten sonra değiştirebilir miyim?",
+            "answer": "<p>Sipariş kargoya verilmeden önce iletişim formundan bize yazarsanız değişiklik yapabiliriz.</p>"
+          }
+        },
+        "b4": {
+          "type": "faq",
+          "settings": {
+            "question": "%10 indirim nasıl uygulanıyor?",
+            "answer": "<p>Sepet tutarınız 1.000 TL ve üzerine çıktığında indirim sepette kendiliğinden uygulanır.</p>"
+          }
+        },
+        "b5": {
+          "type": "heading",
+          "settings": {
+            "text": "Kargo ve iade"
+          }
+        },
+        "b6": {
+          "type": "faq",
+          "settings": {
+            "question": "Siparişim ne zaman kargoya verilir?",
+            "answer": "<p>Siparişler 1–2 iş günü içinde kargoya verilir; takip numarası e-postanıza gelir.</p>"
+          }
+        },
+        "b7": {
+          "type": "faq",
+          "settings": {
+            "question": "Kargo ücreti ne kadar?",
+            "answer": "<p>1.500 TL ve üzeri siparişlerde kargo ücretsizdir. Altındaki siparişlerde ücret ödeme adımında gösterilir.</p>"
+          }
+        },
+        "b8": {
+          "type": "faq",
+          "settings": {
+            "question": "İade süresi kaç gün?",
+            "answer": "<p>Teslim aldığınız tarihten itibaren 14 gün içinde iade edebilirsiniz.</p>"
+          }
+        },
+        "b9": {
+          "type": "heading",
+          "settings": {
+            "text": "Ürünler"
+          }
+        },
+        "b10": {
+          "type": "faq",
+          "settings": {
+            "question": "Altın kaplama ile gümüş arasındaki fark nedir?",
+            "answer": "<p>Gümüş takılar gümüş renginde, altın kaplama takılar altın tonunda üretilir. Ürün sayfasında malzemeyi seçebilirsiniz.</p>"
+          }
+        },
+        "b11": {
+          "type": "faq",
+          "settings": {
+            "question": "Takılarım kararır mı?",
+            "answer": "<p>Doğru bakımla parlaklık uzun süre korunur. Öneriler için takı bakımı sayfasına bakın.</p>"
+          }
+        },
+        "b12": {
+          "type": "faq",
+          "settings": {
+            "question": "Hediye paketi yapıyor musunuz?",
+            "answer": "<p>Sipariş notuna yazmanız yeterli; ürününüzü hediye kutusunda gönderiyoruz.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

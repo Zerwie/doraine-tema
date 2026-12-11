@@ -1,0 +1,279 @@
+/* DORAINE theme script */
+(() => {
+  const D = window.DORAINE || {};
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const rm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* money */
+  function formatMoney(cents, format = D.moneyFormat || '{{amount}}') {
+    const n = (Number(cents) || 0) / 100;
+    const fmt = (dec, th, ds) => { const [a, b] = n.toFixed(dec).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, th) + (dec ? ds + b : ''); };
+    return format.replace(/\{\{\s*(\w+)\s*\}\}/, (_, k) => ({
+      amount: fmt(2, ',', '.'), amount_no_decimals: fmt(0, ',', '.'),
+      amount_with_comma_separator: fmt(2, '.', ','), amount_no_decimals_with_comma_separator: fmt(0, '.', ','),
+      amount_with_apostrophe_separator: fmt(2, "'", '.'), amount_with_period_and_space_separator: fmt(2, ' ', '.')
+    }[k] ?? fmt(2, ',', '.')));
+  }
+
+  /* toast */
+  let tt;
+  function toast(text, href, label) {
+    const t = $('#toast'); if (!t) return;
+    t.textContent = ''; const s = document.createElement('span'); s.textContent = text; t.append(s);
+    if (href) { const a = document.createElement('a'); a.href = href; a.textContent = label; t.append(a); }
+    t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3200);
+  }
+  function bump(el) { if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+
+  /* cart */
+  function setCartCount(n) {
+    const bag = $('#bag'); if (!bag) return; const b = bag.querySelector('b');
+    b.textContent = n; b.classList.toggle('on', n > 0); bag.setAttribute('aria-label', `Sepet, ${n} ürün`); bump(b);
+  }
+  async function refreshCount() { try { const r = await fetch(D.routes.cart + '.js'); const c = await r.json(); setCartCount(c.item_count); } catch (e) {} }
+  async function addToCart(body) {
+    const r = await fetch(D.routes.cart_add + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.description || j.message || 'Ürün sepete eklenemedi.');
+    await refreshCount();
+    return j;
+  }
+
+  /* favourites, kept in this browser */
+  const FK = 'doraine-favs';
+  const readFavs = () => { try { return JSON.parse(localStorage.getItem(FK)) || []; } catch (e) { return []; } };
+  const writeFavs = f => { try { localStorage.setItem(FK, JSON.stringify(f)); } catch (e) {} };
+  function syncHearts() {
+    const f = readFavs();
+    $$('[data-handle].heart, .heart-big[data-handle]').forEach(h => {
+      const on = f.includes(h.dataset.handle); h.setAttribute('aria-pressed', on);
+      if (h.classList.contains('heart-big')) { h.dataset.label = on ? 'Favorilerde' : 'Favorilere ekle'; h.setAttribute('aria-label', on ? 'Favorilerden çıkar' : 'Favorilere ekle'); }
+    });
+    const fb = $('#favs b'); if (fb) { fb.textContent = f.length; fb.classList.toggle('on', f.length > 0); $('#favs').setAttribute('aria-label', `Favoriler, ${f.length} ürün`); }
+  }
+  function toggleFav(handle) {
+    let f = readFavs(); const on = !f.includes(handle);
+    f = on ? [...f, handle] : f.filter(x => x !== handle); writeFavs(f); syncHearts();
+    if (on) bump($('#favs b'));
+    toast(on ? D.strings.favAdded : D.strings.favRemoved, on ? D.favsUrl : '', D.strings.goFavs);
+    if ($('[data-favorites]')) renderFavs();
+  }
+  async function renderFavs() {
+    const grid = $('#fav-grid'), empty = $('#fav-empty'); if (!grid) return;
+    const f = readFavs();
+    empty.hidden = f.length > 0;
+    const html = await Promise.all(f.map(h => fetch(`/products/${encodeURIComponent(h)}?view=card`).then(r => r.ok ? r.text() : '').catch(() => '')));
+    grid.innerHTML = html.join('');
+    if (!grid.children.length) empty.hidden = false;
+    syncHearts();
+  }
+
+  /* shared clicks */
+  document.addEventListener('click', async e => {
+    const add = e.target.closest('.add[data-variant]'), heart = e.target.closest('.heart[data-handle], .heart-big[data-handle]');
+    if (add) {
+      e.preventDefault(); const t = add.querySelector('.t');
+      try {
+        await addToCart({ items: [{ id: Number(add.dataset.variant), quantity: 1 }] });
+        if (t) t.textContent = 'Sepete eklendi'; add.classList.add('done');
+        toast(`${add.dataset.title} ${D.strings.added}`, D.routes.cart, D.strings.goCart);
+      } catch (err) { toast(err.message); }
+      setTimeout(() => { if (t) t.textContent = 'Sepete ekle'; add.classList.remove('done'); }, 1600);
+    }
+    if (heart) { e.preventDefault(); toggleFav(heart.dataset.handle); }
+  });
+
+  /* rails */
+  function rails(root = document) {
+    $$('[data-rail]', root).forEach(r => {
+      if (r.dataset.ready) return; r.dataset.ready = 1;
+      const sec = r.closest('section'), bar = sec && sec.querySelector('.track i');
+      const upd = () => { if (!bar) return; const max = r.scrollWidth - r.clientWidth, w = Math.max(.15, Math.min(1, r.clientWidth / Math.max(1, r.scrollWidth))); bar.style.width = w * 100 + '%'; bar.style.left = (max > 0 ? r.scrollLeft / max * (1 - w) : 0) * 100 + '%'; };
+      r.addEventListener('scroll', upd, { passive: true }); new ResizeObserver(upd).observe(r);
+      r.tabIndex = 0; r.setAttribute('aria-label', 'Ürünler, yana kaydırın');
+      r.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); r.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth * .8, behavior: 'smooth' }); } });
+      sec && sec.querySelectorAll('.arrows button').forEach(b => b.addEventListener('click', () => r.scrollBy({ left: b.dataset.dir * r.clientWidth * .8, behavior: 'smooth' })));
+    });
+  }
+
+  /* header */
+  function header() {
+    const ann = $$('.announce li:not(.sep)'); let ai = 0; if (ann[0]) ann[0].classList.add('on');
+    const A = $('.announce'), mqA = matchMedia('(max-width:1023px)'); let paused = false;
+    if (A && ann.length > 1) {
+      A.addEventListener('mouseenter', () => paused = true); A.addEventListener('mouseleave', () => paused = false);
+      setInterval(() => { if (!mqA.matches || rm() || paused) return; ann[ai].classList.remove('on'); ai = (ai + 1) % ann.length; ann[ai].classList.add('on'); }, 3500);
+    }
+    const mb = $('.menu-btn'), nav = $('#nav');
+    if (mb && nav) {
+      mb.addEventListener('click', () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Menüyü kapat' : 'Menüyü aç'); });
+      nav.addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) mb.click(); });
+    }
+    $$('.has-sub').forEach(hs => {
+      const nb = hs.querySelector('.nav-btn');
+      const set = o => { hs.classList.toggle('open', o); nb.setAttribute('aria-expanded', o); };
+      nb.addEventListener('click', () => set(!hs.classList.contains('open')));
+      hs.addEventListener('mouseenter', () => nb.setAttribute('aria-expanded', true));
+      hs.addEventListener('mouseleave', () => { if (!hs.classList.contains('open')) nb.setAttribute('aria-expanded', false); });
+      document.addEventListener('click', e => { if (!hs.contains(e.target)) set(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && hs.classList.contains('open')) { set(false); nb.focus(); } });
+    });
+    const sb = $('#srch-btn'), sf = $('#srch'), q = $('#q');
+    if (sb && sf) {
+      const setS = o => { sf.hidden = !o; sb.setAttribute('aria-expanded', o); if (o) q.focus(); else sb.focus(); };
+      sb.addEventListener('click', () => setS(sf.hidden));
+      sf.querySelector('.srch-x').addEventListener('click', () => setS(false));
+      document.addEventListener('click', e => { if (!sf.hidden && !sf.contains(e.target) && !sb.contains(e.target)) { sf.hidden = true; sb.setAttribute('aria-expanded', false); } });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sf.hidden) setS(false); });
+    }
+  }
+
+  /* page transition */
+  function transition() {
+    const pt = $('#pt'); if (!pt) return;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download') || rm()) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || u.protocol.indexOf('http') !== 0) return;
+      if (u.pathname === location.pathname && u.search === location.search) return;
+      if (/^\/(checkout|account|cart\/)/.test(u.pathname)) return;
+      e.preventDefault(); pt.classList.add('leave'); setTimeout(() => { location.href = u.href; }, 210);
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) pt.classList.remove('leave'); });
+  }
+
+  /* product page */
+  function product() {
+    const root = $('[data-product]'); if (!root) return;
+    const stage = $('#stage'), thumbs = $$('.thumbs-v button', root), dots = $$('.dots i', root);
+    const figs = stage ? $$('figure', stage) : [];
+    const go = i => stage.scrollTo({ left: i * stage.clientWidth, behavior: rm() ? 'auto' : 'smooth' });
+    thumbs.forEach(b => b.addEventListener('click', () => go(+b.dataset.i)));
+    if (stage) {
+      stage.addEventListener('scroll', () => { const i = Math.round(stage.scrollLeft / stage.clientWidth); thumbs.forEach((b, k) => b.setAttribute('aria-current', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); }, { passive: true });
+      stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const i = Math.round(stage.scrollLeft / stage.clientWidth) + (e.key === 'ArrowRight' ? 1 : -1); go(Math.max(0, Math.min(figs.length - 1, i))); } });
+      if (matchMedia('(hover:hover) and (pointer:fine)').matches) figs.forEach(f => {
+        const img = f.querySelector('img'); if (!img) return;
+        f.addEventListener('click', () => f.classList.toggle('zoom'));
+        f.addEventListener('mousemove', e => { if (!f.classList.contains('zoom')) return; const r = f.getBoundingClientRect(); img.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; });
+        f.addEventListener('mouseleave', () => f.classList.remove('zoom'));
+      });
+    }
+    const form = $('#pform'), vid = $('#vid'), btn = $('#addbtn'), err = $('#perr'), qty = $('#qty');
+    let variants = []; try { variants = JSON.parse($('#pdata').textContent); } catch (e) {}
+    const pick = () => {
+      const opts = $$('input[data-opt]:checked', form).sort((a, b) => a.dataset.opt - b.dataset.opt).map(i => i.value);
+      const v = variants.find(x => opts.every((o, k) => x.options[k] === o));
+      $$('input[data-opt]:checked', form).forEach(i => { const l = $(`[data-opt-label="${i.dataset.opt}"]`, form); if (l) l.textContent = i.value; });
+      if (!v) { btn.disabled = true; btn.querySelector('span').textContent = 'Bu seçenek yok'; return; }
+      vid.value = v.id;
+      $('#pprice').textContent = formatMoney(v.price);
+      const cmp = $('#pcompare'); const c = D.compareMode === 'percent' ? Math.round(v.price * (100 + D.comparePercent) / 100) : D.compareMode === 'compare' ? (v.compare_at_price || 0) : 0;
+      cmp.innerHTML = c > v.price ? `<s>${formatMoney(c)}</s>` : '';
+      btn.disabled = !v.available; btn.querySelector('span').textContent = v.available ? 'Sepete ekle' : 'Tükendi';
+      const u = new URL(location.href); u.searchParams.set('variant', v.id); history.replaceState(null, '', u);
+      if (v.featured_media) { const i = figs.findIndex(f => f.dataset.media == v.featured_media.id); if (i >= 0) go(i); }
+    };
+    $$('input[data-opt]', form).forEach(i => i.addEventListener('change', pick));
+    $$('.qty [data-q]', form).forEach(b => b.addEventListener('click', () => { qty.value = Math.max(1, Math.min(10, (+qty.value || 1) + +b.dataset.q)); }));
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); err.textContent = ''; btn.disabled = true;
+      try {
+        await addToCart({ items: [{ id: Number(vid.value), quantity: Math.max(1, +qty.value || 1) }] });
+        toast(`${$('h1', root).textContent} ${D.strings.added}`, D.routes.cart, D.strings.goCart);
+      } catch (x) { err.textContent = x.message; }
+      btn.disabled = false;
+    });
+  }
+
+  /* related products */
+  async function related() {
+    const s = $('[data-reco]'); if (!s || s.querySelector('[data-rail]')) return;
+    try {
+      const html = await (await fetch(s.dataset.url)).text();
+      const tmp = document.createElement('div'); tmp.innerHTML = html;
+      const inner = tmp.querySelector('[data-reco]'); if (inner && inner.innerHTML.trim()) { s.innerHTML = inner.innerHTML; rails(s); syncHearts(); }
+    } catch (e) {}
+  }
+
+  /* collection page */
+  function collection() {
+    const fb = $('#fbtn'), panel = $('#fpanel');
+    if (fb && panel) fb.addEventListener('click', () => { const o = panel.hidden; panel.hidden = !o; fb.setAttribute('aria-expanded', o); });
+    const grid = $('#grid'), dens = $('.dens'); if (!grid || !dens) return;
+    const apply = (c, desk) => { $$(desk ? '.dens .d-d' : '.dens .d-m').forEach(x => { x.setAttribute('aria-pressed', x.dataset.c === c); grid.classList.remove(x.dataset.c); }); grid.classList.add(c); };
+    try { const s = JSON.parse(localStorage.getItem('doraine-dens')) || {}; if (s.d) apply(s.d, true); if (s.m) apply(s.m, false); } catch (e) {}
+    dens.addEventListener('click', e => {
+      const b = e.target.closest('[data-c]'); if (!b) return; const desk = b.classList.contains('d-d'); apply(b.dataset.c, desk);
+      try { const s = JSON.parse(localStorage.getItem('doraine-dens')) || {}; s[desk ? 'd' : 'm'] = b.dataset.c; localStorage.setItem('doraine-dens', JSON.stringify(s)); } catch (x) {}
+    });
+  }
+
+  /* cart page */
+  function cart() {
+    const root = $('#cart-root'); if (!root) return;
+    root.addEventListener('click', async e => {
+      const b = e.target.closest('[data-line]'); if (!b) return;
+      const form = $('#cartform'); if (form) form.classList.add('busy');
+      try {
+        const id = root.dataset.section;
+        const r = await fetch(D.routes.cart_change + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ line: +b.dataset.line, quantity: +b.dataset.qty, sections: [id], sections_url: location.pathname }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.description || 'Sepet güncellenemedi.');
+        const tmp = document.createElement('div'); tmp.innerHTML = j.sections[id];
+        const fresh = tmp.querySelector('#cart-root'); if (fresh) root.innerHTML = fresh.innerHTML;
+        setCartCount(j.item_count);
+        if (+b.dataset.qty === 0) toast('Ürün sepetten kaldırıldı');
+      } catch (x) { toast(x.message); if (form) form.classList.remove('busy'); }
+    });
+  }
+
+  /* side cart on desktop */
+  function drawer() {
+    const box = $('#cdrawer'); if (!box || !D.cartDrawer) return;
+    const desk = matchMedia('(min-width:861px)');
+    let last = null;
+    const load = async (html) => {
+      if (!html) { const r = await fetch(`${D.routes.root}?sections=cart-drawer`); const j = await r.json(); html = j['cart-drawer']; }
+      const tmp = document.createElement('div'); tmp.innerHTML = html;
+      const inner = tmp.querySelector('.cd-in'); box.innerHTML = ''; if (inner) box.append(inner);
+    };
+    const open = async () => {
+      last = document.activeElement; document.documentElement.classList.add('cd-open'); document.body.style.overflow = 'hidden';
+      try { await load(); } catch (e) { location.href = D.routes.cart; return; }
+      const x = box.querySelector('.cd-x'); if (x) x.focus(); else box.focus();
+    };
+    const close = () => { document.documentElement.classList.remove('cd-open'); document.body.style.overflow = ''; if (last) last.focus(); };
+    D.openCart = open;
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (a && desk.matches && !e.metaKey && !e.ctrlKey) {
+        const u = new URL(a.href, location.href);
+        if (u.origin === location.origin && u.pathname === D.routes.cart && location.pathname !== D.routes.cart && !a.closest('.cdrawer')) { e.preventDefault(); e.stopPropagation(); open(); return; }
+      }
+      if (e.target.closest('[data-cd-close]')) close();
+    }, true);
+    document.addEventListener('keydown', e => {
+      if (!document.documentElement.classList.contains('cd-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { const f = $$('a[href],button:not([disabled])', box); if (!f.length) return; const first = f[0], lastEl = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); } else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); } }
+    });
+    box.addEventListener('click', async e => {
+      const b = e.target.closest('[data-cd-line]'); if (!b) return;
+      const inn = box.querySelector('.cd-in'); if (inn) inn.classList.add('cd-busy');
+      try {
+        const r = await fetch(D.routes.cart_change + '.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ line: +b.dataset.cdLine, quantity: +b.dataset.cdQty, sections: ['cart-drawer'] }) });
+        const j = await r.json(); if (!r.ok) throw new Error(j.description || 'Sepet güncellenemedi.');
+        await load(j.sections['cart-drawer']); setCartCount(j.item_count);
+        const x = box.querySelector('.cd-x'); if (x) x.focus();
+      } catch (x) { toast(x.message); if (inn) inn.classList.remove('cd-busy'); }
+    });
+  }
+
+  header(); drawer(); transition(); rails(); syncHearts(); product(); related(); collection(); cart();
+  if ($('[data-favorites]')) renderFavs();
+  window.addEventListener('storage', e => { if (e.key === FK) syncHearts(); });
+})();

@@ -1,0 +1,11 @@
+<div class="wrap page-head"><h1>Koleksiyonlar</h1></div>
+<ul class="wrap grid" style="padding-bottom:96px">
+  {%- for c in collections -%}
+    {%- if c.products_count > 0 -%}
+    <li class="card"><a class="shot" href="{{ c.url }}">{% if c.featured_image %}{{ c.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: c.title }}{% endif %}</a><a class="pname" href="{{ c.url }}">{{ c.title }}</a><span class="pfin">{{ c.products_count }} ürün</span></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+{% schema %}
+{ "name": "Koleksiyon listesi", "settings": [] }
+{% endschema %}

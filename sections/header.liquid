@@ -1,0 +1,82 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  capture auto_about
+    render 'page-url', handles: 'hakkimizda,hakkımızda,about,about-us'
+  endcapture
+  capture auto_contact
+    render 'page-url', handles: 'iletisim,iletişim,contact,bize-ulasin'
+  endcapture
+  capture auto_fav
+    render 'page-url', handles: 'favoriler,favorilerim,favorites,wishlist', fallback: '/search?view=favoriler'
+  endcapture
+  assign about_url = section.settings.about_link | default: auto_about
+  assign contact_url = section.settings.contact_link | default: auto_contact
+  assign fav_url = settings.favorites_page.url | default: auto_fav
+  assign shop_active = false
+  if template.name == 'collection' or template.name == 'product' or template.name == 'list-collections'
+    assign shop_active = true
+  endif
+-%}
+<header>
+  <div class="wrap bar">
+    <div>
+      <button class="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">{% render 'icon', name: 'menu' %}</button>
+      <ul class="nav" id="nav">
+        {%- if section.settings.menu != blank and menu.links.size > 0 -%}
+          {%- for link in menu.links -%}
+            {%- if link.links.size > 0 -%}
+              <li class="has-sub">
+                <button class="nav-btn{% if link.active or link.child_active %} cur{% endif %}" aria-expanded="false" aria-controls="sub-{{ forloop.index }}">{{ link.title }}{% render 'icon', name: 'down' %}</button>
+                <ul class="sub" id="sub-{{ forloop.index }}">
+                  {%- for child in link.links -%}<li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a></li>{%- endfor -%}
+                </ul>
+              </li>
+            {%- else -%}
+              <li><a href="{{ link.url }}"{% if link.current or link.active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          <li class="has-sub">
+            <button class="nav-btn{% if shop_active %} cur{% endif %}" aria-expanded="false" aria-controls="sub-urunler">{{ section.settings.products_label }}{% render 'icon', name: 'down' %}</button>
+            <ul class="sub" id="sub-urunler">
+              <li><a href="{{ routes.all_products_collection_url }}">Tüm ürünler</a></li>
+              {%- render 'nav-collections', list: section.settings.collections, collection: collection -%}
+            </ul>
+          </li>
+          <li><a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>Hakkımızda</a></li>
+          <li><a href="{{ contact_url }}"{% if request.path == contact_url %} aria-current="page"{% endif %}>İletişim</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} ana sayfa"></a>
+    <div class="tools">
+      <button class="ico" id="srch-btn" aria-label="Ara" aria-expanded="false" aria-controls="srch">{% render 'icon', name: 'search' %}</button>
+      <a class="ico" href="{{ fav_url }}" id="favs" aria-label="Favoriler">{% render 'icon', name: 'heart' %}<b></b></a>
+      <a class="ico" href="{{ routes.cart_url }}" id="bag" aria-label="Sepet, {{ cart.item_count }} ürün">{% render 'icon', name: 'bag' %}<b{% if cart.item_count > 0 %} class="on"{% endif %}>{{ cart.item_count }}</b></a>
+    </div>
+  </div>
+  <form class="srch" id="srch" role="search" action="{{ routes.search_url }}" method="get" hidden>
+    <input type="hidden" name="type" value="product">
+    <div class="srch-in">
+      <label for="q" class="vh">Ürün ara</label>
+      <input id="q" name="q" type="search" placeholder="Ürün ara" autocomplete="off" value="{{ search.terms | escape }}">
+      <button type="submit" class="srch-go">Ara</button>
+      <button type="button" class="ico srch-x" aria-label="Aramayı kapat">{% render 'icon', name: 'close' %}</button>
+    </div>
+  </form>
+</header>
+
+{% schema %}
+{
+  "name": "Üst menü",
+  "class": "section-header",
+  "settings": [
+    { "type": "paragraph", "content": "Menü seçmezseniz hazır DORAINE menüsü kullanılır: Ürünlerimiz (açılır liste), Hakkımızda, İletişim." },
+    { "type": "text", "id": "products_label", "label": "Ürünler başlığı", "default": "Ürünlerimiz" },
+    { "type": "collection_list", "id": "collections", "label": "Açılır listedeki kategoriler", "info": "Boş bırakılırsa ürünü olan tüm koleksiyonlar listelenir.", "limit": 10 },
+    { "type": "url", "id": "about_link", "label": "Hakkımızda bağlantısı", "info": "Boşsa adresi hakkimizda, about ya da about-us olan sayfa kullanılır." },
+    { "type": "url", "id": "contact_link", "label": "İletişim bağlantısı", "info": "Boşsa adresi iletisim, contact ya da bize-ulasin olan sayfa kullanılır." },
+    { "type": "link_list", "id": "menu", "label": "Kendi menünüz (isteğe bağlı)", "info": "Seçerseniz hazır menünün yerine bu menü gösterilir." }
+  ]
+}
+{% endschema %}

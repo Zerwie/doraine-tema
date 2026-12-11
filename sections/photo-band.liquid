@@ -1,0 +1,51 @@
+<style>
+.band{display:grid;grid-template-columns:1fr 160px 1.4fr;gap:8px;background:var(--brand);color:var(--bg);min-height:min(100svh,860px)}
+.band-text{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(32px,4vw,56px) var(--pad)}
+.band-text h2{max-width:10ch}
+.band-text p{font-size:15px;max-width:38ch;color:var(--tile)}
+.thumbs{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;padding:8px 0;min-height:0}
+.thumbs img{min-height:0;width:100%;height:100%;object-fit:cover}
+.band-big{position:relative;overflow:hidden;margin:8px 8px 8px 0}
+.band-big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (min-width:761px) and (max-width:1023px){.band{grid-template-columns:1fr 1fr;min-height:0;gap:0}.band-big{grid-column:2;grid-row:1;margin:0;aspect-ratio:4/5}.band-text{grid-column:1;grid-row:1}.thumbs{grid-column:1/-1;grid-row:2;grid-template-rows:none;grid-template-columns:repeat(4,1fr);padding:8px}.thumbs img{aspect-ratio:1}}
+@media (max-width:760px){.band{grid-template-columns:1fr;min-height:0;gap:0}.band-text{order:3}.band-big{order:1;margin:0;aspect-ratio:4/5}.thumbs{order:2;grid-template-rows:none;grid-template-columns:repeat(4,1fr);padding:8px}.thumbs img{aspect-ratio:1}}
+</style>
+<section class="band" aria-labelledby="h-{{ section.id }}">
+  <div class="band-text">
+    <h2 id="h-{{ section.id }}">{{ section.settings.heading }}</h2>
+    <p>{{ section.settings.text }}</p>
+  </div>
+  <div class="thumbs">
+    {%- for i in (1..4) -%}
+      {%- liquid
+        assign k = 'thumb_' | append: i
+        assign img = section.settings[k]
+        assign fallback = 't' | append: forloop.index0 | append: '.jpg'
+      -%}
+      {%- if img != blank -%}{{ img | image_url: width: 600 | image_tag: alt: img.alt }}{%- else -%}<img src="{{ fallback | asset_url }}" alt="Bileklik detay fotoğrafı" width="600" height="600">{%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="band-big">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '800,1200,1600', sizes: '(max-width: 760px) 100vw, 50vw' }}
+    {%- else -%}
+      <img src="{{ 'band.jpg' | asset_url }}" alt="Bordo zemin önünde üst üste bileklikler takılı eller" loading="lazy" width="1200" height="1508">
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bordo fotoğraf bandı",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Başlık", "default": "Bilek döndükçe parlayan taşlar" },
+    { "type": "textarea", "id": "text", "label": "Metin", "default": "DORAINE parçaları sade bir kazakla da, akşam elbisesiyle de takılsın diye seçilir. Tek başına ince, üst üste takıldığında güçlü." },
+    { "type": "image_picker", "id": "image", "label": "Büyük fotoğraf (1600×2000)" },
+    { "type": "image_picker", "id": "thumb_1", "label": "Küçük fotoğraf 1 (800×800)" },
+    { "type": "image_picker", "id": "thumb_2", "label": "Küçük fotoğraf 2" },
+    { "type": "image_picker", "id": "thumb_3", "label": "Küçük fotoğraf 3" },
+    { "type": "image_picker", "id": "thumb_4", "label": "Küçük fotoğraf 4" }
+  ],
+  "presets": [{ "name": "Bordo fotoğraf bandı" }]
+}
+{% endschema %}

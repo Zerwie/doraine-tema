@@ -1,0 +1,5 @@
+<div class="wrap page-head"><ol class="crumbs"><li><a href="{{ blog.url }}">{{ blog.title }}</a></li><li>{{ article.title }}</li></ol><h1>{{ article.title }}</h1><p>{{ article.published_at | date: '%d.%m.%Y' }}</p></div>
+<div class="wrap" style="padding-bottom:96px"><div class="prose rte">{{ article.content }}</div></div>
+{% schema %}
+{ "name": "Blog yazısı", "settings": [] }
+{% endschema %}

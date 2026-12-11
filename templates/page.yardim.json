@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "menu_title": "Yardım",
+        "help_handles": "kargo-ve-iade,kargo-iade,kargo,iade,shipping,taki-bakimi,takı-bakımı,bakim,taki-bakim,care,sikca-sorulanlar,sıkça-sorulanlar,sss,faq"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

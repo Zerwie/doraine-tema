@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Alt alan",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "newsletter_heading": "Bülten",
+        "newsletter_text": "Yeni koleksiyonlardan ilk siz haberdar olun.",
+        "copyright": "DORAINE"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

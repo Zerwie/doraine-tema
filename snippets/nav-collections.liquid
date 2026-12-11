@@ -1,0 +1,10 @@
+{%- comment -%} Outputs <li> links for the product categories. Uses the chosen collections, else every collection with products. {%- endcomment -%}
+{%- if list.size > 0 -%}
+  {%- for c in list -%}<li><a href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}</a></li>{%- endfor -%}
+{%- else -%}
+  {%- for c in collections -%}
+    {%- if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
+      <li><a href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

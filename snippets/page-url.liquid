@@ -1,0 +1,23 @@
+{%- comment -%}
+  Outputs the URL of the first page that exists among the given handles (comma separated).
+  When none exists, outputs `fallback` (a page built into the theme), else /pages/<first handle>.
+{%- endcomment -%}
+{%- liquid
+  assign found = ''
+  assign list = handles | remove: ' ' | split: ','
+  for h in list
+    assign p = pages[h]
+    if p != empty and p.url != blank
+      assign found = p.url
+      break
+    endif
+  endfor
+  if found == blank
+    if fallback != blank
+      assign found = fallback
+    else
+      assign found = '/pages/' | append: list.first
+    endif
+  endif
+  echo found
+-%}

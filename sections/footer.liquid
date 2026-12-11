@@ -1,0 +1,148 @@
+{%- liquid
+  capture about_url
+    render 'page-url', handles: 'hakkimizda,hakkımızda,about,about-us'
+  endcapture
+  capture contact_url
+    render 'page-url', handles: 'iletisim,iletişim,contact,bize-ulasin'
+  endcapture
+  capture fav_url
+    render 'page-url', handles: 'favoriler,favorilerim,favorites,wishlist', fallback: '/search?view=favoriler'
+  endcapture
+  if settings.favorites_page != blank
+    assign fav_url = settings.favorites_page.url
+  endif
+-%}
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="news">
+        <span class="logo" role="img" aria-label="{{ shop.name }}"></span>
+        {%- form 'customer', id: 'nf' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label for="mail">{{ section.settings.newsletter_heading }}</label>
+          <p>{{ section.settings.newsletter_text }}</p>
+          {%- if form.posted_successfully? -%}
+            <p class="msg" role="status">Teşekkürler, bültene kaydoldunuz.</p>
+          {%- else -%}
+            <div class="nfrow"><input id="mail" type="email" name="contact[email]" placeholder="E-posta adresiniz" autocomplete="email" required><button>Kaydol</button></div>
+            {%- if form.errors -%}<p class="msg" role="alert">Geçerli bir e-posta adresi yazın.</p>{%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      {%- assign m1 = linklists[section.settings.menu_1] -%}
+      <div><h3>{{ section.settings.menu_1_title }}</h3><ul>
+        {%- if section.settings.menu_1 != blank and m1.links.size > 0 -%}
+          {%- for link in m1.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- else -%}
+          {%- render 'nav-collections', list: section.settings.collections, collection: collection -%}
+          <li><a href="{{ fav_url }}">Favorilerim</a></li>
+          <li><a href="{{ routes.cart_url }}">Sepetim</a></li>
+        {%- endif -%}
+      </ul></div>
+
+      {%- assign m2 = linklists[section.settings.menu_2] -%}
+      <div><h3>{{ section.settings.menu_2_title }}</h3><ul>
+        {%- if section.settings.menu_2 != blank and m2.links.size > 0 -%}
+          {%- for link in m2.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- else -%}
+          {%- render 'help-links' -%}
+        {%- endif -%}
+      </ul></div>
+
+      {%- assign m3 = linklists[section.settings.menu_3] -%}
+      <div><h3>{{ section.settings.menu_3_title }}</h3><ul>
+        {%- if section.settings.menu_3 != blank and m3.links.size > 0 -%}
+          {%- for link in m3.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ about_url }}">Hakkımızda</a></li>
+          <li><a href="{{ contact_url }}">İletişim</a></li>
+          <li><a href="{{ section.settings.instagram_url | default: 'https://www.instagram.com/' }}" rel="noopener">Instagram</a></li>
+        {%- endif -%}
+      </ul></div>
+    </div>
+    <div class="legal"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}</span>{% if section.settings.footer_email != blank %}<a href="mailto:{{ section.settings.footer_email }}" style="text-decoration:none">{{ section.settings.footer_email }}</a>{% endif %}</div>
+  </div>
+</footer>
+<style>.news form{display:block;border:0;max-width:none}.news .nfrow{display:flex;border-bottom:1px solid var(--tile);max-width:380px}.news .nfrow:focus-within{border-color:var(--rose)}</style>
+
+{% schema %}
+{
+  "name": "Alt bilgi",
+  "class": "section-footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Bülten başlığı",
+      "default": "Bülten"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Bülten metni",
+      "default": "Yeni koleksiyonlardan ilk siz haberdar olun."
+    },
+    {
+      "type": "paragraph",
+      "content": "Sütunlara menü seçmezseniz hazır DORAINE bağlantıları kullanılır."
+    },
+    {
+      "type": "text",
+      "id": "menu_1_title",
+      "label": "1. sütun başlığı",
+      "default": "Mağaza"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "1. sütun menüsü (isteğe bağlı)"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "1. sütundaki kategoriler",
+      "limit": 8
+    },
+    {
+      "type": "text",
+      "id": "menu_2_title",
+      "label": "2. sütun başlığı",
+      "default": "Yardım"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "2. sütun menüsü (isteğe bağlı)"
+    },
+    {
+      "type": "text",
+      "id": "menu_3_title",
+      "label": "3. sütun başlığı",
+      "default": "DORAINE"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_3",
+      "label": "3. sütun menüsü (isteğe bağlı)"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram bağlantısı"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Telif satırındaki ad",
+      "default": "DORAINE"
+    },
+    {
+      "type": "text",
+      "id": "footer_email",
+      "label": "Alt satırdaki e-posta",
+      "info": "Örneğin merhaba@doraine.com. Boşsa gösterilmez."
+    }
+  ]
+}
+{% endschema %}

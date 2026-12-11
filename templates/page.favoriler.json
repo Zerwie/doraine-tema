@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "favorites",
+      "settings": {
+        "page_handles": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

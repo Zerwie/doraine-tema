@@ -1,0 +1,60 @@
+{%- comment -%} Side cart, loaded with the Section Rendering API (/?sections=cart-drawer). Not placed on any template. {%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping | default: 0 | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  assign pct = 0
+  if threshold > 0
+    assign pct = cart.total_price | times: 100 | divided_by: threshold
+  endif
+  if pct > 100
+    assign pct = 100
+  endif
+-%}
+<div class="cd-in" data-count="{{ cart.item_count }}">
+  <div class="cd-head">
+    <h2 id="cd-title">Sepetim <span>({{ cart.item_count }})</span></h2>
+    <button type="button" class="ico cd-x" data-cd-close aria-label="Sepeti kapat">{% render 'icon', name: 'close' %}</button>
+  </div>
+  {%- if cart.item_count == 0 -%}
+    <div class="cd-empty">
+      {% render 'icon', name: 'bag' %}
+      <p>Sepetiniz boş.</p>
+      <a class="btn" href="{{ routes.all_products_collection_url }}">Ürünlere göz at</a>
+    </div>
+  {%- else -%}
+    {%- if threshold > 0 -%}
+      <div class="cd-ship">{% if remaining > 0 %}Ücretsiz kargo için <b>{{ remaining | money }}</b> daha ekleyin.{% else %}Kargo bedava.{% endif %}<div class="cd-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="Ücretsiz kargoya ilerleme"><i style="width:{{ pct }}%"></i></div></div>
+    {%- endif -%}
+    <ul class="cd-lines">
+      {%- for item in cart.items -%}
+        <li class="cd-line">
+          <a class="cd-im" href="{{ item.url }}">{% if item.image %}{{ item.image | image_url: width: 200 | image_tag: alt: item.product.title }}{% endif %}</a>
+          <div class="cd-tx">
+            <a class="cd-name" href="{{ item.url }}">{{ item.product.title }}</a>
+            {%- unless item.product.has_only_default_variant -%}<p class="cd-var">{{ item.variant.title }}</p>{%- endunless -%}
+            <div class="cd-row">
+              <div class="cd-qty" role="group" aria-label="{{ item.product.title | escape }} adedi">
+                <button type="button" data-cd-line="{{ forloop.index }}" data-cd-qty="{{ item.quantity | minus: 1 }}" aria-label="Azalt">−</button>
+                <output>{{ item.quantity }}</output>
+                <button type="button" data-cd-line="{{ forloop.index }}" data-cd-qty="{{ item.quantity | plus: 1 }}" aria-label="Artır">+</button>
+              </div>
+              <button type="button" class="cd-rm" data-cd-line="{{ forloop.index }}" data-cd-qty="0">Kaldır</button>
+            </div>
+          </div>
+          <p class="cd-price">{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}{{ item.final_line_price | money }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="cd-foot">
+      {%- for d in cart.cart_level_discount_applications -%}<p class="cd-sum cd-disc"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></p>{%- endfor -%}
+      <p class="cd-sum cd-tot"><span>Toplam</span><span>{{ cart.total_price | money }}</span></p>
+      <p class="cd-note">Kargo ödeme adımında hesaplanır.</p>
+      <form action="{{ routes.cart_url }}" method="post"><button class="btn" type="submit" name="checkout">Ödemeye geç</button></form>
+      <a class="btn line" href="{{ routes.cart_url }}">Sepeti görüntüle</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Yan sepet", "settings": [] }
+{% endschema %}

@@ -1,0 +1,47 @@
+{%- liquid
+  assign show = true
+  if section.settings.page_handles != blank and template.name == 'page'
+    assign hs = section.settings.page_handles | remove: ' ' | split: ','
+    unless hs contains page.handle
+      assign show = false
+    endunless
+  endif
+-%}
+{%- if show -%}
+<style>
+.favs{padding-bottom:clamp(64px,8vw,112px)}
+.empty-fav{text-align:center;padding:40px 0 80px}
+.empty-fav svg{width:56px;height:56px;fill:none;stroke:var(--brand);stroke-width:1.2;margin:0 auto 16px}
+.empty-fav p{color:var(--muted);margin:10px 0 24px}
+</style>
+<div class="wrap page-head">
+  <ol class="crumbs"><li><a href="{{ routes.root_url }}">Ana sayfa</a></li><li>{{ page.title | default: 'Favorilerim' }}</li></ol>
+  <h1>{{ page.title | default: 'Favorilerim' }}</h1>
+  <p>{{ section.settings.text }}</p>
+</div>
+<section class="wrap favs swap" aria-label="Favori ürünler" data-favorites>
+  <ul class="grid" id="fav-grid"></ul>
+  <div class="empty-fav" id="fav-empty" hidden>{% render 'icon', name: 'heart' %}<h2 style="font-size:28px">Henüz favoriniz yok</h2><p>Ürün kartlarındaki kalbe dokunarak beğendiklerinizi buraya ekleyin.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Ürünlere göz at</a></div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Favoriler",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_handles",
+      "label": "Gösterileceği sayfalar",
+      "default": "favoriler,favorilerim,favorites,wishlist",
+      "info": "Bu bölüm yalnızca bu adreslere (sayfa tanıtıcısı) sahip sayfalarda görünür. Virgülle ayırın. Boş bırakırsanız her zaman görünür."
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Metin",
+      "default": "Kalbe dokunduğunuz parçalar bu tarayıcıda saklanır."
+    }
+  ]
+}
+{% endschema %}

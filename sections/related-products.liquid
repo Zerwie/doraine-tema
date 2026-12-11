@@ -1,0 +1,19 @@
+{%- comment -%} Loaded with Shopify's product recommendations: the section fetches itself with ?section_id. {%- endcomment -%}
+<section class="rail-sec swap" id="s-{{ section.id }}" style="padding-top:0" data-reco data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=8" aria-labelledby="h-{{ section.id }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="wrap rail-head"><div><h2 id="h-{{ section.id }}">{{ section.settings.heading }}</h2></div><div><a class="link" href="{{ routes.all_products_collection_url }}">Tümünü gör</a></div></div>
+    <ul class="rail" data-rail>
+      {%- for product in recommendations.products -%}{% render 'product-card', product: product %}{%- endfor -%}
+    </ul>
+    {% render 'rail-foot' %}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Benzer ürünler",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Başlık", "default": "Bunlar da hoşunuza gidebilir" }
+  ]
+}
+{% endschema %}

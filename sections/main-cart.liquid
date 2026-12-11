@@ -1,0 +1,106 @@
+<style>
+.cart{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,4vw,56px);padding-bottom:clamp(64px,8vw,112px);align-items:start}
+.lines{list-style:none;padding:0;border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.line .im{display:block;aspect-ratio:1;background:var(--tile);overflow:hidden}
+.line .im img{width:100%;height:100%;object-fit:cover}
+.line h2{font-size:16px;letter-spacing:0;line-height:1.35}
+.line h2 a{text-decoration:none}.line h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.line .sub2{font-size:14px;color:var(--muted);margin-top:4px}
+.line .row{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.cqty{display:flex;border:1px solid var(--line);height:44px}
+.cqty button{width:40px;background:none;border:0;cursor:pointer;font-size:18px}
+.cqty button:hover{background:var(--tile)}
+.cqty output{width:32px;display:grid;place-items:center;font-weight:500}
+.rm{background:none;border:0;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.rm:hover{color:var(--brand)}
+.lt{font-weight:500;white-space:nowrap;text-align:right}
+.lt s{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.sum{background:var(--tile);padding:28px;position:sticky;top:120px}
+.sum h2{font-size:24px;letter-spacing:-.02em;color:var(--brand);margin-bottom:20px}
+.ship{font-size:14px;margin-bottom:22px}
+.ship .bar2{height:4px;background:rgba(128,0,32,.15);margin-top:10px;position:relative}
+.ship .bar2 i{position:absolute;inset:0 auto 0 0;background:var(--brand)}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:10px;font-size:15px}
+.sum dd{text-align:right}
+.sum .disc{color:var(--brand)}
+.sum .tot{border-top:1px solid rgba(42,10,18,.15);padding-top:14px;margin-top:6px;font-weight:500;font-size:18px}
+.sum .btn{width:100%;margin-top:22px}
+.sum .pay{font-size:13px;color:var(--muted);margin-top:14px}
+.sum textarea{width:100%;margin-top:18px;border:1px solid var(--line);background:#fff;padding:10px;font-size:15px;min-height:80px}
+.empty-cart{text-align:center;padding:40px 0 120px}
+.empty-cart svg{width:56px;height:56px;fill:none;stroke:var(--brand);stroke-width:1.2;margin:0 auto 16px}
+.empty-cart p{color:var(--muted);margin:10px 0 24px}
+.cart.busy{opacity:.6;pointer-events:none}
+@media (max-width:900px){.cart{grid-template-columns:1fr}.sum{position:static}}
+@media (max-width:520px){.line{grid-template-columns:88px minmax(0,1fr)}.line .lt{grid-column:2;text-align:left}}
+</style>
+<div id="cart-root" data-section="{{ section.id }}">
+<div class="wrap page-head">
+  <ol class="crumbs"><li><a href="{{ routes.root_url }}">Ana sayfa</a></li><li>Sepetim</li></ol>
+  <h1>Sepetim</h1>
+</div>
+<div class="wrap">
+{%- if cart.item_count == 0 -%}
+  <div class="empty-cart">{% render 'icon', name: 'bag' %}<h2 style="font-size:28px">Sepetiniz boş</h2><p>Beğendiğiniz parçaları sepete ekleyin, burada görünsün.</p><a class="btn" href="{{ routes.all_products_collection_url }}">Ürünlere göz at</a></div>
+{%- else -%}
+  {%- liquid
+    assign threshold = section.settings.free_shipping | times: 100
+    assign remaining = threshold | minus: cart.total_price
+    assign pct = cart.total_price | times: 100 | divided_by: threshold
+    if pct > 100
+      assign pct = 100
+    endif
+  -%}
+  <form class="cart" action="{{ routes.cart_url }}" method="post" id="cartform">
+    <ul class="lines">
+      {%- for item in cart.items -%}
+        <li class="line">
+          <a class="im" href="{{ item.url }}">{% if item.image %}{{ item.image | image_url: width: 300 | image_tag: alt: item.product.title }}{% endif %}</a>
+          <div>
+            <h2><a href="{{ item.url }}">{{ item.product.title }}</a></h2>
+            <p class="sub2">{% unless item.product.has_only_default_variant %}{{ item.variant.title }} · {% endunless %}{{ item.final_price | money }}</p>
+            {%- for d in item.line_level_discount_allocations -%}<p class="sub2 disc" style="color:var(--brand)">{{ d.discount_application.title }} (−{{ d.amount | money }})</p>{%- endfor -%}
+            <div class="row">
+              <div class="cqty" role="group" aria-label="{{ item.product.title | escape }} adedi">
+                <button type="button" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Azalt">−</button>
+                <output>{{ item.quantity }}</output>
+                <button type="button" data-line="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Artır">+</button>
+              </div>
+              <button type="button" class="rm" data-line="{{ forloop.index }}" data-qty="0">Kaldır</button>
+            </div>
+          </div>
+          <p class="lt">{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}{{ item.final_line_price | money }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <aside class="sum" aria-labelledby="sum-h">
+      <h2 id="sum-h">Sipariş özeti</h2>
+      {%- if section.settings.free_shipping > 0 -%}
+      <div class="ship">{% if remaining > 0 %}Ücretsiz kargo için <b>{{ remaining | money }}</b> daha ekleyin.{% else %}Kargo bedava.{% endif %}<div class="bar2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="Ücretsiz kargoya ilerleme"><i style="width:{{ pct }}%"></i></div></div>
+      {%- endif -%}
+      <dl>
+        <dt>Ara toplam</dt><dd>{{ cart.items_subtotal_price | money }}</dd>
+        {%- for d in cart.cart_level_discount_applications -%}<dt class="disc">{{ d.title }}</dt><dd class="disc">−{{ d.total_allocated_amount | money }}</dd>{%- endfor -%}
+        <dt>Kargo</dt><dd>Ödeme adımında hesaplanır</dd>
+        <dt class="tot">Toplam</dt><dd class="tot">{{ cart.total_price | money_with_currency }}</dd>
+      </dl>
+      {%- if section.settings.show_note -%}<label class="vh" for="note">Sipariş notu</label><textarea id="note" name="note" placeholder="Sipariş notu (örneğin hediye paketi)">{{ cart.note }}</textarea>{%- endif -%}
+      <button class="btn" type="submit" name="checkout">Ödemeye geç</button>
+      {%- if section.settings.pay_text != blank -%}<p class="pay">{{ section.settings.pay_text }}</p>{%- endif -%}
+    </aside>
+  </form>
+{%- endif -%}
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "Sepet",
+  "settings": [
+    { "type": "number", "id": "free_shipping", "label": "Ücretsiz kargo eşiği (TL)", "default": 1500, "info": "Çubuk için kullanılır. Gerçek ücretsiz kargoyu Ayarlar > Gönderim'den tanımlayın." },
+    { "type": "checkbox", "id": "show_note", "label": "Sipariş notu alanını göster", "default": true },
+    { "type": "text", "id": "pay_text", "label": "Ödeme notu", "default": "Kartla ödeme ve kapıda ödeme seçenekleri." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+{
+  "type": "header",
+  "name": "Üst alan",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "a1": {
+          "type": "message",
+          "settings": {
+            "text": "1.500 TL üzeri <strong>ücretsiz kargo</strong>"
+          }
+        },
+        "a2": {
+          "type": "message",
+          "settings": {
+            "text": "1.000 TL üzeri %10 indirim"
+          }
+        },
+        "a3": {
+          "type": "message",
+          "settings": {
+            "text": "Kapıda ödeme imkânı"
+          }
+        }
+      },
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ],
+      "settings": {}
+    },
+    "header": {
+      "type": "header",
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

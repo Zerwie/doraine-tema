@@ -1,0 +1,43 @@
+{%- liquid
+  assign show = true
+  if section.settings.page_handles != blank and template.name == 'page'
+    assign hs = section.settings.page_handles | remove: ' ' | split: ','
+    unless hs contains page.handle
+      assign show = false
+    endunless
+  endif
+-%}
+{%- if show -%}
+<style>
+.ab-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);padding-top:clamp(64px,8vw,120px);padding-bottom:clamp(64px,8vw,120px)}
+.ab-story h2{color:var(--brand);max-width:9ch}
+.ab-story .rte p{font-size:18px;line-height:1.75}
+@media (max-width:860px){.ab-story{grid-template-columns:1fr}}
+</style>
+<section class="wrap ab-story" id="hikaye" aria-labelledby="st-h">
+  <h2 id="st-h">{{ section.settings.heading }}</h2>
+  <div class="prose rte">{{ page.content }}</div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hikâye metni",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_handles",
+      "label": "Gösterileceği sayfalar",
+      "default": "hakkimizda,hakkımızda,about,about-us",
+      "info": "Bu bölüm yalnızca bu adreslere (sayfa tanıtıcısı) sahip sayfalarda görünür. Virgülle ayırın. Boş bırakırsanız her zaman görünür."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Başlık",
+      "default": "Nasıl başladı",
+      "info": "Metin, sayfanın kendi içeriğinden (Online Mağaza > Sayfalar) gelir."
+    }
+  ]
+}
+{% endschema %}

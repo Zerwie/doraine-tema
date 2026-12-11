@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" style="color-scheme:light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#800020">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">
+  {%- endif -%}
+  {%- liquid
+    assign ptitle = page_title
+    if template.name == 'search' and template.suffix != blank
+      case template.suffix
+        when 'favoriler'
+          assign ptitle = 'Favorilerim'
+        when 'kargo-ve-iade'
+          assign ptitle = 'Kargo ve iade'
+        when 'taki-bakimi'
+          assign ptitle = 'Takı bakımı'
+        when 'sss'
+          assign ptitle = 'Sıkça sorulanlar'
+      endcase
+    endif
+  -%}
+  <title>{{ ptitle }}{% if current_page != 1 %} – {{ current_page }}{% endif %}{% unless ptitle contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:site_name" content="{{ shop.name | escape }}">
+  {{ 'figtree-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root{--bg:{{ settings.color_bg }};--tile:{{ settings.color_tile }};--brand:{{ settings.color_brand }};--rose:{{ settings.color_accent }};--ink:{{ settings.color_ink }}}
+  </style>
+  <script>
+    window.DORAINE = {
+      routes: { cart_add: {{ routes.cart_add_url | json }}, cart_change: {{ routes.cart_change_url | json }}, cart: {{ routes.cart_url | json }}, root: {{ routes.root_url | json }}, search: {{ routes.search_url | json }} },
+      cartCount: {{ cart.item_count | json }},
+      moneyFormat: {{ shop.money_format | json }},
+      cartDrawer: {{ settings.cart_drawer | json }},
+      compareMode: {{ settings.compare_mode | json }},
+      comparePercent: {{ settings.compare_percent | json }},
+      strings: { added: "sepete eklendi", goCart: "Sepete git", favAdded: "Favorilere eklendi", favRemoved: "Favorilerden çıkarıldı", goFavs: "Favorilere git", soldOut: "Tükendi" },
+      favsUrl: {%- capture fu -%}{%- render 'page-url', handles: 'favoriler,favorilerim,favorites,wishlist', fallback: '/search?view=favoriler' -%}{%- endcapture -%}{{ settings.favorites_page.url | default: fu | json }}
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body class="tpl-{{ template.name }}{% if template.suffix %} tpl-{{ template.suffix }}{% endif %}">
+  {%- if settings.page_transition -%}
+    <div class="pt" id="pt" aria-hidden="true"><span class="logo"></span></div>
+  {%- endif -%}
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  {% sections 'header-group' %}
+  <main id="icerik">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  {%- if settings.cart_drawer -%}
+    <div class="cd-ov" data-cd-close></div>
+    <aside class="cdrawer" id="cdrawer" role="dialog" aria-modal="true" aria-labelledby="cd-title" tabindex="-1"></aside>
+  {%- endif -%}
+</body>
+</html>

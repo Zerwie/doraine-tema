@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-page",
+      "settings": {
+        "instagram": "@doraine",
+        "page_handles": ""
+      },
+      "blocks": {
+        "b1": {
+          "type": "info",
+          "settings": {
+            "title": "İstanbul",
+            "text": "Yalnızca online satış"
+          }
+        },
+        "b2": {
+          "type": "info",
+          "settings": {
+            "title": "Destek saatleri",
+            "text": "Pazartesi – Cuma\n10.00 – 18.00"
+          }
+        },
+        "b3": {
+          "type": "info",
+          "settings": {
+            "title": "Yanıt süresi",
+            "text": "Mesajlara 1 iş günü içinde dönüyoruz"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

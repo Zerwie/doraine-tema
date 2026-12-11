@@ -1,0 +1,7 @@
+{%- comment -%} The three help links: a real page when one exists, else the page built into the theme. Pass current to mark the open one. {%- endcomment -%}
+{%- capture u1 -%}{%- render 'page-url', handles: 'kargo-ve-iade,kargo-iade,kargo,iade,shipping', fallback: '/search?view=kargo-ve-iade' -%}{%- endcapture -%}
+{%- capture u2 -%}{%- render 'page-url', handles: 'taki-bakimi,takı-bakımı,bakim,taki-bakim,care', fallback: '/search?view=taki-bakimi' -%}{%- endcapture -%}
+{%- capture u3 -%}{%- render 'page-url', handles: 'sikca-sorulanlar,sıkça-sorulanlar,sss,faq', fallback: '/search?view=sss' -%}{%- endcapture -%}
+<li><a href="{{ u1 }}"{% if current == 1 %} aria-current="page"{% endif %}>Kargo ve iade</a></li>
+<li><a href="{{ u2 }}"{% if current == 2 %} aria-current="page"{% endif %}>Takı bakımı</a></li>
+<li><a href="{{ u3 }}"{% if current == 3 %} aria-current="page"{% endif %}>Sıkça sorulanlar</a></li>
