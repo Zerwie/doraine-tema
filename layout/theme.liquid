@@ -40,6 +40,7 @@
       cartDrawer: {{ settings.cart_drawer | json }},
       compareMode: {{ settings.compare_mode | json }},
       comparePercent: {{ settings.compare_percent | json }},
+      compareAmount: {{ settings.compare_amount | json }},
       strings: { added: "sepete eklendi", goCart: "Sepete git", favAdded: "Favorilere eklendi", favRemoved: "Favorilerden çıkarıldı", goFavs: "Favorilere git", soldOut: "Tükendi" },
       favsUrl: {%- capture fu -%}{%- render 'page-url', handles: 'favoriler,favorilerim,favorites,wishlist', fallback: '/search?view=favoriler' -%}{%- endcapture -%}{{ settings.favorites_page.url | default: fu | json }}
     };

@@ -51,6 +51,10 @@
         "label": "Üstü çizili fiyat",
         "options": [
           {
+            "value": "fixed",
+            "label": "Fiyatın belirli bir tutar fazlası"
+          },
+          {
             "value": "percent",
             "label": "Fiyatın belirli bir yüzde fazlası"
           },
@@ -63,7 +67,13 @@
             "label": "Gösterme"
           }
         ],
-        "default": "percent"
+        "default": "fixed"
+      },
+      {
+        "type": "number",
+        "id": "compare_amount",
+        "label": "Eklenecek tutar (TL)",
+        "default": 200
       },
       {
         "type": "range",

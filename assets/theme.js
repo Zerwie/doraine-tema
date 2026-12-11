@@ -170,7 +170,7 @@
       if (!v) { btn.disabled = true; btn.querySelector('span').textContent = 'Bu seçenek yok'; return; }
       vid.value = v.id;
       $('#pprice').textContent = formatMoney(v.price);
-      const cmp = $('#pcompare'); const c = D.compareMode === 'percent' ? Math.round(v.price * (100 + D.comparePercent) / 100) : D.compareMode === 'compare' ? (v.compare_at_price || 0) : 0;
+      const cmp = $('#pcompare'); const c = D.compareMode === 'fixed' ? v.price + Math.round((D.compareAmount || 0) * 100) : D.compareMode === 'percent' ? Math.round(v.price * (100 + D.comparePercent) / 100) : D.compareMode === 'compare' ? (v.compare_at_price || 0) : 0;
       cmp.innerHTML = c > v.price ? `<s>${formatMoney(c)}</s>` : '';
       btn.disabled = !v.available; btn.querySelector('span').textContent = v.available ? 'Sepete ekle' : 'Tükendi';
       const u = new URL(location.href); u.searchParams.set('variant', v.id); history.replaceState(null, '', u);
