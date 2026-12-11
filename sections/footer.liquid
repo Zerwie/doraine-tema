@@ -61,7 +61,7 @@
         {%- endif -%}
       </ul></div>
     </div>
-    <div class="legal"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}</span>{% if section.settings.footer_email != blank %}<a href="mailto:{{ section.settings.footer_email }}" style="text-decoration:none">{{ section.settings.footer_email }}</a>{% endif %}</div>
+    <div class="legal"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}. Tüm hakları saklıdır.</span>{% if section.settings.footer_email != blank %}<a href="mailto:{{ section.settings.footer_email }}" style="text-decoration:none">{{ section.settings.footer_email }}</a>{% endif %}</div>
   </div>
 </footer>
 <style>.news form{display:block;border:0;max-width:none}.news .nfrow{display:flex;border-bottom:1px solid var(--tile);max-width:380px}.news .nfrow:focus-within{border-color:var(--rose)}</style>
