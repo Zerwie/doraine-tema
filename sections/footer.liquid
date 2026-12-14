@@ -5,12 +5,6 @@
   capture contact_url
     render 'page-url', handles: 'iletisim,iletişim,contact,bize-ulasin'
   endcapture
-  capture fav_url
-    render 'page-url', handles: 'favoriler,favorilerim,favorites,wishlist', fallback: '/search?view=favoriler'
-  endcapture
-  if settings.favorites_page != blank
-    assign fav_url = settings.favorites_page.url
-  endif
 -%}
 <footer>
   <div class="wrap">
