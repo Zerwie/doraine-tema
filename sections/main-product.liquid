@@ -1,13 +1,13 @@
 <style>
-.pd{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-top:20px;padding-bottom:clamp(56px,7vw,96px)}
-.gal{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-top:20px;padding-bottom:clamp(56px,7vw,96px)}
+.gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;max-width:min(720px,calc((100svh - 140px) + 84px))}
 .thumbs-v{display:grid;gap:8px;list-style:none;padding:0;position:sticky;top:120px}
-.thumbs-v button{display:block;width:84px;aspect-ratio:1;padding:0;border:1px solid transparent;background:var(--tile);cursor:pointer;overflow:hidden}
+.thumbs-v button{display:block;width:72px;aspect-ratio:1;padding:0;border:1px solid transparent;background:var(--tile);cursor:pointer;overflow:hidden}
 .thumbs-v button[aria-current=true]{border-color:var(--brand)}
 .thumbs-v img{width:100%;height:100%;object-fit:cover}
 .stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--tile)}
 .stage::-webkit-scrollbar{display:none}
-.stage figure{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;margin:0;overflow:hidden;cursor:zoom-in}
+.stage figure{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1;margin:0;overflow:hidden;cursor:zoom-in}
 .stage img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .stage figure.zoom{cursor:zoom-out}.stage figure.zoom img{transform:scale(1.8)}
 .dots{display:none;justify-content:center;gap:6px;margin-top:12px}
@@ -79,7 +79,7 @@
                 endif
                 assign alt = m.alt | default: product.title
               -%}
-              <figure data-media="{{ m.id }}">{{ m | image_url: width: 1400 | image_tag: widths: '600,900,1200,1400', sizes: '(max-width: 900px) 100vw, 55vw', loading: ld, alt: alt }}</figure>
+              <figure data-media="{{ m.id }}">{{ m | image_url: width: 1400 | image_tag: widths: '600,900,1200,1400', sizes: '(max-width: 900px) 100vw, 45vw', loading: ld, alt: alt }}</figure>
             {%- else -%}
               <figure class="ph-img">{{ 'product-1' | placeholder_svg_tag }}</figure>
             {%- endfor -%}
