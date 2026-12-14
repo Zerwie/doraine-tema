@@ -17,7 +17,6 @@
 
 /* campaign slides */
 .kick{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
-.kick i{width:12px;height:12px;background:var(--rose);flex:none}
 .big{font-size:clamp(52px,7.4vw,124px);font-weight:700;letter-spacing:-.045em;line-height:.9;margin:clamp(18px,2vw,28px) 0 clamp(14px,1.4vw,20px)}
 .hsub{font-size:clamp(16px,1.5vw,22px);line-height:1.35;max-width:30ch}
 .cta{display:inline-flex;align-items:center;gap:28px;min-height:54px;padding:0 26px 0 30px;margin-top:clamp(24px,2.6vw,40px);background:var(--brand);color:var(--bg);font-size:16px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease),gap .2s var(--ease)}
@@ -33,7 +32,6 @@
 .s-over{color:var(--bg)}
 .s-over::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,10,18,.62) 0%,rgba(42,10,18,.25) 45%,transparent 70%);pointer-events:none}
 .s-over .tx{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 clamp(24px,4.4vw,80px)}
-.s-over .kick i{background:var(--bg)}
 .s-over .cta{background:var(--bg);color:var(--brand)}
 .s-over .cta:hover{background:var(--tile)}
 
@@ -97,7 +95,7 @@
         {%- when 'split' -%}
           <div class="slide s-split" data-light="true" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
             <div class="tx">
-              {%- if b.kicker != blank -%}<p class="kick"><i></i>{{ b.kicker }}</p>{%- endif -%}
+              {%- if b.kicker != blank -%}<p class="kick">{{ b.kicker }}</p>{%- endif -%}
               <h2 class="big">{{ b.heading | newline_to_br }}</h2>
               {%- if b.text != blank -%}<p class="hsub">{{ b.text | newline_to_br }}</p>{%- endif -%}
               {%- if b.button != blank -%}<a class="cta" href="{{ link }}">{{ b.button }}{{ arrow }}</a>{%- endif -%}
@@ -111,7 +109,7 @@
           <div class="slide s-over" data-light="false" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
             {%- if b.image != blank -%}{{ b.image | image_url: width: 2400 | image_tag: class: 'fill', loading: ld, widths: '1000,1600,2400', sizes: '100vw' }}{%- else -%}<img class="fill" src="{{ 'band.jpg' | asset_url }}" alt="" loading="{{ ld }}" width="1200" height="1508" style="object-position:50% 60%">{%- endif -%}
             <div class="tx">
-              {%- if b.kicker != blank -%}<p class="kick"><i></i>{{ b.kicker }}</p>{%- endif -%}
+              {%- if b.kicker != blank -%}<p class="kick">{{ b.kicker }}</p>{%- endif -%}
               <h2 class="big">{{ b.heading | newline_to_br }}</h2>
               {%- if b.text != blank -%}<p class="hsub">{{ b.text | newline_to_br }}</p>{%- endif -%}
               {%- if b.button != blank -%}<a class="cta" href="{{ link }}">{{ b.button }}{{ arrow }}</a>{%- endif -%}
