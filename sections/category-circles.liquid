@@ -1,0 +1,95 @@
+<style>
+.ccs{padding:clamp(40px,5vw,72px) 0}
+.ccs h2{font-size:15px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--ink);margin-bottom:28px}
+.ccs ul{display:flex;justify-content:center;gap:clamp(20px,3vw,44px);list-style:none;margin:0;padding:4px var(--pad);overflow-x:auto;scrollbar-width:none}
+.ccs ul::-webkit-scrollbar{display:none}
+.ccs li{flex:none}
+.cc{display:flex;flex-direction:column;align-items:center;gap:16px;text-decoration:none;color:var(--ink)}
+.cc-img{width:clamp(84px,7.5vw,112px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 0 0 4px var(--bg),0 0 0 5px transparent;transition:box-shadow .25s var(--ease),border-color .25s var(--ease)}
+.cc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.cc-name{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:color .2s var(--ease)}
+.cc:hover .cc-img,.cc:focus-visible .cc-img{border-color:var(--brand);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--brand)}
+.cc:hover .cc-img img{transform:scale(1.06)}
+.cc:hover .cc-name{color:var(--brand)}
+@media (max-width:760px){.ccs ul{justify-content:flex-start}}
+</style>
+<section class="ccs" aria-label="{{ section.settings.heading | default: 'Kategoriler' }}">
+  {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+  <ul>
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.collection != blank -%}
+          {% render 'category-circle', c: block.settings.collection, label: block.settings.label, image: block.settings.image, attrs: block.shopify_attributes %}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- liquid
+        assign groups = 'bileklik,bileklikler|kolye,kolyeler|kupe,küpe,kupeler,küpeler' | split: '|'
+        assign keys = 'bileklik|kolye|küpe,kupe' | split: '|'
+        assign labels = 'Bileklik,Kolye,Küpe' | split: ','
+        assign used = ','
+      -%}
+      {%- for group in groups -%}
+        {%- liquid
+          assign found = nil
+          assign hs = group | split: ','
+          for h in hs
+            assign cc = collections[h]
+            if cc != empty and cc.handle != blank
+              assign found = cc
+              break
+            endif
+          endfor
+          unless found
+            assign words = keys[forloop.index0] | split: ','
+            for c in collections
+              assign t = c.title | downcase
+              for w in words
+                if t contains w and c.handle != 'all'
+                  assign found = c
+                  break
+                endif
+              endfor
+              if found
+                break
+              endif
+            endfor
+          endunless
+        -%}
+        {%- if found -%}
+          {%- assign used = used | append: found.handle | append: ',' -%}
+          {% render 'category-circle', c: found, label: labels[forloop.index0] %}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for c in collections -%}
+        {%- assign key = ',' | append: c.handle | append: ',' -%}
+        {%- if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
+          {%- unless used contains key -%}{% render 'category-circle', c: c %}{%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Kategori düğmeleri",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Başlık (isteğe bağlı)" },
+    { "type": "paragraph", "content": "Kategori eklemezseniz Bileklik, Kolye, Küpe ve ürünü olan diğer koleksiyonlar kendiliğinden gösterilir. Görsel seçilmezse koleksiyonun ilk ürününün fotoğrafı kullanılır." }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Kategori",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Koleksiyon" },
+        { "type": "text", "id": "label", "label": "Yazı (boşsa koleksiyon adı)" },
+        { "type": "image_picker", "id": "image", "label": "Görsel (kare, beyaz zemin önerilir)" }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [{ "name": "Kategori düğmeleri" }]
+}
+{% endschema %}

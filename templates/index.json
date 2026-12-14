@@ -27,11 +27,16 @@
     "story": {
       "type": "story",
       "settings": {}
+    },
+    "cats": {
+      "type": "category-circles",
+      "settings": {}
     }
   },
   "order": [
     "hero",
     "best",
+    "cats",
     "band",
     "new",
     "story"

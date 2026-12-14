@@ -1,0 +1,17 @@
+{%- comment -%} One round category button. Accepts: c (collection), label, image (optional image setting). {%- endcomment -%}
+{%- liquid
+  assign img = image
+  if img == blank
+    assign img = c.image
+  endif
+  if img == blank
+    assign img = c.products.first.featured_media
+  endif
+  assign name = label | default: c.title
+-%}
+<li {{ attrs }}>
+  <a class="cc" href="{{ c.url }}">
+    <span class="cc-img">{%- if img != blank -%}{{ img | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+    <span class="cc-name">{{ name }}</span>
+  </a>
+</li>
