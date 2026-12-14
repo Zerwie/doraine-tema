@@ -72,16 +72,12 @@
   <h1>{{ collection.title }}</h1>
   {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
 </div>
-{%- if section.settings.tabs.size > 0 -%}
 <nav class="cats-wrap" aria-label="Kategoriler">
   <ul class="cats">
     <li><a href="{{ routes.all_products_collection_url }}" aria-current="{% if collection.handle == 'all' %}true{% else %}false{% endif %}">Tümü<small>{{ collections.all.products_count }}</small></a></li>
-    {%- for c in section.settings.tabs -%}
-      <li><a href="{{ c.url }}" aria-current="{% if c.handle == collection.handle %}true{% else %}false{% endif %}">{{ c.title }}<small>{{ c.products_count }}</small></a></li>
-    {%- endfor -%}
+    {%- render 'nav-collections', list: section.settings.tabs, collection: collection, style: 'tab' -%}
   </ul>
 </nav>
-{%- endif -%}
 {%- paginate collection.products by section.settings.per_page -%}
 <form class="wrap" id="cform" action="{{ collection.url }}" method="get">
   <div class="lbar">
@@ -157,7 +153,7 @@
 {
   "name": "Ürün listesi",
   "settings": [
-    { "type": "collection_list", "id": "tabs", "label": "Kategori sekmeleri", "info": "Örneğin Bileklik, Kolye, Küpe koleksiyonlarını seçin. 'Tümü' sekmesi kendiliğinden eklenir.", "limit": 10 },
+    { "type": "collection_list", "id": "tabs", "label": "Kategori sekmeleri", "info": "Boş bırakılırsa Bileklik, Kolye, Küpe ve ürünü olan diğer koleksiyonlar gösterilir.", "limit": 10 },
     { "type": "range", "id": "per_page", "label": "Sayfa başına ürün", "min": 8, "max": 48, "step": 4, "default": 24 }
   ]
 }

@@ -1,10 +1,48 @@
-{%- comment -%} Outputs <li> links for the product categories. Uses the chosen collections, else every collection with products. {%- endcomment -%}
+{%- comment -%}
+  Outputs <li> links for the product categories.
+  Uses the chosen collections; else Bileklikler, Kolyeler, Küpeler (found by their usual addresses, shown even while empty)
+  followed by any other collection that has products.
+  style: 'tab' renders the big tabs of the products page (with counts).
+{%- endcomment -%}
+{%- liquid
+  assign defaults = 'bileklik,bileklikler,bracelets|kolye,kolyeler,necklaces|kupe,küpe,kupeler,küpeler,earrings' | split: '|'
+  assign labels = 'Bileklikler,Kolyeler,Küpeler' | split: ','
+  if style == 'tab'
+    assign labels = 'Bileklik,Kolye,Küpe' | split: ','
+  endif
+  assign used = ','
+-%}
 {%- if list.size > 0 -%}
-  {%- for c in list -%}<li><a href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}</a></li>{%- endfor -%}
+  {%- for c in list -%}
+    <li><a href="{{ c.url }}"{% if style == 'tab' %} aria-current="{% if c.handle == collection.handle %}true{% else %}false{% endif %}"{% elsif c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}{% if style == 'tab' %}<small>{{ c.products_count }}</small>{% endif %}</a></li>
+  {%- endfor -%}
 {%- else -%}
+  {%- for group in defaults -%}
+    {%- liquid
+      assign hs = group | split: ','
+      assign found = nil
+      for h in hs
+        assign cc = collections[h]
+        if cc != empty and cc.handle != blank
+          assign found = cc
+          break
+        endif
+      endfor
+      assign label = labels[forloop.index0]
+    -%}
+    {%- if found -%}
+      {%- assign used = used | append: found.handle | append: ',' -%}
+      <li><a href="{{ found.url }}"{% if style == 'tab' %} aria-current="{% if found.handle == collection.handle %}true{% else %}false{% endif %}"{% elsif found.handle == collection.handle %} aria-current="page"{% endif %}>{{ label }}{% if style == 'tab' %}<small>{{ found.products_count }}</small>{% endif %}</a></li>
+    {%- else -%}
+      <li><a href="{{ routes.collections_url }}/{{ hs.first }}"{% if style == 'tab' %} aria-current="false"{% endif %}>{{ label }}{% if style == 'tab' %}<small>0</small>{% endif %}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
   {%- for c in collections -%}
+    {%- assign key = ',' | append: c.handle | append: ',' -%}
     {%- if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
-      <li><a href="{{ c.url }}"{% if c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}</a></li>
+      {%- unless used contains key -%}
+        <li><a href="{{ c.url }}"{% if style == 'tab' %} aria-current="{% if c.handle == collection.handle %}true{% else %}false{% endif %}"{% elsif c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}{% if style == 'tab' %}<small>{{ c.products_count }}</small>{% endif %}</a></li>
+      {%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endif -%}
