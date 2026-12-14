@@ -7,6 +7,7 @@
 {%- liquid
   assign defaults = 'bileklik,bileklikler,bracelets|kolye,kolyeler,necklaces|kupe,küpe,kupeler,küpeler,earrings' | split: '|'
   assign labels = 'Bileklikler,Kolyeler,Küpeler' | split: ','
+  assign keys = 'bileklik,bracelet|kolye,necklace|küpe,kupe,earring' | split: '|'
   if style == 'tab'
     assign labels = 'Bileklik,Kolye,Küpe' | split: ','
   endif
@@ -28,13 +29,32 @@
           break
         endif
       endfor
+      comment
+        Not found by address: look for a collection whose title contains the word (Kolye, Küpeler, ...).
+      endcomment
+      unless found
+        assign words = keys[forloop.index0] | split: ','
+        for c in collections
+          assign t = c.title | downcase
+          for w in words
+            if t contains w and c.handle != 'all'
+              assign found = c
+              break
+            endif
+          endfor
+          if found
+            break
+          endif
+        endfor
+      endunless
       assign label = labels[forloop.index0]
     -%}
     {%- if found -%}
       {%- assign used = used | append: found.handle | append: ',' -%}
       <li><a href="{{ found.url }}"{% if style == 'tab' %} aria-current="{% if found.handle == collection.handle %}true{% else %}false{% endif %}"{% elsif found.handle == collection.handle %} aria-current="page"{% endif %}>{{ label }}{% if style == 'tab' %}<small>{{ found.products_count }}</small>{% endif %}</a></li>
     {%- else -%}
-      <li><a href="{{ routes.collections_url }}/{{ hs.first }}"{% if style == 'tab' %} aria-current="false"{% endif %}>{{ label }}{% if style == 'tab' %}<small>0</small>{% endif %}</a></li>
+      {%- assign q = keys[forloop.index0] | split: ',' | first -%}
+      <li><a href="{{ routes.search_url }}?type=product&amp;q={{ q | url_encode }}"{% if style == 'tab' %} aria-current="false"{% endif %}>{{ label }}{% if style == 'tab' %}<small>–</small>{% endif %}</a></li>
     {%- endif -%}
   {%- endfor -%}
   {%- for c in collections -%}
