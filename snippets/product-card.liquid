@@ -2,7 +2,10 @@
 {%- liquid
   assign v = product.selected_or_first_available_variant
   assign img1 = product.featured_media
-  assign img2 = product.media[1]
+  assign img2 = product.media[2]
+  if img2 == nil
+    assign img2 = product.media[1]
+  endif
 -%}
 <li class="card" data-handle="{{ product.handle }}">
   <div class="shot">
