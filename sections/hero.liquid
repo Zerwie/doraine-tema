@@ -107,7 +107,7 @@
           </div>
         {%- when 'overlay' -%}
           <div class="slide s-over" data-light="false" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
-            {%- if b.image != blank -%}{{ b.image | image_url: width: 2400 | image_tag: class: 'fill', loading: ld, widths: '1000,1600,2400', sizes: '100vw' }}{%- else -%}<img class="fill" src="{{ 'band.jpg' | asset_url }}" alt="" loading="{{ ld }}" width="1200" height="1508" style="object-position:50% 60%">{%- endif -%}
+            {%- if b.image != blank -%}{{ b.image | image_url: width: 2400 | image_tag: class: 'fill', loading: ld, widths: '1000,1600,2400', sizes: '100vw' }}{%- else -%}<img class="fill" src="{{ 'hero-3.jpg' | asset_url }}" alt="" loading="{{ ld }}" width="2400" height="1350" style="object-position:82% 50%">{%- endif -%}
             <div class="tx">
               {%- if b.kicker != blank -%}<p class="kick">{{ b.kicker }}</p>{%- endif -%}
               <h2 class="big">{{ b.heading | newline_to_br }}</h2>
