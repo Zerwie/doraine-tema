@@ -1,0 +1,10 @@
+{%- comment -%} Echoes the struck-through total of a cart line in cents (0 when none). Accepts: item. {%- endcomment -%}
+{%- capture c -%}{%- render 'compare-amount', price: item.variant.price, compare_at: item.variant.compare_at_price -%}{%- endcapture -%}
+{%- liquid
+  assign unit = c | strip | plus: 0
+  assign line = unit | times: item.quantity
+  if line <= item.original_line_price
+    assign line = 0
+  endif
+  echo line
+-%}

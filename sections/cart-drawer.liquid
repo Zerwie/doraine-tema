@@ -41,13 +41,33 @@
               <button type="button" class="cd-rm" data-cd-line="{{ forloop.index }}" data-cd-qty="0">Kaldır</button>
             </div>
           </div>
-          <p class="cd-price">{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}{{ item.final_line_price | money }}</p>
+          <p class="cd-price">{%- capture lc -%}{%- render 'line-compare', item: item -%}{%- endcapture -%}{%- assign lc = lc | strip | plus: 0 -%}{%- if lc > 0 -%}<s>{{ lc | money }}</s>{%- elsif item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}{{ item.final_line_price | money }}</p>
         </li>
       {%- endfor -%}
     </ul>
     <div class="cd-foot">
+{%- liquid
+  assign item_savings = 0
+  for item in cart.items
+    capture lc
+      render 'line-compare', item: item
+    endcapture
+    assign lc = lc | strip | plus: 0
+    if lc > 0
+      assign d = lc | minus: item.original_line_price
+      assign item_savings = item_savings | plus: d
+    endif
+  endfor
+  assign compare_subtotal = cart.items_subtotal_price | plus: item_savings
+  assign total_savings = item_savings | plus: cart.total_discount
+-%}
+      {%- if item_savings > 0 -%}
+        <p class="cd-sum"><span>Ara toplam</span><span><s style="color:var(--muted);font-size:13px;margin-right:8px">{{ compare_subtotal | money }}</s>{{ cart.items_subtotal_price | money }}</span></p>
+        <p class="cd-sum cd-disc"><span>Ürün indirimi</span><span>−{{ item_savings | money }}</span></p>
+      {%- endif -%}
       {%- for d in cart.cart_level_discount_applications -%}<p class="cd-sum cd-disc"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></p>{%- endfor -%}
       <p class="cd-sum cd-tot"><span>Toplam</span><span>{{ cart.total_price | money }}</span></p>
+      {%- if total_savings > 0 -%}<p class="cd-save">Bu siparişte <b>{{ total_savings | money }}</b> kazanıyorsunuz.</p>{%- endif -%}
       <p class="cd-note">Kargo ödeme adımında hesaplanır.</p>
       <form action="{{ routes.cart_url }}" method="post"><button class="btn" type="submit" name="checkout">Ödemeye geç</button></form>
       <a class="btn line" href="{{ routes.cart_url }}">Sepeti görüntüle</a>

@@ -70,7 +70,7 @@
               <button type="button" class="rm" data-line="{{ forloop.index }}" data-qty="0">Kaldır</button>
             </div>
           </div>
-          <p class="lt">{% if item.original_line_price > item.final_line_price %}<s>{{ item.original_line_price | money }}</s>{% endif %}{{ item.final_line_price | money }}</p>
+          <p class="lt">{%- capture lc -%}{%- render 'line-compare', item: item -%}{%- endcapture -%}{%- assign lc = lc | strip | plus: 0 -%}{%- if lc > 0 -%}<s>{{ lc | money }}</s>{%- elsif item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}{{ item.final_line_price | money }}</p>
         </li>
       {%- endfor -%}
     </ul>
@@ -79,11 +79,32 @@
       {%- if section.settings.free_shipping > 0 -%}
       <div class="ship">{% if remaining > 0 %}Ücretsiz kargo için <b>{{ remaining | money }}</b> daha ekleyin.{% else %}Kargo bedava.{% endif %}<div class="bar2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="Ücretsiz kargoya ilerleme"><i style="width:{{ pct }}%"></i></div></div>
       {%- endif -%}
+{%- liquid
+  assign item_savings = 0
+  for item in cart.items
+    capture lc
+      render 'line-compare', item: item
+    endcapture
+    assign lc = lc | strip | plus: 0
+    if lc > 0
+      assign d = lc | minus: item.original_line_price
+      assign item_savings = item_savings | plus: d
+    endif
+  endfor
+  assign compare_subtotal = cart.items_subtotal_price | plus: item_savings
+  assign total_savings = item_savings | plus: cart.total_discount
+-%}
       <dl>
-        <dt>Ara toplam</dt><dd>{{ cart.items_subtotal_price | money }}</dd>
+        {%- if item_savings > 0 -%}
+          <dt>Ara toplam</dt><dd><s style="color:var(--muted);font-size:14px;margin-right:8px">{{ compare_subtotal | money }}</s>{{ cart.items_subtotal_price | money }}</dd>
+          <dt class="disc">Ürün indirimi</dt><dd class="disc">−{{ item_savings | money }}</dd>
+        {%- else -%}
+          <dt>Ara toplam</dt><dd>{{ cart.items_subtotal_price | money }}</dd>
+        {%- endif -%}
         {%- for d in cart.cart_level_discount_applications -%}<dt class="disc">{{ d.title }}</dt><dd class="disc">−{{ d.total_allocated_amount | money }}</dd>{%- endfor -%}
         <dt>Kargo</dt><dd>Ödeme adımında hesaplanır</dd>
         <dt class="tot">Toplam</dt><dd class="tot">{{ cart.total_price | money_with_currency }}</dd>
+        {%- if total_savings > 0 -%}<dt class="save" style="grid-column:1/-1;font-size:14px;color:var(--brand);background:rgba(128,0,32,.07);padding:10px 12px;margin-top:6px">Bu siparişte <b>{{ total_savings | money }}</b> kazanıyorsunuz.</dt>{%- endif -%}
       </dl>
       {%- if section.settings.show_note -%}<label class="vh" for="note">Sipariş notu</label><textarea id="note" name="note" placeholder="Sipariş notu (örneğin hediye paketi)">{{ cart.note }}</textarea>{%- endif -%}
       <button class="btn" type="submit" name="checkout">Ödemeye geç</button>

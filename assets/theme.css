@@ -262,3 +262,6 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:3px}
 .cpromo svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.5}
 .shot:has(.cpromo) .add{bottom:42px}
 @media (max-width:760px){.dbadge{top:8px;left:8px;font-size:10px;padding:6px 8px}.cpromo{font-size:10.5px;min-height:28px;gap:6px}.cpromo svg{width:13px;height:13px}}
+
+.cd-save{font-size:13px;color:var(--brand);background:rgba(128,0,32,.07);padding:9px 12px}
+.cd-price s,.lt s{color:var(--brand)}
