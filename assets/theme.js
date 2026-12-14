@@ -290,7 +290,34 @@
     wrap.addEventListener('focusin', () => wrap.classList.remove('hide'));
   }
 
-  header(); smartHeader(); drawer(); transition(); rails(); syncHearts(); product(); related(); collection(); cart();
+  /* hero slider: swipe/scroll-snap, dots, autoplay that pauses on hover, focus and touch */
+  function slider() {
+    $$('[data-slider]').forEach(root => {
+      const track = $('[data-track]', root), slides = [...track.children], dots = $$('[data-dots] button', root), dotsBox = $('[data-dots]', root);
+      if (slides.length < 2) return;
+      let i = 0, timer = null, paused = false;
+      const sec = +root.dataset.autoplay || 0;
+      const go = (n, smooth = true) => { i = (n + slides.length) % slides.length; track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !rm() ? 'smooth' : 'auto' }); };
+      const mark = () => {
+        i = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((d, k) => d.setAttribute('aria-current', k === i));
+        if (dotsBox) dotsBox.classList.toggle('on-light', slides[i] && slides[i].dataset.light === 'true');
+        slides.forEach((s, k) => s.toggleAttribute('inert', k !== i));
+      };
+      track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(mark, 60); }, { passive: true });
+      dots.forEach((d, k) => d.addEventListener('click', () => { go(k); restart(); }));
+      root.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(i + 1); restart(); } if (e.key === 'ArrowLeft') { go(i - 1); restart(); } });
+      const tick = () => { if (!paused && !document.hidden) go(i + 1); };
+      const restart = () => { clearInterval(timer); if (sec > 0 && !rm()) timer = setInterval(tick, sec * 1000); };
+      root.addEventListener('mouseenter', () => paused = true); root.addEventListener('mouseleave', () => paused = false);
+      root.addEventListener('focusin', () => paused = true); root.addEventListener('focusout', () => paused = false);
+      track.addEventListener('touchstart', () => { paused = true; }, { passive: true }); track.addEventListener('touchend', () => { setTimeout(() => paused = false, 4000); }, { passive: true });
+      addEventListener('resize', () => go(i, false));
+      mark(); restart();
+    });
+  }
+
+  header(); smartHeader(); drawer(); transition(); slider(); rails(); syncHearts(); product(); related(); collection(); cart();
   if ($('[data-favorites]')) renderFavs();
   window.addEventListener('storage', e => { if (e.key === FK) syncHearts(); });
 })();

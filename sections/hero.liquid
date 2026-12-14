@@ -1,43 +1,175 @@
 <style>
-.hero{position:relative;height:calc(100svh - 99px);min-height:520px;max-height:900px;overflow:hidden;background:var(--deep);color:var(--bg)}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:heroIn 1.1s cubic-bezier(.22,1,.36,1) both}
-.hero-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:0 var(--pad);animation:heroText .9s .15s cubic-bezier(.22,1,.36,1) both}
-.hero h1{width:min(44vw,560px)}
-.hero h1 .logo{width:100%;color:var(--bg);filter:drop-shadow(0 2px 18px rgba(42,10,18,.35))}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(42,10,18,.32),transparent 75%);pointer-events:none}
-.hero .link{color:var(--bg)}
-@media (max-width:760px),(max-width:1023px) and (orientation:portrait){.hero-in{inset:auto 0 0 0;padding:28px var(--pad) 32px;background:linear-gradient(transparent,rgba(42,10,18,.55));justify-content:flex-end}.hero h1{width:min(70vw,320px)}}
+.hero{position:relative;height:calc(100svh - 99px);min-height:520px;max-height:900px;overflow:hidden;background:var(--deep)}
+.hs-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.hs-track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;overflow:hidden}
+.slide img{display:block}
+.slide .fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+
+/* brand slide: photo + wordmark */
+.s-brand{color:var(--bg)}
+.s-brand::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(42,10,18,.32),transparent 75%);pointer-events:none}
+.s-brand .in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:0 var(--pad)}
+.s-brand h1,.s-brand .h1{width:min(44vw,560px);margin:0}
+.s-brand .logo{width:100%;color:var(--bg);filter:drop-shadow(0 2px 18px rgba(42,10,18,.35))}
+.s-brand .link{color:var(--bg)}
+@media (max-width:760px),(max-width:1023px) and (orientation:portrait){.s-brand .in{inset:auto 0 0 0;padding:28px var(--pad) 56px;background:linear-gradient(transparent,rgba(42,10,18,.55));justify-content:flex-end}.s-brand h1,.s-brand .h1{width:min(70vw,320px)}}
+
+/* campaign slides */
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.kick i{width:12px;height:12px;background:var(--rose);flex:none}
+.big{font-size:clamp(52px,7.4vw,124px);font-weight:700;letter-spacing:-.045em;line-height:.9;margin:clamp(18px,2vw,28px) 0 clamp(14px,1.4vw,20px)}
+.hsub{font-size:clamp(16px,1.5vw,22px);line-height:1.35;max-width:30ch}
+.cta{display:inline-flex;align-items:center;gap:28px;min-height:54px;padding:0 26px 0 30px;margin-top:clamp(24px,2.6vw,40px);background:var(--brand);color:var(--bg);font-size:16px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease),gap .2s var(--ease)}
+.cta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5}
+.cta:hover{background:var(--deep);gap:34px}
+
+.s-split{display:grid;grid-template-columns:minmax(0,1fr) 8px minmax(0,1.05fr);background:var(--tile);color:var(--ink)}
+.s-split .tx{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 clamp(24px,4.4vw,80px)}
+.s-split .big{color:var(--brand)}
+.s-split .bar{display:block;align-self:stretch;height:100%;background:var(--brand)}
+.s-split .im{position:relative;overflow:hidden}
+
+.s-over{color:var(--bg)}
+.s-over::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,10,18,.62) 0%,rgba(42,10,18,.25) 45%,transparent 70%);pointer-events:none}
+.s-over .tx{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 clamp(24px,4.4vw,80px)}
+.s-over .kick i{background:var(--bg)}
+.s-over .cta{background:var(--bg);color:var(--brand)}
+.s-over .cta:hover{background:var(--tile)}
+
+@media (max-width:760px){
+  .s-split{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 6px auto}
+  .s-split .im{grid-row:1}.s-split .bar{grid-row:2}.s-split .tx{grid-row:3;padding:28px var(--pad) 56px}
+  .s-over::after{background:linear-gradient(0deg,rgba(42,10,18,.7) 0%,rgba(42,10,18,.2) 55%,transparent 80%)}
+  .s-over .tx{justify-content:flex-end;padding-bottom:56px}
+  .big{font-size:clamp(44px,13vw,64px)}
+}
+
+/* dots */
+.hs-dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;display:flex;gap:6px}
+.hs-dots button{width:28px;height:28px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0}
+.hs-dots button i{width:8px;height:8px;border-radius:50%;background:rgba(255,249,242,.55);box-shadow:0 0 0 1px rgba(42,10,18,.25);transition:width .25s var(--ease),background-color .2s}
+.hs-dots button[aria-current=true] i{width:24px;border-radius:4px;background:var(--bg)}
+.hs-dots.on-light button i{background:rgba(128,0,32,.3);box-shadow:none}
+.hs-dots.on-light button[aria-current=true] i{background:var(--brand)}
+
+.slide:first-child .fill{animation:heroIn 1.1s cubic-bezier(.22,1,.36,1) both}
 @keyframes heroIn{from{transform:scale(1.04);opacity:.6}}
-@keyframes heroText{from{opacity:0;transform:translateY(10px)}}
 </style>
-<section class="hero" aria-label="Giriş">
-  <picture>
-    {%- if section.settings.image_mobile != blank -%}
-      <source media="(max-width:760px),(max-width:1023px) and (orientation:portrait)" srcset="{{ section.settings.image_mobile | image_url: width: 1100 }}">
-    {%- else -%}
-      <source media="(max-width:760px),(max-width:1023px) and (orientation:portrait)" srcset="{{ 'hero-m.jpg' | asset_url }}">
+{%- liquid
+  assign arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg>'
+-%}
+<section class="hero" data-slider data-autoplay="{{ section.settings.autoplay }}" aria-roledescription="carousel" aria-label="Öne çıkanlar">
+  <div class="hs-track" data-track>
+    {%- if section.blocks.size == 0 -%}
+      <div class="slide s-brand" data-light="false" role="group" aria-roledescription="slide" aria-label="1 / 1">
+        <picture><source media="(max-width:760px),(max-width:1023px) and (orientation:portrait)" srcset="{{ 'hero-m.jpg' | asset_url }}"><img class="fill" src="{{ 'hero.jpg' | asset_url }}" alt="" fetchpriority="high" width="1672" height="941"></picture>
+        <div class="in"><h1><span class="logo" role="img" aria-label="{{ shop.name }}"></span></h1><a class="link" href="{{ routes.all_products_collection_url }}">Alışverişe başla</a></div>
+      </div>
     {%- endif -%}
-    {%- if section.settings.image != blank -%}
-      <img src="{{ section.settings.image | image_url: width: 2400 }}" srcset="{{ section.settings.image | image_url: width: 1200 }} 1200w, {{ section.settings.image | image_url: width: 1800 }} 1800w, {{ section.settings.image | image_url: width: 2400 }} 2400w" sizes="100vw" alt="{{ section.settings.image.alt | escape }}" fetchpriority="high" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}">
-    {%- else -%}
-      <img src="{{ 'hero.jpg' | asset_url }}" alt="Bordo kadife elbiseli, elini yüzüne dayamış kadın; bileğinde taşlı tenis bileklik" fetchpriority="high" width="1672" height="941">
-    {%- endif -%}
-  </picture>
-  <div class="hero-in">
-    <h1><span class="logo" role="img" aria-label="{{ shop.name }}"></span></h1>
-    {%- if section.settings.button_label != blank -%}<a class="link" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>{%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign ld = 'lazy'
+        assign fp = 'auto'
+        if forloop.first
+          assign ld = 'eager'
+          assign fp = 'high'
+        endif
+        assign link = b.link | default: routes.all_products_collection_url
+      -%}
+      {%- case block.type -%}
+        {%- when 'brand' -%}
+          <div class="slide s-brand" data-light="false" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
+            <picture>
+              <source media="(max-width:760px),(max-width:1023px) and (orientation:portrait)" srcset="{% if b.image_mobile != blank %}{{ b.image_mobile | image_url: width: 1100 }}{% else %}{{ 'hero-m.jpg' | asset_url }}{% endif %}">
+              {%- if b.image != blank -%}
+                <img class="fill" src="{{ b.image | image_url: width: 2400 }}" srcset="{{ b.image | image_url: width: 1200 }} 1200w, {{ b.image | image_url: width: 1800 }} 1800w, {{ b.image | image_url: width: 2400 }} 2400w" sizes="100vw" alt="{{ b.image.alt | escape }}" loading="{{ ld }}" fetchpriority="{{ fp }}" width="{{ b.image.width }}" height="{{ b.image.height }}">
+              {%- else -%}
+                <img class="fill" src="{{ 'hero.jpg' | asset_url }}" alt="" loading="{{ ld }}" fetchpriority="{{ fp }}" width="1672" height="941">
+              {%- endif -%}
+            </picture>
+            <div class="in">
+              {%- if forloop.first -%}<h1>{%- else -%}<p class="h1">{%- endif -%}<span class="logo" role="img" aria-label="{{ shop.name }}"></span>{%- if forloop.first -%}</h1>{%- else -%}</p>{%- endif -%}
+              {%- if b.button != blank -%}<a class="link" href="{{ link }}">{{ b.button }}</a>{%- endif -%}
+            </div>
+          </div>
+        {%- when 'split' -%}
+          <div class="slide s-split" data-light="true" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
+            <div class="tx">
+              {%- if b.kicker != blank -%}<p class="kick"><i></i>{{ b.kicker }}</p>{%- endif -%}
+              <h2 class="big">{{ b.heading | newline_to_br }}</h2>
+              {%- if b.text != blank -%}<p class="hsub">{{ b.text | newline_to_br }}</p>{%- endif -%}
+              {%- if b.button != blank -%}<a class="cta" href="{{ link }}">{{ b.button }}{{ arrow }}</a>{%- endif -%}
+            </div>
+            <span class="bar" aria-hidden="true"></span>
+            <div class="im">
+              {%- if b.image != blank -%}{{ b.image | image_url: width: 1800 | image_tag: class: 'fill', loading: ld, widths: '800,1200,1800', sizes: '(max-width: 760px) 100vw, 52vw' }}{%- else -%}<img class="fill" src="{{ 'story.jpg' | asset_url }}" alt="" loading="{{ ld }}" width="1200" height="1508">{%- endif -%}
+            </div>
+          </div>
+        {%- when 'overlay' -%}
+          <div class="slide s-over" data-light="false" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
+            {%- if b.image != blank -%}{{ b.image | image_url: width: 2400 | image_tag: class: 'fill', loading: ld, widths: '1000,1600,2400', sizes: '100vw' }}{%- else -%}<img class="fill" src="{{ 'band.jpg' | asset_url }}" alt="" loading="{{ ld }}" width="1200" height="1508" style="object-position:50% 60%">{%- endif -%}
+            <div class="tx">
+              {%- if b.kicker != blank -%}<p class="kick"><i></i>{{ b.kicker }}</p>{%- endif -%}
+              <h2 class="big">{{ b.heading | newline_to_br }}</h2>
+              {%- if b.text != blank -%}<p class="hsub">{{ b.text | newline_to_br }}</p>{%- endif -%}
+              {%- if b.button != blank -%}<a class="cta" href="{{ link }}">{{ b.button }}{{ arrow }}</a>{%- endif -%}
+            </div>
+          </div>
+      {%- endcase -%}
+    {%- endfor -%}
   </div>
+  {%- if section.blocks.size > 1 -%}
+    <div class="hs-dots" data-dots role="group" aria-label="Slayt seçimi">
+      {%- for block in section.blocks -%}<button type="button" aria-label="{{ forloop.index }}. slayt" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"><i></i></button>{%- endfor -%}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
 {
-  "name": "Giriş fotoğrafı",
+  "name": "Giriş slaytları",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Masaüstü fotoğrafı", "info": "2400×1350 px önerilir" },
-    { "type": "image_picker", "id": "image_mobile", "label": "Telefon fotoğrafı", "info": "1080×1350 px önerilir" },
-    { "type": "text", "id": "button_label", "label": "Bağlantı metni", "default": "Alışverişe başla" },
-    { "type": "url", "id": "button_link", "label": "Bağlantı" }
+    { "type": "range", "id": "autoplay", "label": "Otomatik geçiş (saniye, 0 = kapalı)", "min": 0, "max": 12, "step": 1, "default": 6 }
   ],
-  "presets": [{ "name": "Giriş fotoğrafı" }]
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Logolu fotoğraf",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Masaüstü fotoğrafı (2400×1350)" },
+        { "type": "image_picker", "id": "image_mobile", "label": "Telefon fotoğrafı (1080×1350)" },
+        { "type": "text", "id": "button", "label": "Bağlantı metni", "default": "Alışverişe başla" },
+        { "type": "url", "id": "link", "label": "Bağlantı" }
+      ]
+    },
+    {
+      "type": "split",
+      "name": "Kampanya (yazı + fotoğraf)",
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Üst etiket", "default": "DORAINE / Kampanya" },
+        { "type": "textarea", "id": "heading", "label": "Büyük başlık", "default": "Kargo bedava." },
+        { "type": "textarea", "id": "text", "label": "Metin", "default": "1.500 TL ve üzeri alışverişlerde." },
+        { "type": "text", "id": "button", "label": "Düğme", "default": "Alışverişe başla" },
+        { "type": "url", "id": "link", "label": "Bağlantı" },
+        { "type": "image_picker", "id": "image", "label": "Fotoğraf (sağ taraf, 1600×1800)" }
+      ]
+    },
+    {
+      "type": "overlay",
+      "name": "Kampanya (tam ekran fotoğraf)",
+      "settings": [
+        { "type": "text", "id": "kicker", "label": "Üst etiket", "default": "DORAINE / Favoriler" },
+        { "type": "textarea", "id": "heading", "label": "Büyük başlık", "default": "En çok satanlar." },
+        { "type": "textarea", "id": "text", "label": "Metin", "default": "En sevilen bileklik, kolye ve küpeler." },
+        { "type": "text", "id": "button", "label": "Düğme", "default": "Favorileri keşfet" },
+        { "type": "url", "id": "link", "label": "Bağlantı" },
+        { "type": "image_picker", "id": "image", "label": "Fotoğraf (2400×1350, yazı solda kalır)" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Giriş slaytları", "blocks": [{ "type": "brand" }, { "type": "split" }, { "type": "overlay" }] }]
 }
 {% endschema %}

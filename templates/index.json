@@ -2,7 +2,40 @@
   "sections": {
     "hero": {
       "type": "hero",
-      "settings": {}
+      "settings": {
+        "autoplay": 6
+      },
+      "blocks": {
+        "s1": {
+          "type": "brand",
+          "settings": {
+            "button": "Alışverişe başla"
+          }
+        },
+        "s2": {
+          "type": "split",
+          "settings": {
+            "kicker": "DORAINE / Kampanya",
+            "heading": "Kargo bedava.",
+            "text": "1.500 TL ve üzeri alışverişlerde.",
+            "button": "Alışverişe başla"
+          }
+        },
+        "s3": {
+          "type": "overlay",
+          "settings": {
+            "kicker": "DORAINE / Kampanya",
+            "heading": "%10 indirim.",
+            "text": "1.000 TL ve üzeri siparişlerde sepette.",
+            "button": "Koleksiyonu keşfet"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ]
     },
     "best": {
       "type": "product-rail",
