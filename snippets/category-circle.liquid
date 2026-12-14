@@ -11,7 +11,7 @@
 -%}
 <li {{ attrs }}>
   <a class="cc" href="{{ c.url }}">
-    <span class="cc-img">{%- if img != blank -%}{{ img | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span>
+    <span class="cc-ring"><span class="cc-img">{%- if img != blank -%}{{ img | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span></span>
     <span class="cc-name">{{ name }}</span>
   </a>
 </li>
