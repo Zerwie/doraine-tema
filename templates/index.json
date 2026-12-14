@@ -3,7 +3,7 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "autoplay": 6
+        "autoplay": 3
       },
       "blocks": {
         "s1": {
