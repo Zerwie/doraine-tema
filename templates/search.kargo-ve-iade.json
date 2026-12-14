@@ -35,7 +35,7 @@
         "b4": {
           "type": "text",
           "settings": {
-            "text": "<p>Kartla ödeme ve kapıda ödeme seçenekleri vardır. Kapıda ödemede kargo firması ek hizmet bedeli alabilir.</p>"
+            "text": "<p>Ödemeler kredi kartı ve banka kartıyla, güvenli ödeme sayfası üzerinden alınır.</p>"
           }
         },
         "b5": {

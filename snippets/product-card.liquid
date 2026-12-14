@@ -27,12 +27,12 @@
     {%- endif -%}
   </a>
   {%- if pct > 0 -%}<span class="dbadge">%{{ pct }} İndirim</span>{%- endif -%}
-  {%- if settings.card_promo != blank -%}<span class="cpromo">{% render 'icon', name: 'gift' %}{{ settings.card_promo }}</span>{%- endif -%}
   <button class="heart" data-handle="{{ product.handle }}" aria-pressed="false" aria-label="{{ product.title | escape }} favorilere ekle">{% render 'icon', name: 'heart' %}</button>
   {%- if v.available -%}
     <button class="add" data-variant="{{ v.id }}" data-title="{{ product.title | escape }}" aria-label="{{ product.title | escape }} sepete ekle">{% render 'icon', name: 'bag' %}<span class="t">Sepete ekle</span></button>
   {%- endif -%}
   </div>
+  {%- if settings.card_promo != blank -%}<p class="cpromo">{% render 'icon', name: 'gift' %}{{ settings.card_promo }}</p>{%- endif -%}
   <a class="pname" href="{{ product.url }}">{{ product.title }}</a>
   <p class="pprice"><span>{% if product.price_varies %}{{ product.price_min | money }}'den{% else %}{{ product.price | money }}{% endif %}</span>{% render 'compare-price', price: product.price_min, compare_at: product.compare_at_price_min %}{% if v.available == false %}<em>Tükendi</em>{% endif %}</p>
 </li>

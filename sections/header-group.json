@@ -16,18 +16,11 @@
           "settings": {
             "text": "1.000 TL üzeri %10 indirim"
           }
-        },
-        "a3": {
-          "type": "message",
-          "settings": {
-            "text": "Kapıda ödeme imkânı"
-          }
         }
       },
       "block_order": [
         "a1",
-        "a2",
-        "a3"
+        "a2"
       ],
       "settings": {}
     },
