@@ -1,0 +1,18 @@
+{%- comment -%} Echoes the struck-through price in cents (0 when none). Accepts: price, compare_at. Mode from theme settings. {%- endcomment -%}
+{%- liquid
+  assign cmp = 0
+  case settings.compare_mode
+    when 'percent'
+      assign f = settings.compare_percent | plus: 100
+      assign cmp = price | times: f | divided_by: 100
+    when 'fixed'
+      assign add = settings.compare_amount | default: 0 | times: 100
+      assign cmp = price | plus: add
+    when 'compare'
+      assign cmp = compare_at | default: 0
+  endcase
+  if cmp <= price
+    assign cmp = 0
+  endif
+  echo cmp
+-%}

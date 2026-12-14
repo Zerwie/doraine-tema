@@ -84,6 +84,19 @@
         "step": 5,
         "unit": "%",
         "default": 20
+      },
+      {
+        "type": "checkbox",
+        "id": "show_discount_badge",
+        "label": "Ürün kartında indirim oranı kutucuğu",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "card_promo",
+        "label": "Ürün kartı altındaki kampanya yazısı",
+        "default": "1.000 TL Üzeri %10 İndirim",
+        "info": "Boş bırakırsanız gösterilmez."
       }
     ]
   },

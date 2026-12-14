@@ -7,6 +7,15 @@
     assign img2 = product.media[1]
   endif
 -%}
+{%- capture c -%}{%- render 'compare-amount', price: product.price_min, compare_at: product.compare_at_price_min -%}{%- endcapture -%}
+{%- liquid
+  assign cmp = c | strip | plus: 0
+  assign pct = 0
+  if cmp > product.price_min and settings.show_discount_badge
+    assign diff = cmp | minus: product.price_min | times: 100
+    assign pct = diff | divided_by: cmp
+  endif
+-%}
 <li class="card" data-handle="{{ product.handle }}">
   <div class="shot">
   <a class="shot-link" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
@@ -17,6 +26,8 @@
       <span class="ph-img" style="position:absolute;inset:0">{{ 'product-1' | placeholder_svg_tag }}</span>
     {%- endif -%}
   </a>
+  {%- if pct > 0 -%}<span class="dbadge">%{{ pct }} İndirim</span>{%- endif -%}
+  {%- if settings.card_promo != blank -%}<span class="cpromo">{% render 'icon', name: 'gift' %}{{ settings.card_promo }}</span>{%- endif -%}
   <button class="heart" data-handle="{{ product.handle }}" aria-pressed="false" aria-label="{{ product.title | escape }} favorilere ekle">{% render 'icon', name: 'heart' %}</button>
   {%- if v.available -%}
     <button class="add" data-variant="{{ v.id }}" data-title="{{ product.title | escape }}" aria-label="{{ product.title | escape }} sepete ekle">{% render 'icon', name: 'bag' %}<span class="t">Sepete ekle</span></button>
