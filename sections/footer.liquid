@@ -36,8 +36,6 @@
           {%- for link in m1.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
         {%- else -%}
           {%- render 'nav-collections', list: section.settings.collections, collection: collection -%}
-          <li><a href="{{ fav_url }}">Favorilerim</a></li>
-          <li><a href="{{ routes.cart_url }}">Sepetim</a></li>
         {%- endif -%}
       </ul></div>
 
