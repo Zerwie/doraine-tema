@@ -28,6 +28,10 @@
 .s-split .big{color:var(--brand)}
 .s-split .bar{display:block;align-self:stretch;height:100%;background:var(--brand)}
 .s-split .im{position:relative;overflow:hidden}
+.s-full{display:block}
+.s-full .im{position:absolute;inset:0}
+.s-full .bar{display:none}
+.s-full .tx{position:absolute;inset:0 auto 0 0;z-index:1;width:min(50%,720px)}
 
 .s-over{color:var(--bg)}
 .s-over::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,10,18,.62) 0%,rgba(42,10,18,.25) 45%,transparent 70%);pointer-events:none}
@@ -38,6 +42,7 @@
 @media (max-width:760px){
   .s-split{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 6px auto}
   .s-split .im{grid-row:1}.s-split .bar{grid-row:2}.s-split .tx{grid-row:3;padding:28px var(--pad) 56px}
+  .s-full{display:grid}.s-full .im{position:relative;inset:auto}.s-full .bar{display:block}.s-full .tx{position:static;width:auto}
   .s-over::after{background:linear-gradient(0deg,rgba(42,10,18,.7) 0%,rgba(42,10,18,.2) 55%,transparent 80%)}
   .s-over .tx{justify-content:flex-end;padding-bottom:56px}
   .big{font-size:clamp(44px,13vw,64px)}
@@ -93,7 +98,7 @@
             </div>
           </div>
         {%- when 'split' -%}
-          <div class="slide s-split" data-light="true" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
+          <div class="slide s-split{% if b.full %} s-full{% endif %}" data-light="true" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ forloop.length }}" {{ block.shopify_attributes }}>
             <div class="tx">
               {%- if b.kicker != blank -%}<p class="kick">{{ b.kicker }}</p>{%- endif -%}
               <h2 class="big">{{ b.heading | newline_to_br }}</h2>
@@ -102,7 +107,7 @@
             </div>
             <span class="bar" aria-hidden="true"></span>
             <div class="im">
-              {%- if b.image != blank -%}{{ b.image | image_url: width: 1800 | image_tag: class: 'fill', loading: ld, widths: '800,1200,1800', sizes: '(max-width: 760px) 100vw, 52vw' }}{%- else -%}<img class="fill" src="{{ 'story.jpg' | asset_url }}" alt="" loading="{{ ld }}" width="1200" height="1508">{%- endif -%}
+              {%- if b.image != blank -%}{{ b.image | image_url: width: 2400 | image_tag: class: 'fill', loading: ld, widths: '800,1200,1800,2400', sizes: '100vw', style: 'object-position:72% 30%' }}{%- elsif b.full -%}<img class="fill" src="{{ 'hero-2.jpg' | asset_url }}" alt="" loading="{{ ld }}" width="1672" height="941" style="object-position:72% 30%">{%- else -%}<img class="fill" src="{{ 'story.jpg' | asset_url }}" alt="" loading="{{ ld }}" width="1200" height="1508">{%- endif -%}
             </div>
           </div>
         {%- when 'overlay' -%}
@@ -151,7 +156,8 @@
         { "type": "textarea", "id": "text", "label": "Metin", "default": "1.500 TL ve üzeri alışverişlerde." },
         { "type": "text", "id": "button", "label": "Düğme", "default": "Alışverişe başla" },
         { "type": "url", "id": "link", "label": "Bağlantı" },
-        { "type": "image_picker", "id": "image", "label": "Fotoğraf (sağ taraf, 1600×1800)" }
+        { "type": "image_picker", "id": "image", "label": "Fotoğraf" },
+        { "type": "checkbox", "id": "full", "label": "Fotoğrafı tüm arka plana yay", "info": "Açıkken fotoğraf slaytın tamamını kaplar, yazılar solda durur (2400×1350, sol tarafı boş fotoğraf). Kapalıyken fotoğraf sağda, yazı solda bej zemin üzerinde.", "default": true }
       ]
     },
     {

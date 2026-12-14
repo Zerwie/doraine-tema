@@ -18,7 +18,8 @@
             "kicker": "DORAINE / Kampanya",
             "heading": "Kargo bedava.",
             "text": "1.500 TL ve üzeri alışverişlerde.",
-            "button": "Alışverişe başla"
+            "button": "Alışverişe başla",
+            "full": true
           }
         },
         "s3": {
