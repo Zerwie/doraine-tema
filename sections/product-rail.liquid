@@ -7,11 +7,10 @@
 -%}
 {%- if grow -%}
 <style>
-#s-{{ section.id }} .rail{align-items:flex-end;--w:clamp(220px,24vw,360px);--wt:clamp(260px,28vw,420px)}
+#s-{{ section.id }} .rail{align-items:flex-start;--w:clamp(220px,24vw,360px);--wt:clamp(260px,28vw,420px)}
 #s-{{ section.id }} .rail>li{flex-basis:var(--w);transition:flex-basis .45s var(--ease)}
 #s-{{ section.id }} .shot{aspect-ratio:auto;height:var(--w);transition:height .45s var(--ease)}
 @media (hover:hover) and (pointer:fine){
-  #s-{{ section.id }} .rail{min-height:calc(var(--wt)*1.25 + 90px)}
   #s-{{ section.id }} .rail>li:hover,#s-{{ section.id }} .rail>li:focus-within{flex-basis:var(--wt)}
   #s-{{ section.id }} .rail>li:hover .shot,#s-{{ section.id }} .rail>li:focus-within .shot{height:calc(var(--wt)*1.25)}
 }
