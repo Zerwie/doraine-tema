@@ -70,7 +70,17 @@
 <div class="wrap ph">
   <ol class="crumbs"><li><a href="{{ routes.root_url }}">Ana sayfa</a></li><li>{{ collection.title }}</li></ol>
   <h1>{{ collection.title }}</h1>
-  {%- if collection.description != blank -%}<div class="rte">{{ collection.description }}</div>{%- endif -%}
+  {%- liquid
+    assign cd_parts = collection.description | split: '</p>'
+    assign cd_more = ''
+    if cd_parts.size > 1
+      assign cd_first = cd_parts.first | append: '</p>'
+      assign cd_more = collection.description | remove_first: cd_first | strip
+    else
+      assign cd_first = collection.description
+    endif
+  -%}
+  {%- if collection.description != blank -%}<div class="rte">{{ cd_first }}</div>{%- endif -%}
 </div>
 <nav class="cats-wrap" aria-label="Kategoriler">
   <ul class="cats">
@@ -148,6 +158,11 @@
   {%- endif -%}
 </section>
 {%- endpaginate -%}
+{%- if cd_more != blank -%}
+  <section class="wrap coll-seo" aria-label="{{ collection.title }} hakkında">
+    <details><summary>{{ collection.title }} hakkında</summary><div class="rte">{{ cd_more }}</div></details>
+  </section>
+{%- endif -%}
 
 {% schema %}
 {

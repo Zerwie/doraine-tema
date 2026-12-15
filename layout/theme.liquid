@@ -29,11 +29,19 @@
       endcase
     endif
   -%}
+  {%- capture auto_t -%}{%- render 'seo-auto', part: 'title' -%}{%- endcapture -%}
+  {%- if auto_t != blank -%}{%- assign ptitle = auto_t -%}{%- endif -%}
   <title>{{ ptitle }}{% if current_page != 1 %} – {{ current_page }}{% endif %}{% unless ptitle contains shop.name %} | {{ shop.name }}{% endunless %}</title>
   {%- liquid
     assign mdesc = page_description
     if mdesc == blank and request.page_type == 'index'
       assign mdesc = settings.seo_description
+    endif
+    capture auto_d
+      render 'seo-auto', part: 'desc'
+    endcapture
+    if auto_d != blank
+      assign mdesc = auto_d
     endif
     assign noindex = false
     if template.name == 'search' or template.name == 'cart' or template.suffix == 'favoriler' or template.name == 'customers/account'
@@ -48,7 +56,7 @@
   -%}
   {%- if mdesc != blank -%}<meta name="description" content="{{ mdesc | strip_html | escape }}">{%- endif -%}
   {%- if noindex -%}<meta name="robots" content="noindex, follow">{%- endif -%}
-  {%- render 'meta-tags' -%}
+  {%- render 'meta-tags', title: ptitle, desc: mdesc -%}
   {{ 'figtree-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   <style>

@@ -283,3 +283,11 @@ footer .social svg .f{fill:currentColor;stroke:none}
 .legal .credit:hover{opacity:1}
 .legal .credit:hover .caps{transform:translateY(-1px) scale(1.04)}
 .legal .credit:hover .caps .a{fill:var(--rose)}
+
+.coll-seo{padding-bottom:clamp(48px,6vw,80px)}
+.coll-seo details{border-top:1px solid var(--line);max-width:760px}
+.coll-seo summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;cursor:pointer;font-weight:500;color:var(--brand)}
+.coll-seo summary::-webkit-details-marker{display:none}
+.coll-seo summary::after{content:"+";font-size:22px;font-weight:300;transition:transform .2s var(--ease)}
+.coll-seo details[open] summary::after{transform:rotate(45deg)}
+.coll-seo .rte{padding-bottom:16px;color:var(--muted);font-size:15px;line-height:1.75}

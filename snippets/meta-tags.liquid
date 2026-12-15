@@ -1,8 +1,8 @@
 {%- comment -%} Open Graph and Twitter tags for link previews (WhatsApp, Instagram, Facebook, X). {%- endcomment -%}
 {%- liquid
   assign og_type = 'website'
-  assign og_title = page_title | default: shop.name
-  assign og_desc = page_description | default: settings.seo_description | default: shop.description
+  assign og_title = title | default: page_title | default: shop.name
+  assign og_desc = desc | default: page_description | default: settings.seo_description | default: shop.description
   assign og_img = settings.share_image
   case request.page_type
     when 'product'

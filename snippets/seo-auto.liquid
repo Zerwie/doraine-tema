@@ -1,0 +1,49 @@
+{%- comment -%}
+  Builds a search-friendly title or description when the merchant left the SEO fields empty.
+  part: 'title' | 'desc'. Product: "Selin – Altın Kaplama Bileklik"; collection: "Bileklik Modelleri ve Fiyatları".
+  A title or description written in Shopify's "Arama motoru listelemesi" always wins.
+{%- endcomment -%}
+{%- liquid
+  assign out = ''
+  if request.page_type == 'product'
+    assign kind = product.type
+    if kind == blank
+      assign kind = product.collections.first.title
+    endif
+    assign tg = product.tags | join: ' ' | downcase
+    assign hay = product.title | append: ' ' | append: tg | downcase
+    assign mat = ''
+    if hay contains 'gümüş' or hay contains 'gumus' or hay contains 'silver'
+      assign mat = 'Gümüş Kaplama'
+    elsif hay contains 'gold' or hay contains 'altın' or hay contains 'altin'
+      assign mat = 'Altın Kaplama'
+    endif
+    if part == 'title'
+      if product.metafields.global.title_tag == blank
+        assign tail = mat | append: ' ' | append: kind | strip
+        if tail != blank
+          assign out = product.title | append: ' – ' | append: tail
+        endif
+      endif
+    else
+      if product.metafields.global.description_tag == blank
+        assign kl = kind | downcase
+        assign ml = mat | downcase
+        assign out = product.title | append: ' ' | append: ml | append: ' ' | append: kl | strip | append: '. Zarif tasarım, özenli sunum. 1.500 TL üzeri ücretsiz kargo ve 14 gün ücretsiz iade ile DORAINE’de.'
+        assign out = out | replace: '  ', ' '
+      endif
+    endif
+  elsif request.page_type == 'collection' and collection.handle != 'all'
+    if part == 'title'
+      if collection.metafields.global.title_tag == blank and current_tags == blank
+        assign out = collection.title | append: ' Modelleri ve Fiyatları'
+      endif
+    else
+      if collection.metafields.global.description_tag == blank
+        assign kl = collection.title | downcase
+        assign out = collection.title | append: ' modelleri DORAINE’de: altın ve gümüş kaplama, zarif ve şık ' | append: kl | append: ' tasarımları. 1.500 TL üzeri ücretsiz kargo, 14 gün ücretsiz iade.'
+      endif
+    endif
+  endif
+  echo out
+-%}
