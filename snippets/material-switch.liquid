@@ -1,0 +1,72 @@
+{%- comment -%}
+  Gold / Gümüş switch between two separate products.
+  Pair found by metafield custom.esi (product reference) or by matching title.
+{%- endcomment -%}
+{%- liquid
+  capture my_kind
+    render 'material', p: product, mode: 'kind'
+  endcapture
+  assign sib = nil
+  if my_kind != ''
+    assign ref = product.metafields.custom.esi.value
+    if ref != blank and ref.id != product.id
+      assign sib = ref
+    else
+      capture my_base
+        render 'material', p: product, mode: 'base'
+      endcapture
+      for c in product.collections
+        for q in c.products
+          if q.id != product.id
+            capture q_base
+              render 'material', p: q, mode: 'base'
+            endcapture
+            if q_base == my_base
+              capture q_kind
+                render 'material', p: q, mode: 'kind'
+              endcapture
+              if q_kind != '' and q_kind != my_kind
+                assign sib = q
+                break
+              endif
+            endif
+          endif
+        endfor
+        if sib
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+{%- if sib -%}
+  {%- liquid
+    capture sib_kind
+      render 'material', p: sib, mode: 'kind'
+    endcapture
+    if my_kind == 'altin'
+      assign cur = 'Gold'
+    else
+      assign cur = 'Gümüş'
+    endif
+  -%}
+  <fieldset class="opt mat-sw"><legend>Renk: <span>{{ cur }}</span></legend>
+    <div class="fins">
+      {%- assign kinds = 'altin,gumus' | split: ',' -%}
+      {%- for k in kinds -%}
+        {%- liquid
+          if k == 'altin'
+            assign nm = 'Gold'
+          else
+            assign nm = 'Gümüş'
+          endif
+        -%}
+        {%- if k == my_kind -%}
+          <span class="on" aria-current="true"><i class="{{ k }}"></i>{{ nm }}</span>
+        {%- elsif k == sib_kind -%}
+          <a href="{{ sib.url }}"><span><i class="{{ k }}"></i>{{ nm }}</span></a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </fieldset>
+{%- endif -%}
