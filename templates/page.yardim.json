@@ -4,7 +4,7 @@
       "type": "main-page",
       "settings": {
         "menu_title": "Yardım",
-        "help_handles": "kargo-ve-iade,kargo-iade,kargo,iade,shipping,taki-bakimi,takı-bakımı,bakim,taki-bakim,care,sikca-sorulanlar,sıkça-sorulanlar,sss,faq"
+        "help_handles": "teslimat-ve-kargo,kargo-ve-iade,kargo-iade,kargo,teslimat,iade,shipping,sikca-sorulan-sorular,sikca-sorulanlar,sıkça-sorulanlar,sss,faq,gizlilik-sozlesmesi,gizlilik,gizlilik-politikasi,kvkk,privacy,mesafeli-satis-sozlesmesi,mesafeli-satis,satis-sozlesmesi"
       }
     }
   },

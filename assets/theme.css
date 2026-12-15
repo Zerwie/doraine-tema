@@ -264,3 +264,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:3px}
 
 .cd-save{font-size:13px;color:var(--brand);background:rgba(128,0,32,.07);padding:9px 12px}
 .cd-price s,.lt s{color:var(--brand)}
+
+.hs .upd{font-size:14px;color:var(--muted);margin:0 0 28px}
+.hs mark.todo{background:rgba(212,80,96,.16);color:var(--brand);padding:0 4px;font-weight:500}
+.hs .rte a{color:var(--brand)}

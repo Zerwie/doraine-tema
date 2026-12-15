@@ -1,37 +1,165 @@
-{%- comment -%} Built-in help text, shown when a help page in Shopify has no content yet. Accepts: topic (1 kargo, 2 bakım, 3 sss). {%- endcomment -%}
+{%- comment -%}
+  Built-in help text, shown when the help page in Shopify has no content yet.
+  topic: 1 teslimat ve kargo, 2 sss, 3 gizlilik, 4 mesafeli satış.
+  Seller details live in one place below; [doldurulacak] marks what is still missing.
+{%- endcomment -%}
+{%- liquid
+  assign s_name = 'Ömer Yıldıran'
+  assign s_addr = 'Çağlayan, İstanbul <mark class="todo">[açık adres doldurulacak]</mark>'
+  assign s_tel = '0531 673 94 40'
+  assign s_mail = 'omer@capsmedya.com'
+  assign s_tax = '<mark class="todo">[vergi dairesi ve vergi numarası doldurulacak]</mark>'
+  assign wa = 'https://wa.me/905316739440'
+  assign updated = '15 Aralık 2026'
+  capture u_return
+    render 'page-url', handles: 'mesafeli-satis-sozlesmesi,mesafeli-satis,satis-sozlesmesi', fallback: '/search?view=mesafeli-satis'
+  endcapture
+  capture u_privacy
+    render 'page-url', handles: 'gizlilik-sozlesmesi,gizlilik,gizlilik-politikasi,kvkk,privacy', fallback: '/search?view=gizlilik'
+  endcapture
+-%}
 <div class="hs">
 {%- case topic -%}
 {%- when 1 -%}
-<div class="rte"><p><em>Örnek metin: süreler, ücretler ve kargo firması yayına almadan önce kendi koşullarınızla kontrol edilmeli.</em></p></div>
-<h2>Kargo</h2>
-<div class="rte"><p>Siparişler 1–2 iş günü içinde paketlenip kargoya verilir. Kargoya verildiğinde takip numarası e-posta adresinize gönderilir.</p><ul><li>1.500 TL ve üzeri siparişlerde kargo ücretsizdir.</li><li>1.500 TL altındaki siparişlerde kargo ücreti ödeme adımında gösterilir.</li><li>Teslimat süresi bulunduğunuz şehre göre genellikle 1–3 iş günüdür.</li></ul></div>
-<h2>Ödeme</h2>
-<div class="rte"><p>Ödemeler kredi kartı ve banka kartıyla, güvenli ödeme sayfası üzerinden alınır.</p></div>
-<h2>İade ve değişim</h2>
-<div class="rte"><p>Ürünü teslim aldığınız tarihten itibaren 14 gün içinde iade edebilirsiniz. Ürünün kullanılmamış, etiketi ve kutusuyla birlikte gönderilmesi gerekir.</p><ul><li>İade talebinizi sipariş numaranızla iletişim formundan ya da e-postayla iletin.</li><li>Size verilen iade koduyla ürünü kargoya teslim edin.</li><li>Ürün bize ulaşıp kontrol edildikten sonra ödemeniz 3–5 iş günü içinde iade edilir.</li></ul><p>Hijyen nedeniyle kulak deliğine takılan küpeler, ambalajı açıldıysa iade alınamaz.</p></div>
+<h2>Kargoya verilme</h2>
+<div class="rte">
+  <p>Siparişleriniz ödeme onayından sonra <strong>1–3 iş günü içinde</strong> özenle paketlenip <strong>Aras Kargo</strong>'ya teslim edilir. Hafta sonu ve resmî tatillerde verilen siparişler takip eden ilk iş gününden itibaren hazırlanır.</p>
+  <p>Siparişiniz kargoya verildiğinde kargo takip numarası e-posta adresinize gönderilir. Bu numarayla gönderinizi Aras Kargo'nun sitesinden takip edebilirsiniz.</p>
+</div>
+<h2>Kargo ücreti</h2>
+<div class="rte">
+  <ul>
+    <li><strong>1.500 TL ve üzeri</strong> siparişlerde kargo ücretsizdir.</li>
+    <li>1.500 TL altındaki siparişlerde kargo ücreti <strong>89 TL</strong>'dir ve ödeme adımında toplam tutara eklenir.</li>
+  </ul>
+</div>
+<h2>Teslimat süresi ve bölge</h2>
+<div class="rte">
+  <p>Kargoya verilen siparişler, bulunduğunuz bölgeye göre genellikle 1–3 iş günü içinde adresinize ulaşır. Yasal teslim süresi, siparişin verildiği tarihten itibaren en fazla 30 gündür.</p>
+  <p>Şu an yalnızca Türkiye içine gönderim yapıyoruz; yurt dışına gönderimimiz yoktur.</p>
+</div>
+<h2>Teslim alırken</h2>
+<div class="rte">
+  <p>Paketi teslim alırken dış ambalajı kontrol edin. Kutu ezik, ıslak ya da açılmış görünüyorsa kargo görevlisine hasar tespit tutanağı tutturun ve bize aynı gün WhatsApp'tan fotoğrafla bildirin. Tutanak tutulmadan teslim alınan hasarlı paketlerde kargo firmasına başvurmamız zorlaşır.</p>
+</div>
+<h2>İade</h2>
+<div class="rte">
+  <p>Ürünü teslim aldığınız günden itibaren <strong>14 gün</strong> içinde iade edebilirsiniz. İade kargo ücretini biz karşılıyoruz: talebinizi ilettiğinizde size Aras Kargo iade kodu gönderiyoruz. Hijyen nedeniyle koruyucu ambalajı açılmış küpeler iade alınamaz. Ayrıntılar için <a href="{{ u_return }}">Mesafeli satış sözleşmesi</a>'ne bakabilirsiniz.</p>
+</div>
+<h2>Bize ulaşın</h2>
+<div class="rte">
+  <p>Kargonuzla ilgili her soru için <a href="{{ wa }}" target="_blank" rel="noopener">WhatsApp</a> ({{ s_tel }}) üzerinden 09.00–17.00 saatleri arasında ya da <a href="mailto:{{ s_mail }}">{{ s_mail }}</a> adresinden bize yazabilirsiniz. Mesajınıza sipariş numaranızı eklemeyi unutmayın.</p>
+</div>
+
 {%- when 2 -%}
-<div class="rte"><p><em>Örnek metin: kullandığınız malzeme ve kaplamaya göre kontrol edilmeli.</em></p></div>
-<h2>Günlük kullanımda</h2>
-<div class="rte"><ul><li>Parfüm, krem ve saç spreyini takıyı takmadan önce sürün; kurumasını bekleyin.</li><li>Duş, deniz, havuz ve spor sırasında takılarınızı çıkarın.</li><li>Gün sonunda takıyı yumuşak, kuru bir bezle silin.</li></ul></div>
-<h2>Saklarken</h2>
-<div class="rte"><ul><li>Her parçayı ayrı kesesinde ya da bölmeli bir kutuda saklayın; birbirine sürtünmesin.</li><li>Nemli yerlerden, özellikle banyodan uzak tutun.</li><li>Tenis bileklik gibi taşlı parçaları düz yatırarak saklayın, kilidi kapalı olsun.</li></ul></div>
-<h2>Gümüş takılar</h2>
-<div class="rte"><p>Gümüş zamanla havayla temas edip kararabilir. Gümüş parlatma beziyle hafifçe silmek ilk parlaklığına döndürür. Aşındırıcı temizleyiciler ve diş macunu kullanmayın.</p></div>
-<h2>Altın kaplama takılar</h2>
-<div class="rte"><p>Kaplamayı korumak için takıyı ovalamayın. Gerekirse ılık suyla nemlendirilmiş yumuşak bir bezle silin ve hemen kurulayın.</p></div>
-{%- when 3 -%}
-<div class="rte"><p><em>Örnek sorular ve cevaplar: yayına almadan önce kendi koşullarınızla kontrol edilmeli.</em></p></div>
 <h2>Sipariş ve ödeme</h2>
-<details><summary>Hangi ödeme yöntemlerini kullanabilirim?</summary><div class="rte"><p>Kredi kartı ve banka kartıyla ödeme yapabilirsiniz.</p></div></details>
-<details><summary>Siparişimi verdikten sonra değiştirebilir miyim?</summary><div class="rte"><p>Sipariş kargoya verilmeden önce iletişim formundan bize yazarsanız değişiklik yapabiliriz.</p></div></details>
-<details><summary>%10 indirim nasıl uygulanıyor?</summary><div class="rte"><p>Sepet tutarınız 1.000 TL ve üzerine çıktığında indirim sepette kendiliğinden uygulanır.</p></div></details>
-<h2>Kargo ve iade</h2>
-<details><summary>Siparişim ne zaman kargoya verilir?</summary><div class="rte"><p>Siparişler 1–2 iş günü içinde kargoya verilir; takip numarası e-postanıza gelir.</p></div></details>
-<details><summary>Kargo ücreti ne kadar?</summary><div class="rte"><p>1.500 TL ve üzeri siparişlerde kargo ücretsizdir. Altındaki siparişlerde ücret ödeme adımında gösterilir.</p></div></details>
-<details><summary>İade süresi kaç gün?</summary><div class="rte"><p>Teslim aldığınız tarihten itibaren 14 gün içinde iade edebilirsiniz.</p></div></details>
+<details><summary>Hangi ödeme yöntemlerini kullanabilirim?</summary><div class="rte"><p>Kredi kartı ve banka kartıyla, güvenli ödeme sayfası üzerinden ödeme yapabilirsiniz. Havale/EFT ve kapıda ödeme seçeneğimiz bulunmuyor.</p></div></details>
+<details><summary>Kart bilgilerim güvende mi?</summary><div class="rte"><p>Ödemeniz şifreli bağlantı üzerinden doğrudan ödeme altyapısı tarafından işlenir. Kart bilgileriniz bizim tarafımızdan görülmez ve saklanmaz.</p></div></details>
+<details><summary>Siparişimi değiştirebilir ya da iptal edebilir miyim?</summary><div class="rte"><p>Siparişiniz kargoya verilmeden önce WhatsApp'tan sipariş numaranızla yazarsanız değişiklik ya da iptal yapabiliriz. Kargoya verilmiş siparişlerde ürünü teslim aldıktan sonra iade sürecini başlatabilirsiniz.</p></div></details>
+<details><summary>%10 indirim nasıl uygulanıyor?</summary><div class="rte"><p>Sepet tutarınız 1.000 TL ve üzerine çıktığında indirim sepette kendiliğinden uygulanır; ayrıca kod girmenize gerek yoktur.</p></div></details>
+
+<h2>Kargo ve teslimat</h2>
+<details><summary>Siparişim ne zaman kargoya verilir?</summary><div class="rte"><p>Siparişler ödeme onayından sonra 1–3 iş günü içinde Aras Kargo'ya teslim edilir. Kargoya verildiğinde takip numarası e-postanıza gelir.</p></div></details>
+<details><summary>Kargo ücreti ne kadar?</summary><div class="rte"><p>1.500 TL ve üzeri siparişlerde kargo ücretsizdir. 1.500 TL altındaki siparişlerde kargo ücreti 89 TL'dir.</p></div></details>
+<details><summary>Yurt dışına gönderim yapıyor musunuz?</summary><div class="rte"><p>Şu an yalnızca Türkiye içine gönderim yapıyoruz.</p></div></details>
+
+<h2>İade ve değişim</h2>
+<details><summary>İade süresi kaç gün?</summary><div class="rte"><p>Ürünü teslim aldığınız günden itibaren 14 gün içinde, gerekçe göstermeden iade edebilirsiniz.</p></div></details>
+<details><summary>İadeyi nasıl yaparım? Kargo ücretini kim öder?</summary><div class="rte"><p>Sipariş numaranızla WhatsApp'tan ya da e-postayla bize yazın; size Aras Kargo iade kodu gönderelim. İade kargo ücretini biz karşılıyoruz. Ürünü kullanılmamış hâlde, kutusu ve varsa etiketiyle birlikte gönderin.</p></div></details>
+<details><summary>Küpeleri iade edebilir miyim?</summary><div class="rte"><p>Küpeler kulağa takılan ürünler olduğu için, hijyen nedeniyle koruyucu ambalajı açılmamış küpeleri iade alabiliyoruz. Ambalajı açılmış küpeler iade alınamaz. Ürün kusurlu ya da hatalı gönderildiyse bu kural geçerli değildir; bize hemen yazın.</p></div></details>
+<details><summary>Ödemem ne zaman iade edilir?</summary><div class="rte"><p>İade talebiniz bize ulaştıktan sonra en geç 14 gün içinde ödemeniz, ödeme yaptığınız karta iade edilir. Tutarın hesabınıza yansıma süresi bankanıza göre değişebilir.</p></div></details>
+
 <h2>Ürünler</h2>
-<details><summary>Altın kaplama ile gümüş arasındaki fark nedir?</summary><div class="rte"><p>Gümüş takılar gümüş renginde, altın kaplama takılar altın tonunda üretilir. Ürün sayfasında malzemeyi seçebilirsiniz.</p></div></details>
-<details><summary>Takılarım kararır mı?</summary><div class="rte"><p>Doğru bakımla parlaklık uzun süre korunur. Öneriler için takı bakımı sayfasına bakın.</p></div></details>
-<details><summary>Hediye paketi yapıyor musunuz?</summary><div class="rte"><p>Sipariş notuna yazmanız yeterli; ürününüzü hediye kutusunda gönderiyoruz.</p></div></details>
+<details><summary>Takılarınız hangi malzemeden?</summary><div class="rte"><p>Takılarımız çelik ve pirinç gövde üzerine kaplamadır. Gold ürünler altın tonunda, gümüş ürünler gümüş tonunda kaplanır.</p></div></details>
+<details><summary>Takılarım kararır ya da solar mı?</summary><div class="rte"><p>Kaplamalı takılar parfüm, krem, ter, su ve sürtünmeyle zamanla aşınabilir. Doğru bakımla rengini çok daha uzun süre korur.</p></div></details>
+<details><summary>Takılarımı nasıl korurum?</summary><div class="rte"><ul><li>Parfüm ve kremi takıyı takmadan önce sürün, kurumasını bekleyin.</li><li>Duş, deniz, havuz ve spor sırasında takılarınızı çıkarın.</li><li>Gün sonunda yumuşak, kuru bir bezle silin; aşındırıcı temizleyici kullanmayın.</li><li>Her parçayı ayrı kesesinde, nemden uzak saklayın.</li></ul></div></details>
+<details><summary>Ürünleriniz garantili mi?</summary><div class="rte"><p>Ürünlerimiz için ayrıca bir garanti belgesi vermiyoruz. Teslim aldığınız üründe üretimden kaynaklanan bir kusur varsa, kanundan doğan haklarınız saklıdır; fotoğrafla birlikte bize yazın.</p></div></details>
+<details><summary>Hediye paketi yapıyor musunuz?</summary><div class="rte"><p>Şu an hediye paketi seçeneğimiz bulunmuyor.</p></div></details>
+
+<h2>İletişim</h2>
+<details><summary>Size nasıl ulaşabilirim?</summary><div class="rte"><p><a href="{{ wa }}" target="_blank" rel="noopener">WhatsApp</a> ({{ s_tel }}) üzerinden 09.00–17.00 saatleri arasında ya da <a href="mailto:{{ s_mail }}">{{ s_mail }}</a> adresinden bize ulaşabilirsiniz.</p></div></details>
+
+{%- when 3 -%}
+<p class="upd">Son güncelleme: {{ updated }}</p>
+<div class="rte"><p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında, DORAINE internet sitesini kullanırken ve alışveriş yaparken kişisel verilerinizin nasıl işlendiğini açıklamak için hazırlanmıştır.</p></div>
+<h2>1. Veri sorumlusu</h2>
+<div class="rte">
+  <p><strong>{{ s_name }}</strong> (şahıs şirketi, DORAINE markasıyla faaliyet gösterir)<br>Adres: {{ s_addr }}<br>Telefon: {{ s_tel }}<br>E-posta: <a href="mailto:{{ s_mail }}">{{ s_mail }}</a></p>
+</div>
+<h2>2. İşlenen kişisel veriler</h2>
+<div class="rte"><ul>
+  <li><strong>Kimlik ve iletişim:</strong> ad, soyad, e-posta adresi, telefon numarası.</li>
+  <li><strong>Teslimat ve fatura:</strong> teslimat ve fatura adresi; kurumsal faturalarda vergi bilgileri.</li>
+  <li><strong>Sipariş ve işlem:</strong> sipariş içeriği, tutarı, ödeme durumu, iade ve talep kayıtları.</li>
+  <li><strong>Müşteri iletişimi:</strong> WhatsApp, e-posta ve iletişim formu üzerinden ilettiğiniz mesajlar.</li>
+  <li><strong>Site kullanımı:</strong> IP adresi, tarayıcı ve cihaz bilgisi, çerez kayıtları.</li>
+</ul><p>Kart bilgileriniz ödeme altyapısı tarafından işlenir; tarafımızca görülmez ve saklanmaz.</p></div>
+<h2>3. İşleme amaçları</h2>
+<div class="rte"><ul>
+  <li>Siparişinizi almak, hazırlamak, faturalandırmak ve teslim etmek,</li>
+  <li>iade, değişim ve müşteri hizmetleri taleplerinizi yanıtlamak,</li>
+  <li>yasal yükümlülüklerimizi (vergi, ticaret ve tüketici mevzuatı) yerine getirmek,</li>
+  <li>sitenin güvenliğini sağlamak ve çalışmasını iyileştirmek,</li>
+  <li>onay vermeniz hâlinde kampanya ve yeniliklerle ilgili ticari ileti göndermek.</li>
+</ul></div>
+<h2>4. Hukuki sebepler</h2>
+<div class="rte"><p>Kişisel verileriniz KVKK'nın 5. maddesinde sayılan; bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, kanunlarda açıkça öngörülmesi, hukuki yükümlülüğümüzü yerine getirebilmemiz için zorunlu olması ve temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz için zorunlu olması hukuki sebeplerine dayanılarak işlenir. Ticari elektronik iletiler yalnızca açık onayınızla gönderilir.</p></div>
+<h2>5. Aktarım</h2>
+<div class="rte">
+  <p>Kişisel verileriniz yalnızca yukarıdaki amaçlar için gerekli olduğu ölçüde şu taraflarla paylaşılır: teslimat için Aras Kargo, ödeme işlemleri için ödeme hizmet sağlayıcısı, siteyi ve siparişleri yönettiğimiz e-ticaret altyapısı ve diğer bilişim hizmeti sağlayıcıları, muhasebe hizmeti aldığımız kişiler ile talep hâlinde yetkili kamu kurum ve kuruluşları.</p>
+  <p>Sitemizin altyapısını sağlayan Shopify ve bazı hizmet sağlayıcılarımızın sunucuları yurt dışında bulunduğundan, verileriniz KVKK'nın 9. maddesinde öngörülen şartlara uygun olarak yurt dışına aktarılabilir.</p>
+</div>
+<h2>6. Toplama yöntemi</h2>
+<div class="rte"><p>Kişisel verileriniz; internet sitemiz, ödeme sayfası, e-posta, WhatsApp ve çerezler aracılığıyla elektronik ortamda toplanır.</p></div>
+<h2>7. Saklama süresi</h2>
+<div class="rte"><p>Verileriniz işleme amacının gerektirdiği süre ve ilgili mevzuatta öngörülen süreler boyunca saklanır (örneğin fatura ve ticari kayıtlar için 10 yıl). Süre dolduğunda silinir, yok edilir ya da anonim hâle getirilir.</p></div>
+<h2>8. Çerezler</h2>
+<div class="rte"><p>Sitemiz; sepetin ve ödeme adımlarının çalışması için zorunlu çerezler ile ziyaret istatistikleri için analiz çerezleri kullanabilir. Çerezleri tarayıcınızın ayarlarından yönetebilir veya silebilirsiniz; zorunlu çerezleri kapatmanız hâlinde sepet ve ödeme düzgün çalışmayabilir.</p></div>
+<h2>9. E-bülten ve ticari iletiler</h2>
+<div class="rte"><p>Bültenimize kaydolduğunuzda e-posta adresiniz kampanya ve yenilik duyuruları için kullanılır. Gelen her iletideki bağlantıdan ya da bize yazarak dilediğiniz zaman, ücretsiz olarak ayrılabilirsiniz.</p></div>
+<h2>10. Haklarınız</h2>
+<div class="rte"><p>KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini ve bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+<p>Taleplerinizi kimliğinizi doğrulayacak bilgilerle birlikte <a href="mailto:{{ s_mail }}">{{ s_mail }}</a> adresine yazılı olarak iletebilirsiniz. Talepleriniz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.</p></div>
+
+{%- when 4 -%}
+<p class="upd">Son güncelleme: {{ updated }}</p>
+<h2>1. Taraflar</h2>
+<div class="rte">
+  <p><strong>Satıcı</strong><br>Ünvan: {{ s_name }} (şahıs şirketi, DORAINE markasıyla)<br>Adres: {{ s_addr }}<br>Telefon: {{ s_tel }}<br>E-posta: <a href="mailto:{{ s_mail }}">{{ s_mail }}</a><br>Vergi bilgileri: {{ s_tax }}</p>
+  <p><strong>Alıcı</strong><br>Sipariş sırasında ad, soyad, adres, telefon ve e-posta bilgilerini beyan eden kişi.</p>
+</div>
+<h2>2. Konu</h2>
+<div class="rte"><p>Bu sözleşmenin konusu, Alıcı'nın Satıcı'ya ait internet sitesi üzerinden elektronik ortamda siparişini verdiği ürünün satışı ve teslimine ilişkin olarak, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümleri gereğince tarafların hak ve yükümlülüklerinin belirlenmesidir.</p></div>
+<h2>3. Ürün, fiyat ve ödeme</h2>
+<div class="rte">
+  <p>Ürünün türü, adedi, temel nitelikleri ve KDV dahil satış fiyatı ürün sayfasında ve sipariş özetinde yer aldığı gibidir. Kargo ücreti 1.500 TL altındaki siparişlerde 89 TL olup ödeme adımında ayrıca gösterilir; 1.500 TL ve üzeri siparişlerde kargo ücretsizdir.</p>
+  <p>Ödeme, kredi kartı veya banka kartı ile sipariş sırasında peşin olarak alınır. Kart bilgileri ödeme altyapısı tarafından işlenir; Satıcı tarafından saklanmaz.</p>
+</div>
+<h2>4. Teslimat</h2>
+<div class="rte">
+  <p>Ürün, ödeme onayından sonra 1–3 iş günü içinde Aras Kargo'ya teslim edilir ve Alıcı'nın belirttiği adrese gönderilir. Teslim süresi, siparişin verildiği tarihten itibaren yasal üst sınır olan 30 günü aşamaz. Yalnızca Türkiye içine teslimat yapılır.</p>
+  <p>Alıcı, paketi teslim alırken kontrol etmeli; hasarlı paketler için kargo görevlisine tutanak tutturmalıdır. Ürünün Alıcı'dan başka birine teslim edilecek olması, teslimatın yapılmamış sayılmasını gerektirmez.</p>
+  <p>Ürünün stokta bulunmaması gibi nedenlerle siparişin yerine getirilemeyeceğinin anlaşılması hâlinde Alıcı bilgilendirilir ve ödenen tutar 14 gün içinde iade edilir.</p>
+</div>
+<h2>5. Cayma hakkı</h2>
+<div class="rte">
+  <p>Alıcı, ürünü teslim aldığı tarihten itibaren <strong>14 gün</strong> içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahiptir. Cayma hakkı, ürün teslim alınmadan önce de kullanılabilir.</p>
+  <p>Cayma bildirimi bu süre içinde <a href="mailto:{{ s_mail }}">{{ s_mail }}</a> adresine e-postayla ya da {{ s_tel }} numarasına WhatsApp üzerinden yazılı olarak yapılır. Bildirimin ardından Satıcı, Alıcı'ya Aras Kargo iade kodu iletir. <strong>İade kargo ücreti Satıcı tarafından karşılanır.</strong></p>
+  <p>Alıcı, cayma bildiriminden itibaren 10 gün içinde ürünü, kullanılmamış hâlde ve kutusuyla birlikte Satıcı'ya geri gönderir. Satıcı, cayma bildiriminin kendisine ulaştığı tarihten itibaren 14 gün içinde, teslimat masrafları dahil tahsil edilen tüm ödemeleri Alıcı'nın ödemede kullandığı karta iade eder. Tutarın hesaba yansıma süresi bankaya göre değişebilir.</p>
+  <p>Ürünün olağan kullanımı dışında kullanılması nedeniyle oluşan değer kaybından Alıcı sorumludur.</p>
+</div>
+<h2>6. Cayma hakkının kullanılamayacağı durumlar</h2>
+<div class="rte"><ul>
+  <li>Tesliminden sonra koruyucu ambalajı, bandı veya mührü açılmış olan ve iadesi sağlık ve hijyen açısından uygun olmayan ürünler; bu kapsamda <strong>koruyucu ambalajı açılmış küpeler</strong>,</li>
+  <li>Alıcı'nın istekleri veya kişisel ihtiyaçları doğrultusunda hazırlanan, kişiye özel ürünler.</li>
+</ul><p>Ürünün kusurlu veya siparişten farklı gönderilmesi hâlinde bu istisnalar uygulanmaz.</p></div>
+<h2>7. Ayıplı ürün</h2>
+<div class="rte"><p>Teslim edilen ürünün ayıplı olması hâlinde Alıcı, 6502 sayılı Kanun'un 11. maddesi uyarınca sözleşmeden dönme, ayıp oranında bedel indirimi, ücretsiz onarım veya ürünün ayıpsız bir misliyle değiştirilmesi seçimlik haklarından birini kullanabilir. Ayıplı ürünlerde tüm kargo masrafları Satıcı'ya aittir.</p></div>
+<h2>8. Kişisel veriler</h2>
+<div class="rte"><p>Alıcı'ya ait kişisel veriler, siparişin yerine getirilmesi amacıyla ve <a href="{{ u_privacy }}">Gizlilik sözleşmesi</a>'nde açıklandığı şekilde işlenir.</p></div>
+<h2>9. Uyuşmazlıkların çözümü</h2>
+<div class="rte"><p>Bu sözleşmeden doğan uyuşmazlıklarda Alıcı, Ticaret Bakanlığınca her yıl ilan edilen parasal sınırlar dahilinde yerleşim yerindeki veya işlemin yapıldığı yerdeki tüketici hakem heyetine, bu sınırları aşan uyuşmazlıklarda tüketici mahkemesine başvurabilir.</p></div>
+<h2>10. Yürürlük</h2>
+<div class="rte"><p>Alıcı, siparişi onaylamadan önce bu sözleşmenin tüm koşullarını okuduğunu ve kabul ettiğini beyan eder. Sözleşme, siparişin onaylanmasıyla elektronik ortamda kurulur. Sözleşmenin güncel metnine bu sayfadan her zaman ulaşılabilir.</p></div>
 {%- endcase -%}
 </div>

@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "help-static",
+      "settings": {
+        "title": "Mesafeli satış sözleşmesi",
+        "lead": "DORAINE üzerinden verdiğiniz siparişlere uygulanan satış koşulları.",
+        "current": "4"
+      },
+      "blocks": {},
+      "block_order": []
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "help-static",
+      "settings": {
+        "title": "Gizlilik sözleşmesi",
+        "lead": "Kişisel verilerinizi nasıl işlediğimizi ve haklarınızı açıklar.",
+        "current": "3"
+      },
+      "blocks": {},
+      "block_order": []
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
