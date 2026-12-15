@@ -49,9 +49,12 @@
         {%- else -%}
           <li><a href="{{ about_url }}">Hakkımızda</a></li>
           <li><a href="{{ contact_url }}">İletişim</a></li>
-          <li><a href="{{ section.settings.instagram_url | default: 'https://www.instagram.com/' }}" rel="noopener">Instagram</a></li>
         {%- endif -%}
-      </ul></div>
+      </ul>
+      <div class="social">
+        <a href="{{ section.settings.instagram_url | default: 'https://www.instagram.com/' }}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" class="f"/></svg></a>
+        <a href="{{ section.settings.tiktok_url | default: 'https://www.tiktok.com/' }}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M16.6 3h-3.1v12.2a2.9 2.9 0 1 1-2.1-2.8V9.2a6 6 0 1 0 5.2 6V9.1a7.3 7.3 0 0 0 4.1 1.3V7.3a4.2 4.2 0 0 1-4.1-4.3z"/></svg></a>
+      </div></div>
     </div>
     <div class="legal"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}. Tüm hakları saklıdır.</span>{% if section.settings.footer_email != blank %}<a href="mailto:{{ section.settings.footer_email }}" style="text-decoration:none">{{ section.settings.footer_email }}</a>{% endif %}</div>
   </div>
@@ -122,6 +125,11 @@
       "type": "url",
       "id": "instagram_url",
       "label": "Instagram bağlantısı"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok bağlantısı"
     },
     {
       "type": "text",

@@ -268,3 +268,10 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:3px}
 .hs .upd{font-size:14px;color:var(--muted);margin:0 0 28px}
 .hs mark.todo{background:rgba(212,80,96,.16);color:var(--brand);padding:0 4px;font-weight:500}
 .hs .rte a{color:var(--brand)}
+
+footer .social{display:flex;gap:10px;margin-top:16px}
+footer .social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(243,230,213,.35);color:var(--bg);transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+footer .social a:hover{background:var(--bg);border-color:var(--bg);color:var(--brand)}
+footer .social a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+footer .social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+footer .social svg .f{fill:currentColor;stroke:none}
