@@ -30,9 +30,25 @@
     endif
   -%}
   <title>{{ ptitle }}{% if current_page != 1 %} – {{ current_page }}{% endif %}{% unless ptitle contains shop.name %} | {{ shop.name }}{% endunless %}</title>
-  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
-  <meta property="og:title" content="{{ page_title | escape }}">
-  <meta property="og:site_name" content="{{ shop.name | escape }}">
+  {%- liquid
+    assign mdesc = page_description
+    if mdesc == blank and request.page_type == 'index'
+      assign mdesc = settings.seo_description
+    endif
+    assign noindex = false
+    if template.name == 'search' or template.name == 'cart' or template.suffix == 'favoriler' or template.name == 'customers/account'
+      assign noindex = true
+    endif
+    if request.page_type == 'page'
+      assign favh = 'favoriler,favorilerim,favorites,wishlist' | split: ','
+      if favh contains page.handle
+        assign noindex = true
+      endif
+    endif
+  -%}
+  {%- if mdesc != blank -%}<meta name="description" content="{{ mdesc | strip_html | escape }}">{%- endif -%}
+  {%- if noindex -%}<meta name="robots" content="noindex, follow">{%- endif -%}
+  {%- render 'meta-tags' -%}
   {{ 'figtree-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
   {{ 'theme.css' | asset_url | stylesheet_tag }}
   <style>
@@ -52,6 +68,7 @@
     };
   </script>
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  {%- render 'structured-data' -%}
   {{ content_for_header }}
 </head>
 <body class="tpl-{{ template.name }}{% if template.suffix %} tpl-{{ template.suffix }}{% endif %}">

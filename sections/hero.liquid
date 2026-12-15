@@ -68,7 +68,7 @@
     {%- if section.blocks.size == 0 -%}
       <div class="slide s-brand" data-light="false" role="group" aria-roledescription="slide" aria-label="1 / 1">
         <picture><source media="(max-width:760px),(max-width:1023px) and (orientation:portrait)" srcset="{{ 'hero-m.jpg' | asset_url }}"><img class="fill" src="{{ 'hero.jpg' | asset_url }}" alt="" fetchpriority="high" width="1672" height="941"></picture>
-        <div class="in"><h1><span class="logo" role="img" aria-label="{{ shop.name }}"></span></h1><a class="link" href="{{ routes.all_products_collection_url }}">Alışverişe başla</a></div>
+        <div class="in"><h1><span class="logo" aria-hidden="true"></span><span class="vh">{{ settings.seo_h1 | default: shop.name }}</span></h1><a class="link" href="{{ routes.all_products_collection_url }}">Alışverişe başla</a></div>
       </div>
     {%- endif -%}
     {%- for block in section.blocks -%}
@@ -94,7 +94,7 @@
               {%- endif -%}
             </picture>
             <div class="in">
-              {%- if forloop.first -%}<h1>{%- else -%}<p class="h1">{%- endif -%}<span class="logo" role="img" aria-label="{{ shop.name }}"></span>{%- if forloop.first -%}</h1>{%- else -%}</p>{%- endif -%}
+              {%- if forloop.first -%}<h1><span class="logo" aria-hidden="true"></span><span class="vh">{{ settings.seo_h1 | default: shop.name }}</span>{%- else -%}<p class="h1"><span class="logo" role="img" aria-label="{{ shop.name }}"></span>{%- endif -%}{%- if forloop.first -%}</h1>{%- else -%}</p>{%- endif -%}
               {%- if b.button != blank -%}<a class="link" href="{{ link }}">{{ b.button }}</a>{%- endif -%}
             </div>
           </div>

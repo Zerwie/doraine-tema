@@ -1,0 +1,49 @@
+{%- comment -%} Open Graph and Twitter tags for link previews (WhatsApp, Instagram, Facebook, X). {%- endcomment -%}
+{%- liquid
+  assign og_type = 'website'
+  assign og_title = page_title | default: shop.name
+  assign og_desc = page_description | default: settings.seo_description | default: shop.description
+  assign og_img = settings.share_image
+  case request.page_type
+    when 'product'
+      assign og_type = 'product'
+      if product.featured_media
+        assign og_img = product.featured_media.preview_image
+      endif
+    when 'article'
+      assign og_type = 'article'
+      if article.image
+        assign og_img = article.image
+      endif
+    when 'collection'
+      if collection.image
+        assign og_img = collection.image
+      elsif collection.products.first.featured_media
+        assign og_img = collection.products.first.featured_media.preview_image
+      endif
+  endcase
+-%}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:locale" content="tr_TR">
+{%- if og_desc != blank -%}<meta property="og:description" content="{{ og_desc | strip_html | escape }}">{%- endif -%}
+{%- if og_img -%}
+  <meta property="og:image" content="https:{{ og_img | image_url: width: 1200 }}">
+  <meta property="og:image:secure_url" content="https:{{ og_img | image_url: width: 1200 }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="{{ 1200 | divided_by: og_img.aspect_ratio | round }}">
+  <meta property="og:image:alt" content="{{ og_img.alt | default: og_title | escape }}">
+{%- else -%}
+  <meta property="og:image" content="https:{{ 'hero-1.jpg' | asset_url }}">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1120">
+{%- endif -%}
+{%- if request.page_type == 'product' -%}
+  <meta property="og:price:amount" content="{{ product.price | money_without_currency | strip_html }}">
+  <meta property="og:price:currency" content="{{ cart.currency.iso_code }}">
+{%- endif -%}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title | escape }}">
+{%- if og_desc != blank -%}<meta name="twitter:description" content="{{ og_desc | strip_html | escape }}">{%- endif -%}

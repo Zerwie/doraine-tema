@@ -134,5 +134,43 @@
         "default": true
       }
     ]
+  },
+  {
+    "name": "SEO ve sosyal medya",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Google aramasında ve paylaşılan bağlantı önizlemelerinde kullanılır. Sayfa başlığı ve açıklamasını Shopify > Online Mağaza > Tercihler'den, ürün ve koleksiyonlarda ise her birinin \"Arama motoru listelemesi\" bölümünden yazın."
+      },
+      {
+        "type": "text",
+        "id": "seo_h1",
+        "label": "Ana sayfa ana başlığı (H1)",
+        "default": "DORAINE gümüş ve altın kaplama takı: bileklik, kolye ve küpe",
+        "info": "Ekranda görünmez; logonun yanında Google'a ana sayfanın konusunu anlatır."
+      },
+      {
+        "type": "textarea",
+        "id": "seo_description",
+        "label": "Yedek site açıklaması",
+        "info": "Tercihler'de ana sayfa açıklaması boşsa kullanılır. 150-160 karakter."
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Paylaşım görseli",
+        "info": "WhatsApp, Instagram gibi yerlerde bağlantı paylaşılınca görünür. 1200×630 önerilir."
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram profili"
+      },
+      {
+        "type": "url",
+        "id": "tiktok_url",
+        "label": "TikTok profili"
+      }
+    ]
   }
 ]
