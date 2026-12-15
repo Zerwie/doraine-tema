@@ -5,10 +5,38 @@
 {%- endcomment -%}
 {%- liquid
   assign s_name = 'Ömer Yıldıran'
-  assign s_addr = 'Çağlayan, İstanbul <mark class="todo">[açık adres doldurulacak]</mark>'
+  comment
+    Address comes from Shopify > Ayarlar > Mağaza bilgileri; tax details from shop metafields
+    custom.vergi_dairesi and custom.vergi_no. Nothing personal is kept in the theme code.
+  endcomment
+  assign sa = shop.address
+  if sa.address1 != blank
+    capture s_addr
+      echo sa.address1
+      if sa.address2 != blank
+        echo ' ' | append: sa.address2
+      endif
+      echo ', '
+      if sa.zip != blank
+        echo sa.zip | append: ' '
+      endif
+      echo sa.city
+      if sa.province != blank and sa.province != sa.city
+        echo ' / ' | append: sa.province
+      endif
+    endcapture
+  else
+    assign s_addr = '<mark class="todo">[Ayarlar > Mağaza bilgileri bölümüne adres girilecek]</mark>'
+  endif
+  assign vd = shop.metafields.custom.vergi_dairesi.value
+  assign vn = shop.metafields.custom.vergi_no.value
+  if vd != blank and vn != blank
+    assign s_tax = vd | append: ' Vergi Dairesi, VKN ' | append: vn
+  else
+    assign s_tax = '<mark class="todo">[mağaza özel alanlarına vergi dairesi ve VKN girilecek]</mark>'
+  endif
   assign s_tel = '0531 673 94 40'
   assign s_mail = 'omer@capsmedya.com'
-  assign s_tax = '<mark class="todo">[vergi dairesi ve vergi numarası doldurulacak]</mark>'
   assign wa = 'https://wa.me/905316739440'
   assign updated = '15 Aralık 2026'
   capture u_return
