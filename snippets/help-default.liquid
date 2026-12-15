@@ -7,7 +7,7 @@
   assign s_name = 'Ömer Yıldıran'
   comment
     Address comes from Shopify > Ayarlar > Mağaza bilgileri; tax details from shop metafields
-    custom.vergi_dairesi and custom.vergi_no. Nothing personal is kept in the theme code.
+    custom.vergi_dairesi and custom.vergi_no, or the text of the page with handle satici-bilgileri. Nothing personal is kept in the theme code.
   endcomment
   assign sa = shop.address
   if sa.address1 != blank
@@ -30,10 +30,13 @@
   endif
   assign vd = shop.metafields.custom.vergi_dairesi.value
   assign vn = shop.metafields.custom.vergi_no.value
+  assign sp = pages['satici-bilgileri'].content | strip_html | strip
   if vd != blank and vn != blank
     assign s_tax = vd | append: ' Vergi Dairesi, VKN ' | append: vn
+  elsif sp != blank
+    assign s_tax = sp
   else
-    assign s_tax = '<mark class="todo">[mağaza özel alanlarına vergi dairesi ve VKN girilecek]</mark>'
+    assign s_tax = '<mark class="todo">[“satici-bilgileri” sayfasına vergi dairesi ve VKN girilecek]</mark>'
   endif
   assign s_tel = '0531 673 94 40'
   assign s_mail = 'omer@capsmedya.com'
