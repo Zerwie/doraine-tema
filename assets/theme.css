@@ -277,5 +277,9 @@ footer .social svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-w
 footer .social svg .f{fill:currentColor;stroke:none}
 
 .legal-r{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
-.legal .credit{text-decoration:none;opacity:.75;transition:opacity .2s var(--ease)}
-.legal .credit:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.legal .credit{display:inline-flex;align-items:center;gap:7px;text-decoration:none;opacity:.8;transition:opacity .2s var(--ease)}
+.legal .credit .caps{height:13px;width:auto;fill:currentColor;overflow:visible;transition:transform .25s var(--ease)}
+.legal .credit .caps .a{transition:fill .25s var(--ease)}
+.legal .credit:hover{opacity:1}
+.legal .credit:hover .caps{transform:translateY(-1px) scale(1.04)}
+.legal .credit:hover .caps .a{fill:var(--rose)}
