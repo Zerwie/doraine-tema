@@ -20,16 +20,26 @@
       {%- liquid
         assign k = 'thumb_' | append: i
         assign img = section.settings[k]
-        assign fallback = 't' | append: forloop.index0 | append: '.jpg'
+        assign fallback = 'bileklik-' | append: i | append: '.jpg'
+        case i
+          when 1
+            assign alt = 'DORAINE süt beyazı taşlı altın bileklik, dövme dokulu çerçeve detayı'
+          when 2
+            assign alt = 'DORAINE süt beyazı taşlı altın bileklik, kazakla bilekte'
+          when 3
+            assign alt = 'DORAINE süt beyazı taşlı altın bileklik, ince altın bilezikle kombin'
+          else
+            assign alt = 'DORAINE süt beyazı taşlı altın bileklik, ürünün tamamı'
+        endcase
       -%}
-      {%- if img != blank -%}{{ img | image_url: width: 600 | image_tag: alt: img.alt }}{%- else -%}<img src="{{ fallback | asset_url }}" alt="Bileklik detay fotoğrafı" width="600" height="600">{%- endif -%}
+      {%- if img != blank -%}{{ img | image_url: width: 600 | image_tag: alt: img.alt }}{%- else -%}<img src="{{ fallback | asset_url }}" alt="{{ alt }}" loading="lazy" width="800" height="1000">{%- endif -%}
     {%- endfor -%}
   </div>
   <div class="band-big">
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '800,1200,1600', sizes: '(max-width: 760px) 100vw, 50vw' }}
     {%- else -%}
-      <img src="{{ 'band.jpg' | asset_url }}" alt="Bordo zemin önünde üst üste bileklikler takılı eller" loading="lazy" width="1200" height="1508">
+      <img src="{{ 'bileklik-ana.jpg' | asset_url }}" alt="DORAINE süt beyazı taşlı altın bileklik, bilekte" loading="lazy" width="2000" height="1600" style="object-position:42% 50%">
     {%- endif -%}
   </div>
 </section>
@@ -40,8 +50,8 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Başlık", "default": "Bilek döndükçe parlayan taşlar" },
     { "type": "textarea", "id": "text", "label": "Metin", "default": "DORAINE parçaları sade bir kazakla da, akşam elbisesiyle de takılsın diye seçilir. Tek başına ince, üst üste takıldığında güçlü." },
-    { "type": "image_picker", "id": "image", "label": "Büyük fotoğraf (1600×2000)" },
-    { "type": "image_picker", "id": "thumb_1", "label": "Küçük fotoğraf 1 (800×800)" },
+    { "type": "image_picker", "id": "image", "label": "Büyük fotoğraf (2000×1600)" },
+    { "type": "image_picker", "id": "thumb_1", "label": "Küçük fotoğraf 1 (800×1000)" },
     { "type": "image_picker", "id": "thumb_2", "label": "Küçük fotoğraf 2" },
     { "type": "image_picker", "id": "thumb_3", "label": "Küçük fotoğraf 3" },
     { "type": "image_picker", "id": "thumb_4", "label": "Küçük fotoğraf 4" }
