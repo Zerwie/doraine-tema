@@ -56,7 +56,7 @@
         <a href="{{ section.settings.tiktok_url | default: 'https://www.tiktok.com/' }}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M16.6 3h-3.1v12.2a2.9 2.9 0 1 1-2.1-2.8V9.2a6 6 0 1 0 5.2 6V9.1a7.3 7.3 0 0 0 4.1 1.3V7.3a4.2 4.2 0 0 1-4.1-4.3z"/></svg></a>
       </div></div>
     </div>
-    <div class="legal"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}. Tüm hakları saklıdır.</span>{% if section.settings.footer_email != blank %}<a href="mailto:{{ section.settings.footer_email }}" style="text-decoration:none">{{ section.settings.footer_email }}</a>{% endif %}</div>
+    <div class="legal"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name }}. Tüm hakları saklıdır.</span><span class="legal-r">{% if section.settings.footer_email != blank %}<a href="mailto:{{ section.settings.footer_email }}" style="text-decoration:none">{{ section.settings.footer_email }}</a>{% endif %}{% if section.settings.credit_text != blank %}<a class="credit" href="{{ section.settings.credit_url | default: 'https://capsmedya.com' }}" target="_blank" rel="noopener">{{ section.settings.credit_text }}</a>{% endif %}</span></div>
   </div>
 </footer>
 <style>.news form{display:block;border:0;max-width:none}.news .nfrow{display:flex;border-bottom:1px solid var(--tile);max-width:380px}.news .nfrow:focus-within{border-color:var(--rose)}</style>
@@ -130,6 +130,17 @@
       "type": "url",
       "id": "tiktok_url",
       "label": "TikTok bağlantısı"
+    },
+    {
+      "type": "text",
+      "id": "credit_text",
+      "label": "Tasarım imzası",
+      "default": "Tasarım: capsmedya.com"
+    },
+    {
+      "type": "url",
+      "id": "credit_url",
+      "label": "Tasarım imzası bağlantısı"
     },
     {
       "type": "text",

@@ -275,3 +275,7 @@ footer .social a:hover{background:var(--bg);border-color:var(--bg);color:var(--b
 footer .social a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 footer .social svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
 footer .social svg .f{fill:currentColor;stroke:none}
+
+.legal-r{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.legal .credit{text-decoration:none;opacity:.75;transition:opacity .2s var(--ease)}
+.legal .credit:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
