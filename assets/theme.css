@@ -195,7 +195,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:3px}
 .news input:focus{outline:none}.news form:focus-within{border-color:var(--rose)}
 .news button{background:none;border:0;color:var(--bg);font-weight:500;cursor:pointer;min-height:44px;padding:0 4px}
 .news .msg{margin-top:10px;min-height:22px;color:var(--bg)}
-.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(243,230,213,.2)}
+.legal{font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(243,230,213,.2)}
 @media (max-width:860px){.foot{grid-template-columns:1fr 1fr}.news{grid-column:1/-1}}
 
 /* page transition: the wordmark shows, then fades */
@@ -277,8 +277,8 @@ footer .social svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-w
 footer .social svg .f{fill:currentColor;stroke:none}
 
 .legal-r{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
-.legal .credit{display:inline-flex;align-items:center;gap:7px;text-decoration:none;opacity:.8;transition:opacity .2s var(--ease)}
-.legal .credit .caps{height:13px;width:auto;fill:currentColor;overflow:visible;transition:transform .25s var(--ease)}
+.legal .credit{display:inline-flex;align-items:center;gap:6px;text-decoration:none;opacity:.8;transition:opacity .2s var(--ease)}
+.legal .credit .caps{height:11px;width:auto;fill:currentColor;overflow:visible;transition:transform .25s var(--ease)}
 .legal .credit .caps .a{transition:fill .25s var(--ease)}
 .legal .credit:hover{opacity:1}
 .legal .credit:hover .caps{transform:translateY(-1px) scale(1.04)}
