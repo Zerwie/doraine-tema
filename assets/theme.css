@@ -90,7 +90,7 @@ header{position:relative;background:var(--bg);border-bottom:1px solid var(--line
 @media (max-width:860px){
   .nav{display:none}.menu-btn{display:grid;place-items:center}
   .bar{grid-template-columns:auto 1fr auto}.bar .logo{width:110px;margin:0 auto}
-  .nav.open{display:flex;flex-direction:column;position:fixed;inset:98px 0 0;background:var(--bg);padding:24px var(--pad);gap:4px;overflow-y:auto}
+  .nav.open{display:flex;flex-direction:column;position:fixed;inset:var(--nav-top,98px) 0 0;z-index:30;background:var(--bg);padding:24px var(--pad);gap:4px;overflow-y:auto}
   .nav.open a,.nav.open .nav-btn{font-size:28px}
   .nav.open .sub{position:static;opacity:1;visibility:visible;transform:none;border:0;box-shadow:none;padding:0 0 8px 16px;display:none;background:none}
   .nav.open .has-sub.open .sub{display:block}

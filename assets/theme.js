@@ -107,7 +107,9 @@
     }
     const mb = $('.menu-btn'), nav = $('#nav');
     if (mb && nav) {
-      mb.addEventListener('click', () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Menüyü kapat' : 'Menüyü aç'); });
+      const placeNav = () => { const h = $('.section-header') || mb.closest('header'); if (h) nav.style.setProperty('--nav-top', Math.max(0, Math.round(h.getBoundingClientRect().bottom)) + 'px'); };
+      addEventListener('resize', () => { if (nav.classList.contains('open')) placeNav(); });
+      mb.addEventListener('click', () => { const o = !nav.classList.contains('open'); if (o) placeNav(); nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Menüyü kapat' : 'Menüyü aç'); });
       nav.addEventListener('click', e => { if (e.target.closest('a') && nav.classList.contains('open')) mb.click(); });
     }
     $$('.has-sub').forEach(hs => {
