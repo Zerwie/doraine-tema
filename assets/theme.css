@@ -371,4 +371,4 @@ footer .social svg .f{fill:currentColor;stroke:none}
 }
 @media (prefers-reduced-motion:reduce){.xpop-bg,.xpop-box{transition:none}}
 
-@media (max-width:760px){.badges .sbadge{font-size:8.5px;letter-spacing:.1em;padding:4px 6px;border-width:1px}}
+@media (max-width:760px){.badges .sbadge,.badges .dbadge{font-size:8.5px;letter-spacing:.1em;padding:4px 6px}.badges .sbadge{border-width:1px}.badges{gap:3px}}
