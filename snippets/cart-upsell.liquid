@@ -38,15 +38,18 @@
 -%}
 {%- if handles.size > 0 -%}
   {%- if style == 'one' -%}
-    {%- assign p = all_products[handles.first] -%}
-    {%- assign v = p.selected_or_first_available_variant -%}
-    <div class="up1">
+    {%- comment -%} Several candidates are rendered; theme.js shows one of them at random (the first one without JavaScript). {%- endcomment -%}
+    <div class="up1" data-up1>
       <p class="up1-h">{{ title }}</p>
-      <div class="up1-row">
-        <a class="up1-im" href="{{ p.url }}">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}</a>
-        <div class="up1-tx"><a href="{{ p.url }}">{{ p.title }}</a><span>{{ p.price | money }}</span></div>
-        <button type="button" class="add up1-add" data-variant="{{ v.id }}" data-title="{{ p.title | escape }}" aria-label="{{ p.title | escape }} sepete ekle"><span class="t">Ekle</span></button>
-      </div>
+      {%- for h in handles -%}
+        {%- assign p = all_products[h] -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        <div class="up1-row"{% unless forloop.first %} hidden{% endunless %}>
+          <a class="up1-im" href="{{ p.url }}">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}</a>
+          <div class="up1-tx"><a href="{{ p.url }}">{{ p.title }}</a><span>{{ p.price | money }}</span></div>
+          <button type="button" class="add up1-add" data-variant="{{ v.id }}" data-title="{{ p.title | escape }}" aria-label="{{ p.title | escape }} sepete ekle"><span class="t">Ekle</span></button>
+        </div>
+      {%- endfor -%}
     </div>
   {%- elsif style == 'mini' -%}
     <div class="cd-up" aria-labelledby="cdup-h">

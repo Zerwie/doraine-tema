@@ -107,7 +107,7 @@
         {%- if total_savings > 0 -%}<dt class="save" style="grid-column:1/-1;font-size:14px;color:var(--brand);background:rgba(128,0,32,.07);padding:10px 12px;margin-top:6px">Bu siparişte <b>{{ total_savings | money }}</b> kazanıyorsunuz.</dt>{%- endif -%}
       </dl>
       {%- if section.settings.show_note -%}<label class="vh" for="note">Sipariş notu</label><textarea id="note" name="note" placeholder="Sipariş notu (örneğin hediye paketi)">{{ cart.note }}</textarea>{%- endif -%}
-      {%- render 'cart-upsell', style: 'one', limit: 1 -%}
+      {%- render 'cart-upsell', style: 'one', limit: 12 -%}
       <button class="btn" type="submit" name="checkout">Ödemeye geç</button>
       {%- if section.settings.pay_text != blank -%}<p class="pay">{{ section.settings.pay_text }}</p>{%- endif -%}
     </aside>

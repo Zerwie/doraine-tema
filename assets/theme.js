@@ -227,10 +227,19 @@
         const j = await r.json();
         if (!r.ok) throw new Error(j.description || 'Sepet güncellenemedi.');
         const tmp = document.createElement('div'); tmp.innerHTML = j.sections[id];
-        const fresh = tmp.querySelector('#cart-root'); if (fresh) root.innerHTML = fresh.innerHTML;
+        const fresh = tmp.querySelector('#cart-root'); if (fresh) { root.innerHTML = fresh.innerHTML; pickUp1(root); }
         setCartCount(j.item_count);
         if (+b.dataset.qty === 0) toast('Ürün sepetten kaldırıldı');
       } catch (x) { toast(x.message); if (form) form.classList.remove('busy'); }
+    });
+  }
+
+  /* cart suggestion: show one random product from the rendered candidates */
+  function pickUp1(root = document) {
+    $$('[data-up1]', root).forEach(box => {
+      const rows = $$('.up1-row', box); if (rows.length < 2) return;
+      const k = Math.floor(Math.random() * rows.length);
+      rows.forEach((r, i) => { r.hidden = i !== k; });
     });
   }
 
@@ -242,7 +251,7 @@
     const load = async (html) => {
       if (!html) { const r = await fetch(`${D.routes.root}?sections=cart-drawer`); const j = await r.json(); html = j['cart-drawer']; }
       const tmp = document.createElement('div'); tmp.innerHTML = html;
-      const inner = tmp.querySelector('.cd-in'); box.innerHTML = ''; if (inner) box.append(inner);
+      const inner = tmp.querySelector('.cd-in'); box.innerHTML = ''; if (inner) { box.append(inner); pickUp1(box); }
     };
     const open = async () => {
       last = document.activeElement; document.documentElement.classList.add('cd-open'); document.body.style.overflow = 'hidden';
@@ -363,7 +372,7 @@
     addEventListener('scroll', onScroll, { passive: true });
   }
 
-  header(); smartHeader(); drawer(); transition(); slider(); xmasPop(); rails(); syncHearts(); product(); related(); collection(); cart();
+  header(); smartHeader(); drawer(); transition(); slider(); xmasPop(); pickUp1(); rails(); syncHearts(); product(); related(); collection(); cart();
   if ($('[data-favorites]')) renderFavs();
   window.addEventListener('storage', e => { if (e.key === FK) syncHearts(); });
 })();
