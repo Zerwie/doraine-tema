@@ -71,7 +71,7 @@
       "logo": {{ 'favicon.png' | asset_url | prepend: 'https:' | json }},
       {%- if same.size > 0 -%}"sameAs": {{ same | json }},{%- endif -%}
       {%- if settings.seo_description != blank -%}"description": {{ settings.seo_description | json }},{%- endif -%}
-      "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "availableLanguage": "Turkish"{% if shop.email != blank %}, "email": {{ shop.email | json }}{% endif %} },
+      "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "availableLanguage": "Turkish", "email": "doraine.co@gmail.com" },
       "hasMerchantReturnPolicy": {
         "@type": "MerchantReturnPolicy",
         "applicableCountry": "TR",

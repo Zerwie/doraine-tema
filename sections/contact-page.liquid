@@ -62,7 +62,7 @@
     {%- endform -%}
   </div>
   <div class="big">
-    {%- assign email = section.settings.email | default: shop.email -%}
+    {%- assign email = section.settings.email | default: 'doraine.co@gmail.com' -%}
     {%- if email != blank -%}<a href="mailto:{{ email }}">{{ email }}</a>{%- endif -%}
     {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram_url | default: settings.instagram_url | default: 'https://www.instagram.com/doraine.co/' }}" target="_blank" rel="noopener">{{ section.settings.instagram }}</a>{%- endif -%}
   </div>
@@ -93,7 +93,7 @@
       "type": "text",
       "id": "email",
       "label": "E-posta",
-      "info": "Boş bırakılırsa mağaza e-postası gösterilir."
+      "info": "Boş bırakılırsa doraine.co@gmail.com gösterilir."
     },
     {
       "type": "text",
