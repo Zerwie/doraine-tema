@@ -40,7 +40,21 @@
             assign fk = 'fact_' | append: i
             assign lk = 'fact_' | append: i | append: '_label'
           -%}
-          {%- if ss[fk] != blank -%}<li><b>{{ ss[fk] }}</b>{{ ss[lk] }}</li>{%- endif -%}
+          {%- assign fv = ss[fk] -%}
+        {%- if i == 2 and fv == blank -%}
+          {%- capture fv -%}
+            {%- assign n = 0 -%}
+            {%- for c in collections -%}
+              {%- assign t = c.title | downcase -%}
+              {%- if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
+                {%- unless c.handle contains 'yilbasi' or t contains 'yılbaşı' or t contains 'hediye' or t contains 'kaplama' -%}
+                  {%- if n > 0 -%}{{ ' · ' }}{%- endif -%}{{ c.title }}{%- assign n = n | plus: 1 -%}
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+        {%- endif -%}
+        {%- if fv != blank -%}<li><b>{{ fv }}</b>{{ ss[lk] }}</li>{%- endif -%}
         {%- endfor -%}
       </ul>
     </div>
@@ -62,11 +76,11 @@
     { "type": "text", "id": "kicker", "label": "Üst etiket", "default": "Hikâyemiz" },
     { "type": "text", "id": "heading", "label": "Başlık", "default": "Nasıl başladı" },
     { "type": "textarea", "id": "lead", "label": "Giriş cümlesi", "default": "DORAINE, zarif bir takının yalnızca özel günlere saklanmaması gerektiği fikriyle doğdu." },
-    { "type": "richtext", "id": "body", "label": "Metin", "info": "Online Mağaza > Sayfalar'da Hakkımızda sayfasının içeriğini doldurursanız bu metnin yerine o gösterilir.", "default": "<p>En sevdiğimiz parçaları çoğu zaman kutusunda bekletiriz. Biz tersini istedik: sabah gönül rahatlığıyla takılan, akşama kadar yanınızda kalan, altın ve gümüş kaplama bileklik, kolye ve küpeler. Lüks bir özenle sunuyor, herkesin ulaşabileceği fiyatlarla buluşturuyoruz.</p>" },
+    { "type": "richtext", "id": "body", "label": "Metin", "info": "Online Mağaza > Sayfalar'da Hakkımızda sayfasının içeriğini doldurursanız bu metnin yerine o gösterilir.", "default": "<p>En sevdiğimiz parçaları çoğu zaman kutusunda bekletiriz. Biz tersini istedik: sabah gönül rahatlığıyla takılan, akşama kadar yanınızda kalan, altın ve gümüş kaplama takılar. Lüks bir özenle sunuyor, herkesin ulaşabileceği fiyatlarla buluşturuyoruz.</p>" },
     { "type": "header", "content": "Bilgi kutuları" },
     { "type": "text", "id": "fact_1", "label": "1. kutu", "default": "İstanbul" },
     { "type": "text", "id": "fact_1_label", "label": "1. kutu alt yazısı", "default": "Doğduğu şehir" },
-    { "type": "text", "id": "fact_2", "label": "2. kutu", "default": "Bileklik · Kolye · Küpe" },
+    { "type": "text", "id": "fact_2", "label": "2. bilgi", "info": "Boş bırakırsanız mağazadaki ürün kategorileri kendiliğinden yazılır." },
     { "type": "text", "id": "fact_2_label", "label": "2. kutu alt yazısı", "default": "Koleksiyon" },
     { "type": "text", "id": "fact_3", "label": "3. kutu", "default": "14 gün" },
     { "type": "text", "id": "fact_3_label", "label": "3. kutu alt yazısı", "default": "Ücretsiz iade" }
