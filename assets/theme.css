@@ -98,8 +98,10 @@ header{position:relative;background:var(--bg);border-bottom:1px solid var(--line
 }
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:14px 20px;font-size:14px;display:flex;gap:16px;align-items:center;transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none;max-width:calc(100vw - 32px)}
-.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:60;margin:0 auto;width:fit-content;max-width:560px;transform:translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:14px 20px;font-size:14px;line-height:1.4;display:flex;gap:16px;align-items:center;justify-content:space-between;transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none;box-sizing:border-box}
+.toast span{min-width:0}
+.toast.on{opacity:1;transform:translateY(0);pointer-events:auto}
+@media (max-width:760px){.toast{bottom:calc(88px + env(safe-area-inset-bottom));width:auto}}
 .toast a{color:var(--bg);font-weight:500;white-space:nowrap}
 
 /* page head + breadcrumbs */
