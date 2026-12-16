@@ -291,3 +291,12 @@ footer .social svg .f{fill:currentColor;stroke:none}
 .coll-seo summary::after{content:"+";font-size:22px;font-weight:300;transition:transform .2s var(--ease)}
 .coll-seo details[open] summary::after{transform:rotate(45deg)}
 .coll-seo .rte{padding-bottom:16px;color:var(--muted);font-size:15px;line-height:1.75}
+
+/* season link (Yılbaşı) */
+.nav-xmas a{display:inline-flex;align-items:center;gap:7px;font-style:italic;font-weight:500;letter-spacing:.01em;background:linear-gradient(100deg,var(--brand) 0%,var(--brand) 38%,#C9A24A 50%,var(--brand) 62%,var(--brand) 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xmas-shine 4.5s ease-in-out infinite}
+.nav-xmas .flake{width:14px;height:14px;flex:none;fill:none;stroke:#C9A24A;stroke-width:1.6;stroke-linecap:round;animation:xmas-spin 9s linear infinite}
+.nav-xmas a[aria-current="page"] span{text-decoration:underline;text-decoration-color:#C9A24A;text-underline-offset:5px}
+@keyframes xmas-shine{0%,35%{background-position:100% 0}65%,100%{background-position:0 0}}
+@keyframes xmas-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.nav-xmas a,.nav-xmas .flake{animation:none}}
+@media (max-width:860px){.nav.open .nav-xmas .flake{width:22px;height:22px}}

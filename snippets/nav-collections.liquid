@@ -3,6 +3,7 @@
   Uses the chosen collections; else Bileklikler, Kolyeler, Küpeler (found by their usual addresses, shown even while empty)
   followed by any other collection that has products.
   style: 'tab' renders the big tabs of the products page (with counts).
+  skip: a collection handle to leave out (the header shows the season collection on its own).
 {%- endcomment -%}
 {%- liquid
   assign defaults = 'bileklik,bileklikler,bracelets|kolye,kolyeler,necklaces|kupe,küpe,kupeler,küpeler,earrings' | split: '|'
@@ -15,6 +16,7 @@
 -%}
 {%- if list.size > 0 -%}
   {%- for c in list -%}
+    {%- if c.handle == skip -%}{%- continue -%}{%- endif -%}
     <li><a href="{{ c.url }}"{% if style == 'tab' %} aria-current="{% if c.handle == collection.handle %}true{% else %}false{% endif %}"{% elsif c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}{% if style == 'tab' %}<small>{{ c.products_count }}</small>{% endif %}</a></li>
   {%- endfor -%}
 {%- else -%}
@@ -59,7 +61,7 @@
   {%- endfor -%}
   {%- for c in collections -%}
     {%- assign key = ',' | append: c.handle | append: ',' -%}
-    {%- if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
+    {%- if c.handle != 'all' and c.handle != 'frontpage' and c.handle != skip and c.products_count > 0 -%}
       {%- unless used contains key -%}
         <li><a href="{{ c.url }}"{% if style == 'tab' %} aria-current="{% if c.handle == collection.handle %}true{% else %}false{% endif %}"{% elsif c.handle == collection.handle %} aria-current="page"{% endif %}>{{ c.title }}{% if style == 'tab' %}<small>{{ c.products_count }}</small>{% endif %}</a></li>
       {%- endunless -%}

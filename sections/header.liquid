@@ -36,13 +36,32 @@
             {%- endif -%}
           {%- endfor -%}
         {%- else -%}
+          {%- liquid
+            assign xmas = section.settings.season_collection
+            if xmas == blank and section.settings.season_show
+              for c in collections
+                assign t = c.title | downcase
+                if c.handle contains 'yilbasi' or t contains 'yılbaşı' or t contains 'yilbaşi' or t contains 'yilbasi'
+                  assign xmas = c
+                  break
+                endif
+              endfor
+            endif
+            assign xmas_skip = ''
+            if xmas and section.settings.season_show
+              assign xmas_skip = xmas.handle
+            endif
+          -%}
           <li class="has-sub">
             <button class="nav-btn{% if shop_active %} cur{% endif %}" aria-expanded="false" aria-controls="sub-urunler">{{ section.settings.products_label }}{% render 'icon', name: 'down' %}</button>
             <ul class="sub" id="sub-urunler">
               <li><a href="{{ routes.all_products_collection_url }}">Tüm ürünler</a></li>
-              {%- render 'nav-collections', list: section.settings.collections, collection: collection -%}
+              {%- render 'nav-collections', list: section.settings.collections, collection: collection, skip: xmas_skip -%}
             </ul>
           </li>
+          {%- if xmas_skip != blank -%}
+            <li class="nav-xmas"><a href="{{ xmas.url }}"{% if collection.handle == xmas.handle %} aria-current="page"{% endif %}><svg class="flake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2l-2.2 2.2M12 2l2.2 2.2M12 22l-2.2-2.2M12 22l2.2-2.2M3.3 7l.8 3M3.3 7l3-.8M20.7 17l-.8-3M20.7 17l-3 .8M3.3 17l3 .8M3.3 17l.8-3M20.7 7l-3-.8M20.7 7l-.8 3"/></svg><span>{{ section.settings.season_label | default: xmas.title }}</span></a></li>
+          {%- endif -%}
           <li><a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>Hakkımızda</a></li>
           <li><a href="{{ contact_url }}"{% if request.path == contact_url %} aria-current="page"{% endif %}>İletişim</a></li>
         {%- endif -%}
@@ -74,6 +93,10 @@
     { "type": "paragraph", "content": "Menü seçmezseniz hazır DORAINE menüsü kullanılır: Ürünlerimiz (açılır liste), Hakkımızda, İletişim." },
     { "type": "text", "id": "products_label", "label": "Ürünler başlığı", "default": "Ürünlerimiz" },
     { "type": "collection_list", "id": "collections", "label": "Açılır listedeki kategoriler", "info": "Boş bırakılırsa ürünü olan tüm koleksiyonlar listelenir.", "limit": 10 },
+    { "type": "header", "content": "Sezon bağlantısı" },
+    { "type": "checkbox", "id": "season_show", "label": "Sezon koleksiyonunu menüde ayrı göster", "default": true },
+    { "type": "collection", "id": "season_collection", "label": "Sezon koleksiyonu", "info": "Boşsa adında \"Yılbaşı\" geçen koleksiyon kullanılır. Bu koleksiyon Ürünlerimiz listesinden çıkarılır." },
+    { "type": "text", "id": "season_label", "label": "Menüdeki yazı", "info": "Boşsa koleksiyonun adı yazılır." },
     { "type": "url", "id": "about_link", "label": "Hakkımızda bağlantısı", "info": "Boşsa adresi hakkimizda, about ya da about-us olan sayfa kullanılır." },
     { "type": "url", "id": "contact_link", "label": "İletişim bağlantısı", "info": "Boşsa adresi iletisim, contact ya da bize-ulasin olan sayfa kullanılır." },
     { "type": "link_list", "id": "menu", "label": "Kendi menünüz (isteğe bağlı)", "info": "Seçerseniz hazır menünün yerine bu menü gösterilir." }
