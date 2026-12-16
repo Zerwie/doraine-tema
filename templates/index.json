@@ -30,9 +30,25 @@
             "text": "1.000 TL ve üzeri siparişlerde sepette.",
             "button": "Koleksiyonu keşfet"
           }
+        },
+        "s0": {
+          "type": "overlay",
+          "settings": {
+            "kicker": "DORAINE / YILBAŞI",
+            "heading": "Yılbaşı seçkisi.",
+            "text": "Sevdiklerine ya da kendine.",
+            "button": "Seçkiyi keşfet",
+            "to_season": true,
+            "alt": "DORAINE yılbaşı ağacı kolye, bordo kadife hediye kutusunda",
+            "position": "85% 50%",
+            "position_mobile": "76% 50%",
+            "theme_image": "hero-yilbasi.jpg",
+            "text_top_mobile": true
+          }
         }
       },
       "block_order": [
+        "s0",
         "s1",
         "s2",
         "s3"
