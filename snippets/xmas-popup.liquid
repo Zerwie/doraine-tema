@@ -1,0 +1,36 @@
+{%- comment -%}
+  New Year pop-up linking to the Yılbaşı collection. No app: markup here, style in theme.css, behaviour in theme.js (xmasPop).
+  Not rendered on the cart page or on the Yılbaşı collection itself; checkout is outside the theme.
+  Opens after the delay or at the scroll depth set in theme settings, whichever comes first; stays hidden for
+  7 days after it is closed or its button is used; stops showing at the end date.
+{%- endcomment -%}
+{%- liquid
+  assign pop = nil
+  if settings.xmas_pop_show and template.name != 'cart'
+    for c in collections
+      assign ct = c.title | downcase
+      if c.handle contains 'yilbasi' or ct contains 'yılbaşı' or ct contains 'yilbaşi'
+        assign pop = c
+        break
+      endif
+    endfor
+    if pop and template.name == 'collection' and collection.handle == pop.handle
+      assign pop = nil
+    endif
+  endif
+-%}
+{%- if pop -%}
+<div class="xpop" id="xpop" hidden data-end="{{ settings.xmas_pop_end | default: '2027-01-01T00:00:00+03:00' }}" data-delay="{{ settings.xmas_pop_delay | default: 7 }}" data-scroll="{{ settings.xmas_pop_scroll | default: 50 }}">
+  <div class="xpop-bg" data-xpop-close></div>
+  <div class="xpop-box" role="dialog" aria-modal="true" aria-labelledby="xpop-h" aria-describedby="xpop-t" tabindex="-1">
+    <div class="xpop-im"><img data-src="{{ 'popup-yilbasi.jpg' | asset_url }}" alt="DORAINE yılbaşı ağacı kolye, bordo kadife hediye kutusunda" width="720" height="900" loading="lazy" decoding="async"></div>
+    <div class="xpop-tx">
+      <p class="xpop-k">DORAINE / YILBAŞI</p>
+      <h2 id="xpop-h">Yılbaşı seçkisi hazır.</h2>
+      <p class="xpop-t" id="xpop-t">Sevdiklerine ya da kendine, yeni yıla bir parça.</p>
+      <a class="xpop-cta" href="{{ pop.url }}" data-xpop-go>Seçkiyi keşfet<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg></a>
+    </div>
+    <button type="button" class="xpop-x" data-xpop-close aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+</div>
+{%- endif -%}

@@ -322,7 +322,48 @@
     });
   }
 
-  header(); smartHeader(); drawer(); transition(); slider(); rails(); syncHearts(); product(); related(); collection(); cart();
+  /* New Year pop-up: opens after a delay or at a scroll depth, then rests for 7 days */
+  function xmasPop() {
+    const root = $('#xpop'); if (!root) return;
+    const KEY = 'doraine-xpop', WEEK = 7 * 864e5;
+    const end = Date.parse(root.dataset.end); if (!isNaN(end) && Date.now() >= end) return;
+    try { const t = +localStorage.getItem(KEY); if (t && Date.now() - t < WEEK) return; } catch (e) {}
+    const box = $('.xpop-box', root), img = $('.xpop-im img', root), mobile = matchMedia('(max-width:760px)');
+    let shown = false, last = null, timer = null;
+    const rest = () => { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+    const onScroll = () => { const max = document.documentElement.scrollHeight - innerHeight; if (max > 0 && scrollY / max * 100 >= +root.dataset.scroll) open(); };
+    const close = () => {
+      if (!shown) return; rest(); root.classList.remove('on');
+      document.removeEventListener('keydown', onKey);
+      setTimeout(() => { root.hidden = true; }, rm() ? 0 : 300);
+      if (last && document.contains(last)) last.focus();
+    };
+    const onKey = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab' && !mobile.matches) {
+        const f = $$('a[href],button', box), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === a || document.activeElement === box)) { e.preventDefault(); z.focus(); }
+        else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      }
+    };
+    function open() {
+      if (shown) return;
+      const sf = $('#srch'), nv = $('#nav');
+      if (document.documentElement.classList.contains('cd-open') || (sf && !sf.hidden) || (nv && nv.classList.contains('open'))) { clearTimeout(timer); timer = setTimeout(open, 4000); return; }
+      shown = true; clearTimeout(timer); removeEventListener('scroll', onScroll);
+      if (img && img.dataset.src) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+      box.setAttribute('aria-modal', mobile.matches ? 'false' : 'true');
+      last = document.activeElement; root.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('on')));
+      box.focus({ preventScroll: true });
+      document.addEventListener('keydown', onKey);
+    }
+    root.addEventListener('click', e => { if (e.target.closest('[data-xpop-close]')) close(); if (e.target.closest('[data-xpop-go]')) rest(); });
+    timer = setTimeout(open, (+root.dataset.delay || 7) * 1000);
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  header(); smartHeader(); drawer(); transition(); slider(); xmasPop(); rails(); syncHearts(); product(); related(); collection(); cart();
   if ($('[data-favorites]')) renderFavs();
   window.addEventListener('storage', e => { if (e.key === FK) syncHearts(); });
 })();

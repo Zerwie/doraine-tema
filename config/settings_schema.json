@@ -214,5 +214,43 @@
         "info": "Boşsa tüm ürünlerden seçilir. Sepetteki ve tükenen ürünler gösterilmez. Örneğin \"Çok satanlar\" koleksiyonunu seçebilirsiniz."
       }
     ]
+  },
+  {
+    "name": "Yılbaşı pop-up",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "xmas_pop_show",
+        "label": "Yılbaşı pop-up'ını göster",
+        "default": true,
+        "info": "Adında \"Yılbaşı\" geçen koleksiyona yönlendirir. Sepette ve o koleksiyonun kendi sayfasında çıkmaz."
+      },
+      {
+        "type": "text",
+        "id": "xmas_pop_end",
+        "label": "Bitiş zamanı",
+        "default": "2027-01-01T00:00:00+03:00",
+        "info": "Bu andan sonra gösterilmez (Türkiye saati)."
+      },
+      {
+        "type": "range",
+        "id": "xmas_pop_delay",
+        "label": "Kaç saniye sonra açılsın",
+        "min": 2,
+        "max": 30,
+        "step": 1,
+        "default": 7
+      },
+      {
+        "type": "range",
+        "id": "xmas_pop_scroll",
+        "label": "Sayfanın yüzde kaçı kaydırılınca açılsın",
+        "min": 10,
+        "max": 90,
+        "step": 5,
+        "unit": "%",
+        "default": 50
+      }
+    ]
   }
 ]

@@ -337,3 +337,36 @@ footer .social svg .f{fill:currentColor;stroke:none}
 .up1 .up1-add{position:static;opacity:1;transform:none;box-shadow:none;border-radius:0;width:auto;min-width:64px;justify-content:center;min-height:36px;padding:0 14px;border:1px solid var(--brand);background:none;color:var(--brand);font:500 12px var(--sans);letter-spacing:.06em}
 .up1 .up1-add:hover,.up1 .up1-add.done{background:var(--brand);color:var(--bg)}
 .up1 .up1-add .t{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+
+/* New Year pop-up */
+.xpop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px}
+.xpop[hidden]{display:none}
+.xpop-bg{position:absolute;inset:0;background:rgba(42,10,18,.55);opacity:0;transition:opacity .3s var(--ease)}
+.xpop-box{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(780px,100%);background:var(--bg);box-shadow:0 30px 80px rgba(42,10,18,.35);opacity:0;transform:translateY(16px) scale(.98);transition:opacity .3s var(--ease),transform .3s var(--ease);outline:none}
+.xpop.on .xpop-bg{opacity:1}.xpop.on .xpop-box{opacity:1;transform:none}
+.xpop-im{position:relative;aspect-ratio:4/5;background:var(--brand);overflow:hidden}
+.xpop-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xpop-tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,52px)}
+.xpop-k{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);opacity:.75;margin:0 0 14px}
+.xpop-tx h2{font-size:clamp(30px,3.4vw,46px);font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--brand);margin:0}
+.xpop-t{font-size:16px;line-height:1.6;color:var(--ink);margin:16px 0 0;max-width:30ch}
+.xpop-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:22px;min-height:52px;margin-top:28px;padding:0 22px 0 26px;background:var(--brand);color:var(--bg);font-size:15px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease),gap .2s var(--ease)}
+.xpop-cta:hover{background:var(--deep);gap:28px}
+.xpop-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.xpop-x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer}
+.xpop-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2}
+.xpop-x:hover{color:var(--brand)}
+.xpop-x:focus-visible,.xpop-cta:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@media (max-width:760px){
+  .xpop{inset:auto 0 0 0;display:block;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+  .xpop-bg{display:none}
+  .xpop-box{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:14px;padding:12px 44px 12px 12px;width:100%;transform:translateY(120%);box-shadow:0 -6px 30px rgba(42,10,18,.22)}
+  .xpop-im{aspect-ratio:1}
+  .xpop-tx{padding:0}
+  .xpop-k,.xpop-t{display:none}
+  .xpop-tx h2{font-size:18px;letter-spacing:-.02em;line-height:1.2}
+  .xpop-cta{min-height:36px;margin-top:8px;padding:0 12px 0 14px;gap:12px;font-size:13px}
+  .xpop-cta svg{width:15px;height:15px}
+  .xpop-x{top:4px;right:2px}
+}
+@media (prefers-reduced-motion:reduce){.xpop-bg,.xpop-box{transition:none}}
