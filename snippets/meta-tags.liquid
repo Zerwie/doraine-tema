@@ -54,13 +54,9 @@
 {%- liquid
   assign base = request.origin
   assign free_cents = settings.free_shipping | times: 100
-  assign same = ''
-  if settings.instagram_url != blank
-    assign same = same | append: settings.instagram_url | append: '|'
-  endif
-  if settings.tiktok_url != blank
-    assign same = same | append: settings.tiktok_url | append: '|'
-  endif
+  assign ig = settings.instagram_url | default: 'https://www.instagram.com/doraine.co/'
+  assign tt = settings.tiktok_url | default: 'https://www.tiktok.com/@doraine.co'
+  assign same = ig | append: '|' | append: tt
   assign same = same | split: '|'
 -%}
 <script type="application/ld+json">

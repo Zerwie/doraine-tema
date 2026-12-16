@@ -64,7 +64,7 @@
   <div class="big">
     {%- assign email = section.settings.email | default: shop.email -%}
     {%- if email != blank -%}<a href="mailto:{{ email }}">{{ email }}</a>{%- endif -%}
-    {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram_url }}" rel="noopener">{{ section.settings.instagram }}</a>{%- endif -%}
+    {%- if section.settings.instagram != blank -%}<a href="{{ section.settings.instagram_url | default: settings.instagram_url | default: 'https://www.instagram.com/doraine.co/' }}" target="_blank" rel="noopener">{{ section.settings.instagram }}</a>{%- endif -%}
   </div>
   <div class="small3">
     {%- for block in section.blocks limit: 3 -%}<p><b>{{ block.settings.title }}</b>{{ block.settings.text | strip_newlines }}</p>{%- endfor -%}
@@ -99,7 +99,7 @@
       "type": "text",
       "id": "instagram",
       "label": "Instagram adı",
-      "default": "@doraine"
+      "default": "@doraine.co"
     },
     {
       "type": "url",

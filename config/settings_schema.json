@@ -164,12 +164,14 @@
       {
         "type": "url",
         "id": "instagram_url",
-        "label": "Instagram profili"
+        "label": "Instagram profili",
+        "info": "Boşsa instagram.com/doraine.co kullanılır."
       },
       {
         "type": "url",
         "id": "tiktok_url",
-        "label": "TikTok profili"
+        "label": "TikTok profili",
+        "info": "Boşsa tiktok.com/@doraine.co kullanılır."
       }
     ]
   }
