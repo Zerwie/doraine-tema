@@ -97,6 +97,23 @@
         "label": "Ürün kartı altındaki kampanya yazısı",
         "default": "1.000 TL Üzeri %10 İndirim",
         "info": "Boş bırakırsanız gösterilmez."
+      },
+      {
+        "type": "header",
+        "content": "Ürün etiketi"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_steel_badge",
+        "label": "Çelik ürünlerde etiket göster",
+        "default": true,
+        "info": "Ürünün etiketlerinde \"çelik\" geçiyorsa ya da açıklamasında çelik, paslanmaz veya 316L yazıyorsa gösterilir."
+      },
+      {
+        "type": "text",
+        "id": "steel_label",
+        "label": "Etiket yazısı",
+        "default": "Çelik"
       }
     ]
   },

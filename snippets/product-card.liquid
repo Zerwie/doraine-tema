@@ -26,7 +26,8 @@
       <span class="ph-img" style="position:absolute;inset:0">{{ 'product-1' | placeholder_svg_tag }}</span>
     {%- endif -%}
   </a>
-  {%- if pct > 0 -%}<span class="dbadge">%{{ pct }} İndirim</span>{%- endif -%}
+  {%- capture sb -%}{%- render 'steel-badge', product: product -%}{%- endcapture -%}
+  {%- if pct > 0 or sb != blank -%}<div class="badges">{%- if pct > 0 -%}<span class="dbadge">%{{ pct }} İndirim</span>{%- endif -%}{{ sb }}</div>{%- endif -%}
   <button class="heart" data-handle="{{ product.handle }}" aria-pressed="false" aria-label="{{ product.title | escape }} favorilere ekle">{% render 'icon', name: 'heart' %}</button>
   {%- if v.available -%}
     <button class="add" data-variant="{{ v.id }}" data-title="{{ product.title | escape }}" aria-label="{{ product.title | escape }} sepete ekle">{% render 'icon', name: 'bag' %}<span class="t">Sepete ekle</span></button>

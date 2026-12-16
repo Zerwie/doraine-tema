@@ -89,6 +89,7 @@
       </div>
     </div>
     <div class="info">
+      {%- render 'steel-badge', product: product, class: 'sbadge sbadge-p' -%}
       <h1>{{ product.title }}</h1>
       <p class="price"><span id="pprice">{{ v.price | money }}</span><span id="pcompare">{% render 'compare-price', price: v.price, compare_at: v.compare_at_price %}</span></p>
       {%- if section.settings.promo != blank -%}<p class="promo">{{ section.settings.promo }}</p>{%- endif -%}

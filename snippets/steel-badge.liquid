@@ -1,0 +1,19 @@
+{%- comment -%}
+  Small "Çelik" tag for steel products. A product counts as steel when a tag says
+  çelik / celik / steel / paslanmaz, or its description mentions çelik, paslanmaz or 316L.
+  Accepts: product, class
+{%- endcomment -%}
+{%- liquid
+  assign tg = product.tags | join: ' ' | downcase
+  assign ds = product.description | strip_html | downcase
+  assign steel = false
+  if tg contains 'çelik' or tg contains 'celik' or tg contains 'steel' or tg contains 'paslanmaz'
+    assign steel = true
+  elsif ds contains 'çelik' or ds contains 'paslanmaz' or ds contains '316l'
+    assign steel = true
+  endif
+  if settings.show_steel_badge == false
+    assign steel = false
+  endif
+-%}
+{%- if steel -%}<span class="{{ class | default: 'sbadge' }}">{{ settings.steel_label | default: 'Çelik' }}</span>{%- endif -%}
