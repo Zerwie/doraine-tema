@@ -44,6 +44,7 @@
           <p class="cd-price">{%- capture lc -%}{%- render 'line-compare', item: item -%}{%- endcapture -%}{%- assign lc = lc | strip | plus: 0 -%}{%- if lc > 0 -%}<s>{{ lc | money }}</s>{%- elsif item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}{{ item.final_line_price | money }}</p>
         </li>
       {%- endfor -%}
+      <li class="cd-up-li">{%- render 'cart-upsell', style: 'mini', limit: 6 -%}</li>
     </ul>
     <div class="cd-foot">
 {%- liquid

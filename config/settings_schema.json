@@ -191,5 +191,28 @@
         "info": "Boşsa tiktok.com/@doraine.co kullanılır."
       }
     ]
+  },
+  {
+    "name": "Sepet önerileri",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "upsell_show",
+        "label": "Sepette \"Şunları da beğenebilirsin\" ürünlerini göster",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "upsell_title",
+        "label": "Başlık",
+        "default": "Şunları da beğenebilirsin"
+      },
+      {
+        "type": "collection",
+        "id": "upsell_collection",
+        "label": "Önerilecek ürünlerin koleksiyonu",
+        "info": "Boşsa tüm ürünlerden seçilir. Sepetteki ve tükenen ürünler gösterilmez. Örneğin \"Çok satanlar\" koleksiyonunu seçebilirsiniz."
+      }
+    ]
   }
 ]

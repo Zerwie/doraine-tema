@@ -111,6 +111,7 @@
       {%- if section.settings.pay_text != blank -%}<p class="pay">{{ section.settings.pay_text }}</p>{%- endif -%}
     </aside>
   </form>
+  {%- render 'cart-upsell', style: 'grid', limit: 4 -%}
 {%- endif -%}
 </div>
 </div>

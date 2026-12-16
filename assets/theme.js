@@ -77,6 +77,8 @@
       try {
         await addToCart({ items: [{ id: Number(add.dataset.variant), quantity: 1 }] });
         if (t) t.textContent = 'Sepete eklendi'; add.classList.add('done');
+        if (add.closest('#cdrawer') && D.reloadCart) { await D.reloadCart(); toast(`${add.dataset.title} ${D.strings.added}`); return; }
+        if (location.pathname === D.routes.cart && add.closest('.upsell')) { location.reload(); return; }
         toast(`${add.dataset.title} ${D.strings.added}`, D.routes.cart, D.strings.goCart);
       } catch (err) { toast(err.message); }
       setTimeout(() => { if (t) t.textContent = 'Sepete ekle'; add.classList.remove('done'); }, 1600);
@@ -249,6 +251,7 @@
     };
     const close = () => { document.documentElement.classList.remove('cd-open'); document.body.style.overflow = ''; if (last) last.focus(); };
     D.openCart = open;
+    D.reloadCart = async () => { try { await load(); } catch (e) {} };
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (a && desk.matches && !e.metaKey && !e.ctrlKey) {
