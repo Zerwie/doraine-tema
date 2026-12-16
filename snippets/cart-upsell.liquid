@@ -1,5 +1,6 @@
 {%- comment -%}
   "Şunları da beğenebilirsin" products for the cart page (style: 'grid') and the side cart (style: 'mini').
+  style 'one': a single compact suggestion inside the order summary, right above the checkout button.
   Products come from the collection chosen in theme settings (else all products), skipping what is
   already in the cart and anything sold out.
 {%- endcomment -%}
@@ -15,7 +16,7 @@
   assign ids = cart.items | map: 'product_id' | join: ','
   assign in_cart = ',' | append: ids | append: ','
   assign lim = limit | default: 4
-  assign title = settings.upsell_title | default: 'Şunları da beğenebilirsin'
+  assign title = settings.upsell_title | default: 'Bunu da beğenebilirsin'
   assign picked = ''
   assign n = 0
   if src
@@ -36,7 +37,18 @@
   assign handles = picked | split: ','
 -%}
 {%- if handles.size > 0 -%}
-  {%- if style == 'mini' -%}
+  {%- if style == 'one' -%}
+    {%- assign p = all_products[handles.first] -%}
+    {%- assign v = p.selected_or_first_available_variant -%}
+    <div class="up1">
+      <p class="up1-h">{{ title }}</p>
+      <div class="up1-row">
+        <a class="up1-im" href="{{ p.url }}">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}</a>
+        <div class="up1-tx"><a href="{{ p.url }}">{{ p.title }}</a><span>{{ p.price | money }}</span></div>
+        <button type="button" class="add up1-add" data-variant="{{ v.id }}" data-title="{{ p.title | escape }}" aria-label="{{ p.title | escape }} sepete ekle"><span class="t">Ekle</span></button>
+      </div>
+    </div>
+  {%- elsif style == 'mini' -%}
     <div class="cd-up" aria-labelledby="cdup-h">
       <h3 id="cdup-h">{{ title }}</h3>
       <ul>

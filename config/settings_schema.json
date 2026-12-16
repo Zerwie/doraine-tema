@@ -198,14 +198,14 @@
       {
         "type": "checkbox",
         "id": "upsell_show",
-        "label": "Sepette \"Şunları da beğenebilirsin\" ürünlerini göster",
+        "label": "Sepet özetinde ürün önerisi göster",
         "default": true
       },
       {
         "type": "text",
         "id": "upsell_title",
         "label": "Başlık",
-        "default": "Şunları da beğenebilirsin"
+        "default": "Bunu da beğenebilirsin"
       },
       {
         "type": "collection",
