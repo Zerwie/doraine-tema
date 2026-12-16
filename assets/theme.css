@@ -92,9 +92,9 @@ header{position:relative;background:var(--bg);border-bottom:1px solid var(--line
   .bar{grid-template-columns:auto 1fr auto}.bar .logo{width:110px;margin:0 auto}
   .nav.open{display:flex;flex-direction:column;position:fixed;inset:var(--nav-top,98px) 0 0;z-index:30;background:var(--bg);padding:28px var(--pad) 40px;gap:14px;overflow-y:auto}
   .nav.open a,.nav.open .nav-btn{font-size:21px;line-height:1.25}
-  .nav.open .has-sub>.nav-btn{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);pointer-events:none;min-height:0;padding:0}
+  .nav.open .has-sub>.nav-btn{display:none}
   .nav.open .has-sub>.nav-btn svg{display:none}
-  .nav.open .sub{position:static;opacity:1;visibility:visible;transform:none;border:0;box-shadow:none;padding:12px 0 6px;display:flex;flex-direction:column;gap:14px;background:none;min-width:0}
+  .nav.open .sub{position:static;opacity:1;visibility:visible;transform:none;border:0;box-shadow:none;padding:0;display:flex;flex-direction:column;gap:14px;background:none;min-width:0}
   .nav.open .sub a{font-size:21px;padding:0}
   .nav.open .has-sub{padding-bottom:14px;border-bottom:1px solid var(--line)}
 }
