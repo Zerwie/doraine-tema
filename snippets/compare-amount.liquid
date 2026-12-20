@@ -3,8 +3,11 @@
   assign cmp = 0
   case settings.compare_mode
     when 'percent'
-      assign f = settings.compare_percent | plus: 100
-      assign cmp = price | times: f | divided_by: 100
+      comment
+        The setting is the discount rate shown to the customer: struck price = price / (1 - rate).
+      endcomment
+      assign f = 100 | minus: settings.compare_percent
+      assign cmp = price | times: 100.0 | divided_by: f | ceil
     when 'fixed'
       assign add = settings.compare_amount | default: 0 | times: 100
       assign cmp = price | plus: add

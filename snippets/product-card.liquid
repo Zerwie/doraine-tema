@@ -12,8 +12,8 @@
   assign cmp = c | strip | plus: 0
   assign pct = 0
   if cmp > product.price_min and settings.show_discount_badge
-    assign diff = cmp | minus: product.price_min | times: 100
-    assign pct = diff | divided_by: cmp
+    assign diff = cmp | minus: product.price_min | times: 100.0
+    assign pct = diff | divided_by: cmp | round
   endif
 -%}
 <li class="card" data-handle="{{ product.handle }}">
