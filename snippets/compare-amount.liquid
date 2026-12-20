@@ -7,7 +7,11 @@
         The setting is the discount rate shown to the customer: struck price = price / (1 - rate).
       endcomment
       assign f = 100 | minus: settings.compare_percent
-      assign cmp = price | times: 100.0 | divided_by: f | ceil
+      assign raw = price | times: 100.0 | divided_by: f
+      comment
+        Round up so the struck price ends in ,90 (e.g. 237,38 becomes 237,90).
+      endcomment
+      assign cmp = raw | minus: 90 | divided_by: 100.0 | ceil | times: 100 | plus: 90
     when 'fixed'
       assign add = settings.compare_amount | default: 0 | times: 100
       assign cmp = price | plus: add
