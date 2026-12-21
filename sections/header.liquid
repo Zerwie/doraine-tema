@@ -78,9 +78,14 @@
     <input type="hidden" name="type" value="product">
     <div class="srch-in">
       <label for="q" class="vh">Ürün ara</label>
-      <input id="q" name="q" type="search" placeholder="Ürün ara" autocomplete="off" value="{{ search.terms | escape }}">
+      <input id="q" name="q" type="search" placeholder="Ürün ara" autocomplete="off" value="{{ search.terms | escape }}" role="combobox" aria-expanded="false" aria-controls="srch-res" aria-autocomplete="list">
       <button type="submit" class="srch-go">Ara</button>
       <button type="button" class="ico srch-x" aria-label="Aramayı kapat">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="srch-res" id="srch-res" hidden>
+      <ul role="listbox" aria-label="Önerilen ürünler"></ul>
+      <p class="srch-st" role="status" aria-live="polite"></p>
+      <button type="submit" class="srch-all">Tüm sonuçları gör</button>
     </div>
   </form>
 </header>

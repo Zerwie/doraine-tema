@@ -373,3 +373,18 @@ footer .social svg .f{fill:currentColor;stroke:none}
 @media (prefers-reduced-motion:reduce){.xpop-bg,.xpop-box{transition:none}}
 
 @media (max-width:760px){.badges .sbadge,.badges .dbadge{font-size:8.5px;letter-spacing:.1em;padding:4px 6px}.badges .sbadge{border-width:1px}.badges{gap:3px}}
+
+/* live search suggestions */
+.srch-res{border-top:1px solid var(--line)}
+.srch-res[hidden]{display:none}
+.srch-res ul{list-style:none;margin:0;padding:6px 0;max-height:min(60vh,420px);overflow-y:auto}
+.srch-res li a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:8px 18px;text-decoration:none;color:var(--ink)}
+.srch-res li a:hover,.srch-res li[aria-selected="true"] a{background:var(--tile)}
+.sr-im{display:block;width:48px;height:48px;background:var(--tile);overflow:hidden}
+.sr-im img{width:100%;height:100%;object-fit:cover;display:block}
+.sr-tx{display:grid;gap:2px;min-width:0}
+.sr-n{font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-p{font-size:13px;font-weight:500;color:var(--brand)}
+.srch-st{font-size:14px;color:var(--muted);margin:0;padding:14px 18px 4px}
+.srch-all{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:14px 18px;font:500 13px var(--sans);color:var(--brand);cursor:pointer}
+.srch-all:hover{background:var(--tile)}

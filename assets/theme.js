@@ -130,7 +130,51 @@
       sf.querySelector('.srch-x').addEventListener('click', () => setS(false));
       document.addEventListener('click', e => { if (!sf.hidden && !sf.contains(e.target) && !sb.contains(e.target)) { sf.hidden = true; sb.setAttribute('aria-expanded', false); } });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sf.hidden) setS(false); });
+      liveSearch(sf, q);
     }
+  }
+
+  /* live product suggestions under the search box, from the first letter typed */
+  function liveSearch(sf, q) {
+    const box = $('#srch-res', sf); if (!box || !D.routes.predict) return;
+    const list = $('ul', box), st = $('.srch-st', box), all = $('.srch-all', box);
+    let timer, ctl, cur = -1;
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const show = on => { box.hidden = !on; q.setAttribute('aria-expanded', on); if (!on) { cur = -1; q.removeAttribute('aria-activedescendant'); } };
+    const thumb = u => u ? u + (u.includes('?') ? '&' : '?') + 'width=120' : '';
+    const run = async v => {
+      ctl?.abort(); ctl = new AbortController();
+      const url = `${D.routes.predict}.json?q=${encodeURIComponent(v)}&resources[type]=product&resources[limit]=6&resources[options][unavailable_products]=last&resources[options][fields]=title,product_type,tag,variants.title,vendor`;
+      try {
+        const r = await fetch(url, { signal: ctl.signal, headers: { Accept: 'application/json' } }); if (!r.ok) throw 0;
+        const ps = (await r.json())?.resources?.results?.products || [];
+        cur = -1;
+        list.innerHTML = ps.map((p, i) => {
+          const img = thumb(p.image || p.featured_image?.url);
+          const price = p.price != null ? formatMoney(Math.round(parseFloat(String(p.price).replace(',', '.')) * 100)) : '';
+          return `<li role="option" id="sr-${i}" aria-selected="false"><a href="${esc(p.url)}" tabindex="-1"><span class="sr-im">${img ? `<img src="${esc(img)}" alt="" width="56" height="56" loading="lazy">` : ''}</span><span class="sr-tx"><span class="sr-n">${esc(p.title)}</span><span class="sr-p">${price}</span></span></a></li>`;
+        }).join('');
+        st.textContent = ps.length ? `${ps.length} ürün bulundu` : 'Bu aramayla eşleşen ürün bulunamadı.';
+        st.classList.toggle('vh', ps.length > 0);
+        all.textContent = `Tüm sonuçları gör: “${v}”`;
+        show(true);
+      } catch (e) { if (e?.name !== 'AbortError') show(false); }
+    };
+    q.addEventListener('input', () => {
+      const v = q.value.trim(); clearTimeout(timer);
+      if (!v) { ctl?.abort(); show(false); return; }
+      timer = setTimeout(() => run(v), 140);
+    });
+    q.addEventListener('focus', () => { if (q.value.trim() && list.children.length) show(true); });
+    q.addEventListener('keydown', e => {
+      const items = $$('li', list); if (box.hidden || !items.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items.forEach((li, i) => li.setAttribute('aria-selected', i === cur));
+        q.setAttribute('aria-activedescendant', items[cur].id); items[cur].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && cur > -1) { e.preventDefault(); location.href = $('a', items[cur]).href; }
+    });
   }
 
   /* page transition */

@@ -64,7 +64,7 @@
   </style>
   <script>
     window.DORAINE = {
-      routes: { cart_add: {{ routes.cart_add_url | json }}, cart_change: {{ routes.cart_change_url | json }}, cart: {{ routes.cart_url | json }}, root: {{ routes.root_url | json }}, search: {{ routes.search_url | json }} },
+      routes: { cart_add: {{ routes.cart_add_url | json }}, cart_change: {{ routes.cart_change_url | json }}, cart: {{ routes.cart_url | json }}, root: {{ routes.root_url | json }}, search: {{ routes.search_url | json }}, predict: {{ routes.predictive_search_url | json }} },
       cartCount: {{ cart.item_count | json }},
       moneyFormat: {{ shop.money_format | json }},
       cartDrawer: {{ settings.cart_drawer | json }},
