@@ -134,38 +134,73 @@
     }
   }
 
-  /* live product suggestions under the search box, from the first letter typed */
+  /* live product suggestions under the search box, from the first letter typed.
+     The catalogue is small, so its product list is fetched once (products.json) and matched here,
+     Turkish letters included (ş = s, ı = i …). Shopify's suggest endpoint is the fallback. */
   function liveSearch(sf, q) {
-    const box = $('#srch-res', sf); if (!box || !D.routes.predict) return;
+    const box = $('#srch-res', sf); if (!box) return;
     const list = $('ul', box), st = $('.srch-st', box), all = $('.srch-all', box);
-    let timer, ctl, cur = -1;
+    let timer, cur = -1, index = null, loading = null;
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const norm = s => String(s || '').toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, c => ({ 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' }[c])).replace(/i̇/g, 'i');
     const show = on => { box.hidden = !on; q.setAttribute('aria-expanded', on); if (!on) { cur = -1; q.removeAttribute('aria-activedescendant'); } };
     const thumb = u => u ? u + (u.includes('?') ? '&' : '?') + 'width=120' : '';
-    const run = async v => {
-      ctl?.abort(); ctl = new AbortController();
-      const url = `${D.routes.predict}.json?q=${encodeURIComponent(v)}&resources[type]=product&resources[limit]=6&resources[options][unavailable_products]=last&resources[options][fields]=title,product_type,tag,variants.title,vendor`;
-      try {
-        const r = await fetch(url, { signal: ctl.signal, headers: { Accept: 'application/json' } }); if (!r.ok) throw 0;
-        const ps = (await r.json())?.resources?.results?.products || [];
-        cur = -1;
-        list.innerHTML = ps.map((p, i) => {
-          const img = thumb(p.image || p.featured_image?.url);
-          const price = p.price != null ? formatMoney(Math.round(parseFloat(String(p.price).replace(',', '.')) * 100)) : '';
-          return `<li role="option" id="sr-${i}" aria-selected="false"><a href="${esc(p.url)}" tabindex="-1"><span class="sr-im">${img ? `<img src="${esc(img)}" alt="" width="56" height="56" loading="lazy">` : ''}</span><span class="sr-tx"><span class="sr-n">${esc(p.title)}</span><span class="sr-p">${price}</span></span></a></li>`;
-        }).join('');
-        st.textContent = ps.length ? `${ps.length} ürün bulundu` : 'Bu aramayla eşleşen ürün bulunamadı.';
-        st.classList.toggle('vh', ps.length > 0);
-        all.textContent = `Tüm sonuçları gör: “${v}”`;
-        show(true);
-      } catch (e) { if (e?.name !== 'AbortError') show(false); }
+    const KEY = 'doraine-pindex';
+    const load = () => loading || (loading = (async () => {
+      try { const c = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < 30 * 60e3) return (index = c.p); } catch (e) {}
+      const out = [];
+      for (let page = 1; page <= 8; page++) {
+        const r = await fetch(`${D.routes.root.replace(/\/$/, '')}/products.json?limit=250&page=${page}`, { headers: { Accept: 'application/json' } });
+        if (!r.ok) throw 0;
+        const ps = (await r.json()).products || [];
+        ps.forEach(p => {
+          const vs = p.variants || [], av = vs.some(v => v.available);
+          const price = Math.min(...vs.map(v => Math.round(parseFloat(v.price) * 100)).filter(n => !isNaN(n)));
+          out.push({ t: p.title, u: `${D.routes.root.replace(/\/$/, '')}/products/${p.handle}`, p: isFinite(price) ? price : null, i: p.images?.[0]?.src || '', a: av,
+            k: norm([p.title, p.product_type, (p.tags || []).join(' '), vs.map(v => v.title).filter(t => t && t !== 'Default Title').join(' ')].join(' ')), n: norm(p.title) });
+        });
+        if (ps.length < 250) break;
+      }
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), p: out })); } catch (e) {}
+      return (index = out);
+    })().catch(() => (index = null)));
+    const match = v => {
+      const n = norm(v).trim(), words = n.split(/\s+/);
+      return index.map(p => {
+        if (!words.every(w => p.k.includes(w))) return null;
+        let s = 1;
+        if (p.n.startsWith(n)) s = 4; else if (p.n.split(/\s+/).some(w => w.startsWith(words[0]))) s = 3; else if (p.n.includes(words[0])) s = 2;
+        if (n.length === 1 && s < 3 && !p.k.split(/\s+/).some(w => w.startsWith(n))) return null;
+        return { p, s: s + (p.a ? 0.5 : 0) };
+      }).filter(Boolean).sort((a, b) => b.s - a.s || a.p.t.localeCompare(b.p.t, 'tr')).slice(0, 6).map(x => x.p);
     };
+    const viaSuggest = async v => {
+      if (!D.routes.predict) return [];
+      const r = await fetch(`${D.routes.predict}.json?q=${encodeURIComponent(v)}&resources[type]=product&resources[limit]=6&resources[options][unavailable_products]=last`, { headers: { Accept: 'application/json' } });
+      const ps = r.ok ? ((await r.json())?.resources?.results?.products || []) : [];
+      return ps.map(p => ({ t: p.title, u: p.url, p: p.price != null ? Math.round(parseFloat(String(p.price)) * 100) : null, i: p.image || p.featured_image?.url || '' }));
+    };
+    const render = (v, ps) => {
+      cur = -1;
+      list.innerHTML = ps.map((p, i) => `<li role="option" id="sr-${i}" aria-selected="false"><a href="${esc(p.u)}" tabindex="-1"><span class="sr-im">${p.i ? `<img src="${esc(thumb(p.i))}" alt="" width="56" height="56" loading="lazy">` : ''}</span><span class="sr-tx"><span class="sr-n">${esc(p.t)}</span><span class="sr-p">${p.p != null ? formatMoney(p.p) : ''}</span></span></a></li>`).join('');
+      st.textContent = ps.length ? `${ps.length} ürün bulundu` : 'Bu aramayla eşleşen ürün bulunamadı.';
+      st.classList.toggle('vh', ps.length > 0);
+      all.textContent = `Tüm sonuçları gör: “${v}”`;
+      show(true);
+    };
+    const run = async v => {
+      await load();
+      if (q.value.trim() !== v) return;
+      let ps = index ? match(v) : [];
+      if (!index) { try { ps = await viaSuggest(v); } catch (e) { ps = []; } }
+      if (q.value.trim() === v) render(v, ps);
+    };
+    q.addEventListener('focus', () => { load(); if (q.value.trim() && list.children.length) show(true); });
     q.addEventListener('input', () => {
       const v = q.value.trim(); clearTimeout(timer);
-      if (!v) { ctl?.abort(); show(false); return; }
-      timer = setTimeout(() => run(v), 140);
+      if (!v) { show(false); return; }
+      timer = setTimeout(() => run(v), index ? 0 : 120);
     });
-    q.addEventListener('focus', () => { if (q.value.trim() && list.children.length) show(true); });
     q.addEventListener('keydown', e => {
       const items = $$('li', list); if (box.hidden || !items.length) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
