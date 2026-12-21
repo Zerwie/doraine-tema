@@ -37,11 +37,25 @@
     </div>
     <div>
       {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
-      <a class="link" href="{{ coll.url }}">Tümünü gör</a>
+      <a class="link" href="{{ coll.url }}{% if section.settings.order == 'newest' %}?sort_by=created-descending{% endif %}">Tümünü gör</a>
     </div>
   </div>
+  {%- comment -%} order "newest": the most recently added products first (up to 250 are compared), not the collection's own order. {%- endcomment -%}
+  {%- liquid
+    assign newest = false
+    if section.settings.order == 'newest'
+      assign newest = true
+    endif
+  -%}
   <ul class="rail" data-rail>
-    {%- for product in coll.products limit: section.settings.limit -%}
+    {%- if newest -%}
+      {%- paginate coll.products by 250 -%}
+        {%- assign items = coll.products | sort: 'created_at' | reverse -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      {%- assign items = coll.products -%}
+    {%- endif -%}
+    {%- for product in items limit: section.settings.limit -%}
       {% render 'product-card', product: product %}
     {%- else -%}
       {%- for i in (1..6) -%}
@@ -58,6 +72,7 @@
   "settings": [
     { "type": "text", "id": "kicker", "label": "Üst başlık", "default": "Çok satanlar" },
     { "type": "text", "id": "heading", "label": "Büyük başlık (isteğe bağlı)" },
+    { "type": "select", "id": "order", "label": "Sıralama", "options": [{ "value": "collection", "label": "Koleksiyonun kendi sırası" }, { "value": "newest", "label": "En yeni eklenenler önce" }], "default": "collection" },
     { "type": "textarea", "id": "text", "label": "Metin (isteğe bağlı)" },
     { "type": "collection", "id": "collection", "label": "Koleksiyon" },
     { "type": "range", "id": "limit", "label": "Ürün sayısı", "min": 4, "max": 16, "step": 1, "default": 8 },

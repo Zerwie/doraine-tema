@@ -71,7 +71,8 @@
         "kicker": "Yeni gelenler",
         "limit": 8,
         "grow": true,
-        "show_links": true
+        "show_links": true,
+        "order": "newest"
       }
     },
     "story": {
