@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs>
+<radialGradient id="bg" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#A3163C"/><stop offset=".55" stop-color="#800020"/><stop offset="1" stop-color="#5A0017"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2A0A12" stop-opacity=".45"/><stop offset="1" stop-color="#2A0A12" stop-opacity="0"/></radialGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".45" stop-color="#F3E6D5"/><stop offset="1" stop-color="#C9B29A"/></linearGradient>
+<linearGradient id="crd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8D6BF"/><stop offset="1" stop-color="#A88D73"/></linearGradient>
+<radialGradient id="ball" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#F3E6D5"/><stop offset="1" stop-color="#A88D73"/></radialGradient>
+<radialGradient id="gem" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFC2CB"/><stop offset=".45" stop-color="#D45060"/><stop offset="1" stop-color="#8E1F33"/></radialGradient>
+<linearGradient id="rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F07A88"/><stop offset=".5" stop-color="#D45060"/><stop offset="1" stop-color="#9C2539"/></linearGradient>
+
+</defs>
+<rect width="240" height="240" fill="url(#bg)"/>
+<ellipse cx="120" cy="180" rx="64" ry="12" fill="url(#sh)"/><ellipse cx="120" cy="140" rx="54" ry="30" fill="none" stroke="url(#crd)" stroke-width="16"/><path d="M66 140 A54 30 0 0 0 174 140" fill="none" stroke="url(#cr)" stroke-width="12"/><path d="M72 150 A54 30 0 0 0 108 168" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M104 110 L136 110 L142 100 L120 92 L98 100 Z" fill="url(#crd)"/><path d="M98 86 L142 86 L132 64 L108 64 Z" fill="url(#gem)"/><path d="M98 86 L142 86 L120 108 Z" fill="#8E1F33"/><path d="M98 86 L120 108 L112 86 Z" fill="#B23048"/><path d="M108 64 L118 86 L98 86 Z" fill="#F07A88"/><ellipse cx="114" cy="72" rx="4" ry="2.4" fill="#fff" opacity=".85"/>
+</svg>

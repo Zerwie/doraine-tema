@@ -8,6 +8,8 @@
 .cc-ring{display:block;padding:4px;border-radius:50%;border:1px solid transparent;transition:border-color .25s var(--ease)}
 .cc-img{display:block;width:clamp(84px,7.5vw,112px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .cc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.cc-img.is-art{background:var(--brand);border-color:transparent}
+.cc:hover .cc-img.is-art img{transform:scale(1.06)}
 .cc-name{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:color .2s var(--ease)}
 .cc:hover .cc-ring,.cc:focus-visible .cc-ring{border-color:var(--brand)}
 .cc:focus-visible{outline:none}
@@ -15,13 +17,14 @@
 .cc:hover .cc-name{color:var(--brand)}
 @media (max-width:760px){.ccs ul{justify-content:flex-start}}
 </style>
+{%- assign illus = false -%}{%- if section.settings.look != 'photo' -%}{%- assign illus = true -%}{%- endif -%}
 <section class="ccs" aria-label="{{ section.settings.heading | default: 'Kategoriler' }}">
   {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
   <ul>
     {%- if section.blocks.size > 0 -%}
       {%- for block in section.blocks -%}
         {%- if block.settings.collection != blank -%}
-          {% render 'category-circle', c: block.settings.collection, label: block.settings.label, image: block.settings.image, attrs: block.shopify_attributes %}
+          {% render 'category-circle', c: block.settings.collection, label: block.settings.label, image: block.settings.image, attrs: block.shopify_attributes, illus: illus %}
         {%- endif -%}
       {%- endfor -%}
     {%- else -%}
@@ -60,13 +63,13 @@
         -%}
         {%- if found -%}
           {%- assign used = used | append: found.handle | append: ',' -%}
-          {% render 'category-circle', c: found, label: labels[forloop.index0] %}
+          {% render 'category-circle', c: found, label: labels[forloop.index0], illus: illus %}
         {%- endif -%}
       {%- endfor -%}
       {%- for c in collections -%}
         {%- assign key = ',' | append: c.handle | append: ',' -%}
         {%- if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
-          {%- unless used contains key -%}{% render 'category-circle', c: c %}{%- endunless -%}
+          {%- unless used contains key -%}{% render 'category-circle', c: c, illus: illus %}{%- endunless -%}
         {%- endif -%}
       {%- endfor -%}
     {%- endif -%}
@@ -78,6 +81,7 @@
   "name": "Kategori düğmeleri",
   "settings": [
     { "type": "text", "id": "heading", "label": "Başlık (isteğe bağlı)" },
+    { "type": "select", "id": "look", "label": "Kapak görünümü", "options": [{ "value": "illus", "label": "Bordo illüstrasyon" }, { "value": "photo", "label": "Ürün fotoğrafı" }], "default": "illus", "info": "İllüstrasyon; adında Bileklik, Kolye, Küpe, Yüzük, Şahmeran ya da Yılbaşı geçen kategorilerde gösterilir. Diğerlerinde fotoğraf kalır." },
     { "type": "paragraph", "content": "Kategori eklemezseniz Bileklik, Kolye, Küpe ve ürünü olan diğer koleksiyonlar kendiliğinden gösterilir. Görsel seçilmezse koleksiyonun ilk ürününün fotoğrafı kullanılır." }
   ],
   "blocks": [

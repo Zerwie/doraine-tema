@@ -1,4 +1,4 @@
-{%- comment -%} One round category button. Accepts: c (collection), label, image (optional image setting). {%- endcomment -%}
+{%- comment -%} One round category button. Accepts: c (collection), label, image (optional image setting), illus (true: draw the theme's burgundy 3D-style illustration when the category is recognised by name). {%- endcomment -%}
 {%- liquid
   assign img = image
   if img == blank
@@ -8,10 +8,27 @@
     assign img = c.products.first.featured_media
   endif
   assign name = label | default: c.title
+  assign art = ''
+  if illus
+    assign k = c.title | append: ' ' | append: c.handle | append: ' ' | append: label | downcase
+    if k contains 'yılbaşı' or k contains 'yilbaşi' or k contains 'yilbasi' or k contains 'yeni yıl'
+      assign art = 'yilbasi'
+    elsif k contains 'şahmeran' or k contains 'sahmeran'
+      assign art = 'sahmeran'
+    elsif k contains 'yüzük' or k contains 'yuzuk'
+      assign art = 'yuzuk'
+    elsif k contains 'küpe' or k contains 'kupe'
+      assign art = 'kupe'
+    elsif k contains 'kolye'
+      assign art = 'kolye'
+    elsif k contains 'bileklik' or k contains 'bilezik'
+      assign art = 'bileklik'
+    endif
+  endif
 -%}
 <li {{ attrs }}>
   <a class="cc" href="{{ c.url }}">
-    <span class="cc-ring"><span class="cc-img">{%- if img != blank -%}{{ img | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span></span>
+    <span class="cc-ring"><span class="cc-img{% if art != '' %} is-art{% endif %}">{%- if art != '' -%}<img src="{{ 'cat-' | append: art | append: '.svg' | asset_url }}" alt="" width="240" height="240" loading="lazy">{%- elsif img != blank -%}{{ img | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</span></span>
     <span class="cc-name">{{ name }}</span>
   </a>
 </li>
